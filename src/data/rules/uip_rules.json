@@ -1,0 +1,146 @@
+{
+  "engine": "UIP",
+  "version": "1.0",
+
+  "required_features": [
+    "reticulation"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "honeycombing",
+      "weight": 10
+    },
+    {
+      "feature": "traction_bronchiectasis",
+      "weight": 8
+    },
+    {
+      "feature": "subpleural_distribution",
+      "weight": 8
+    },
+    {
+      "feature": "basal_predominance",
+      "weight": 8
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "architectural_distortion",
+      "weight": 5
+    },
+    {
+      "feature": "volume_loss",
+      "weight": 4
+    },
+    {
+      "feature": "mild_ground_glass",
+      "weight": 2
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "extensive_air_trapping",
+      "weight": -8
+    },
+    {
+      "feature": "diffuse_centrilobular_nodules",
+      "weight": -8
+    },
+    {
+      "feature": "upper_lung_predominance",
+      "weight": -7
+    },
+    {
+      "feature": "extensive_consolidation",
+      "weight": -6
+    },
+    {
+      "feature": "diffuse_ground_glass_without_fibrosis",
+      "weight": -5
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "definite_uip",
+      "required": [
+        "reticulation",
+        "subpleural_distribution",
+        "basal_predominance"
+      ],
+      "one_of": [
+        "honeycombing",
+        "traction_bronchiectasis"
+      ]
+    },
+
+    {
+      "name": "probable_uip",
+      "required": [
+        "reticulation",
+        "traction_bronchiectasis",
+        "subpleural_distribution",
+        "basal_predominance"
+      ],
+      "forbidden": [
+        "honeycombing"
+      ]
+    },
+
+    {
+      "name": "indeterminate_uip",
+      "required": [
+        "reticulation"
+      ],
+      "missing": [
+        "traction_bronchiectasis",
+        "honeycombing"
+      ]
+    }
+  ],
+
+  "guidance_rules": [
+    {
+      "if_present": [
+        "reticulation"
+      ],
+      "if_unknown": [
+        "traction_bronchiectasis"
+      ],
+      "ask": "Есть ли тракционные бронхоэктазы?",
+      "priority": "critical"
+    },
+
+    {
+      "if_present": [
+        "traction_bronchiectasis"
+      ],
+      "if_unknown": [
+        "honeycombing"
+      ],
+      "ask": "Есть ли сотовое лёгкое?",
+      "priority": "critical"
+    },
+
+    {
+      "if_present": [
+        "reticulation",
+        "traction_bronchiectasis"
+      ],
+      "if_unknown": [
+        "air_trapping"
+      ],
+      "ask": "Есть ли воздушная ловушка?",
+      "priority": "high"
+    }
+  ],
+
+  "report_templates": {
+    "uip": "КТ-картина соответствует UIP-паттерну интерстициального заболевания лёгких.",
+    "probable_uip": "КТ-картина наиболее соответствует вероятному UIP-паттерну.",
+    "indeterminate_uip": "Выявленные изменения не позволяют достоверно отнести процесс к типичному UIP-паттерну."
+  }
+}

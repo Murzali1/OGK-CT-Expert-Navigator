@@ -1,0 +1,42 @@
+{
+  "id": "ground_glass",
+  "name": "Ground Glass Opacity",
+  "russian_name": "Матовое стекло",
+
+  "core_questions": [
+    "distribution",
+    "consolidation",
+    "reticulation",
+    "traction_bronchiectasis",
+    "honeycombing",
+    "air_trapping"
+  ],
+
+  "related_findings": [
+    "reticulation",
+    "consolidation",
+    "traction_bronchiectasis",
+    "honeycombing",
+    "air_trapping",
+    "centrilobular_nodules"
+  ],
+
+  "supports": [
+    "fibrotic_nsip",
+    "fibrotic_hp",
+    "organizing_pneumonia",
+    "infection"
+  ],
+
+  "negative_findings": [
+    "no_reticulation",
+    "no_honeycombing",
+    "no_air_trapping"
+  ],
+
+  "report_phrases": {
+    "basic": "Определяются участки повышения плотности лёгочной паренхимы по типу матового стекла.",
+    "with_reticulation": "Определяются участки матового стекла в сочетании с ретикулярными изменениями.",
+    "with_fibrosis": "Определяются участки матового стекла в сочетании с признаками фиброзных изменений."
+  }
+}
