@@ -3,7 +3,10 @@
     "allow": [
       "Bash(python -m pytest tests/test_question_engine.py::TestQuestionEngineScenarios -v -s)",
       "Bash(python -m pytest tests/test_syndrome_engine.py::TestSyndromeEngineScenarios -v -s)",
-      "Bash(python -m pytest tests/test_question_engine.py tests/test_syndrome_engine.py -v --tb=short)"
+      "Bash(python -m pytest tests/test_question_engine.py tests/test_syndrome_engine.py -v --tb=short)",
+      "Bash(python -m pytest tests/test_differential_engine.py::TestDifferentialEngineScenarios -v -s)",
+      "Bash(python -m pytest tests/test_differential_engine.py -v)",
+      "Bash(python -m pytest tests/test_question_engine.py tests/test_syndrome_engine.py tests/test_differential_engine.py -v --tb=line)"
     ]
   }
 }
