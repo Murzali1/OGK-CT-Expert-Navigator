@@ -4,7 +4,7 @@
   "russian_name": "Матовое стекло",
 
   "core_questions": [
-    "distribution",
+    "focal_vs_multifocal_vs_diffuse",
     "consolidation",
     "reticulation",
     "traction_bronchiectasis",
@@ -25,7 +25,8 @@
     "fibrotic_nsip",
     "fibrotic_hp",
     "organizing_pneumonia",
-    "infection"
+    "viral_infection",
+    "community_acquired_pneumonia"
   ],
 
   "negative_findings": [

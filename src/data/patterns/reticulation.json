@@ -1,0 +1,40 @@
+{
+  "id": "reticulation",
+  "name": "Reticulation",
+  "russian_name": "Ретикуляция",
+
+  "core_questions": [
+    "severity",
+    "focal_vs_multifocal_vs_diffuse",
+    "upper_vs_mid_vs_lower_predominance",
+    "traction_bronchiectasis",
+    "honeycombing",
+    "ground_glass"
+  ],
+
+  "related_findings": [
+    "traction_bronchiectasis",
+    "honeycombing",
+    "ground_glass",
+    "air_trapping"
+  ],
+
+  "supports": [
+    "fibrotic_uip",
+    "fibrotic_nsip",
+    "fibrotic_hp",
+    "connective_tissue_disease_ild"
+  ],
+
+  "negative_findings": [
+    "no_traction_bronchiectasis",
+    "no_honeycombing",
+    "no_air_trapping"
+  ],
+
+  "report_phrases": {
+    "mild": "Определяются умеренно выраженные ретикулярные изменения лёгочного интерстиция.",
+    "fibrotic": "Определяются ретикулярные изменения в сочетании с тракционными бронхоэктазами и деформацией лёгочной архитектоники.",
+    "advanced": "Определяются выраженные ретикулярные изменения в сочетании с тракционными бронхоэктазами и формированием участков сотового лёгкого."
+  }
+}
