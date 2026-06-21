@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest tests/test_question_engine.py::TestQuestionEngineScenarios -v -s)",
+      "Bash(python -m pytest tests/test_syndrome_engine.py::TestSyndromeEngineScenarios -v -s)",
+      "Bash(python -m pytest tests/test_question_engine.py tests/test_syndrome_engine.py -v --tb=short)"
+    ]
+  }
+}

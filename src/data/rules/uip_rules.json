@@ -68,12 +68,10 @@
       "name": "definite_uip",
       "required": [
         "reticulation",
+        "traction_bronchiectasis",
+        "honeycombing",
         "subpleural_distribution",
         "basal_predominance"
-      ],
-      "one_of": [
-        "honeycombing",
-        "traction_bronchiectasis"
       ]
     },
 
