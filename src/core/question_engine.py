@@ -1,13 +1,28 @@
 """Question Engine - Selects next most useful diagnostic question.
 
-Core responsibility: Given current findings, determine which unknown finding
-would most reduce diagnostic uncertainty.
+Core responsibility: Given current findings and differential diagnosis,
+determine which unknown finding would most reduce diagnostic uncertainty.
+
+Strategy: DIFFERENTIAL-DRIVEN question selection
+- Questions prioritized by diagnostic discrimination value
+- Not by feature relationships (avoid checklist behavior)
+- Maximize information gain for current diagnoses
 """
 
 import json
 import os
+import logging
 from pathlib import Path
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional, Set, Tuple
+from .concept_resolution_layer import ConceptResolutionLayer
+from .clinical_facts_registry import ClinicalFactsRegistry
+from .diagnostic_feature_map import DiagnosticFeatureMap
+from .location_context import LocationContext, LocationState, LocationQuestionLibrary
+from .diagnostic_value_calculator import DiagnosticValueCalculator
+from .diagnostic_discriminators import get_discriminators_for_differential, get_discriminators_for_pair
+from .diagnostic_lock_engine import DiagnosticLockEngine
+
+logger = logging.getLogger(__name__)
 
 
 class QuestionEngine:
@@ -27,6 +42,11 @@ class QuestionEngine:
 
         self.patterns_dir = Path(patterns_dir)
         self.patterns: Dict[str, dict] = {}
+        self.concept_resolution = ConceptResolutionLayer()
+        self.diagnostic_feature_map = DiagnosticFeatureMap()
+        self.location_question_library = LocationQuestionLibrary()
+        self.diagnostic_value_calculator = DiagnosticValueCalculator()
+        self.diagnostic_lock_engine = DiagnosticLockEngine()
         self._load_patterns()
 
     def _load_patterns(self) -> None:
@@ -44,83 +64,506 @@ class QuestionEngine:
             except (json.JSONDecodeError, IOError) as e:
                 raise ValueError(f"Error loading pattern {json_file}: {e}")
 
+    def _should_ask_question(
+        self,
+        target_feature: str,
+        clinical_facts_registry: ClinicalFactsRegistry
+    ) -> bool:
+        """Check if a question should be asked based on clinical facts registry.
+
+        Args:
+            target_feature: The finding being asked about
+            clinical_facts_registry: Global facts registry
+
+        Returns:
+            True if question should be asked, False if fact already known
+        """
+        # Map finding to its clinical concept
+        if target_feature not in ClinicalFactsRegistry.FINDING_TO_CONCEPT:
+            return True  # Unknown finding, can ask
+
+        concept = ClinicalFactsRegistry.FINDING_TO_CONCEPT[target_feature]
+
+        # Skip if this clinical fact is already known
+        if clinical_facts_registry.is_known(concept):
+            return False
+
+        return True
+
         if not self.patterns:
             raise ValueError(f"No patterns loaded from {self.patterns_dir}")
 
-    def select_next_question(self, current_findings: Set[str]) -> Dict[str, any]:
-        """Select the next most useful question based on current findings.
+    def select_next_question(
+        self,
+        current_findings: Set[str],
+        pattern_state: Dict = None,
+        clinical_facts_registry: ClinicalFactsRegistry = None,
+        differential: Dict = None,
+        location_state: LocationState = None,
+        evidence_scores: List = None
+    ) -> Dict[str, any]:
+        """Select next question using NEW PRIORITY HIERARCHY.
 
-        Algorithm:
-        1. For each currently known finding, get its related_findings
-        2. Identify which related findings are unknown
-        3. Score unknown findings by discriminating value
-        4. Select highest-score finding
-        5. Return that finding's id as target, with reason
+        Algorithm (LOCATION-FIRST architecture):
+        TIER 1 (CRITICAL): LocationContext questions
+        TIER 2: PatternCharacteristics
+        TIER 3: RelatedFindings with diagnostic discrimination
+        TIER 4: Diagnostic hypothesis
 
         Args:
-            current_findings: Set of pattern IDs that have been confirmed.
-                             Example: {'reticulation', 'traction_bronchiectasis'}
+            current_findings: Set of finding IDs confirmed so far
+            pattern_state: Dict tracking characterization of each pattern
+            clinical_facts_registry: Global registry of known clinical facts
+            differential: Current differential diagnosis dict with candidates
+            location_state: LocationState tracking location context answers
+            evidence_scores: DiagnosticScore objects for lock evaluation
 
         Returns:
-            Dictionary with:
-            - question: Simple yes/no question about target finding
-            - target_feature: Pattern ID being asked about
-            - reason: Why this question is important
-            - priority: 'critical', 'high', 'medium', 'low'
+            Dictionary with question details
         """
-        # Find all unknown related findings
+        # Initialize pattern_state if needed
+        if pattern_state is None:
+            pattern_state = self._initialize_pattern_state(current_findings)
+
+        # Initialize location_state if needed
+        if location_state is None:
+            location_state = LocationState()
+
+        # Initialize registry if not provided
+        if clinical_facts_registry is None:
+            clinical_facts_registry = ClinicalFactsRegistry()
+            clinical_facts_registry.register_findings(current_findings)
+
+        # ========== EARLY EXIT: DIAGNOSTIC LOCK CHECK (Phase 5) ==========
+        # If leading diagnosis is mathematically secured, complete workflow early
+        if evidence_scores and len(evidence_scores) > 1:
+            scores = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
+            can_change, reason = self.diagnostic_lock_engine.can_any_remaining_question_change_leader(
+                scores, current_findings, current_findings
+            )
+            if not can_change:
+                # Lock activated - return complete
+                return {
+                    "question": "Diagnostic evaluation complete.",
+                    "target_feature": None,
+                    "type": "complete",
+                    "reason": f"Diagnostic lock: {reason}",
+                    "priority": "low",
+                    "allowed_answers": []
+                }
+
+        # ========== TIER 1 (CRITICAL): LOCATION CONTEXT ==========
+        # MUST collect location information for any finding before asking about characteristics
+        # Only ask location questions if there are current findings
+        if current_findings:
+            if not location_state.is_location_complete():
+                location_q = self._select_location_question(location_state)
+                if location_q:
+                    return location_q
+
+        # ========== TIER 2: PATTERN CHARACTERISTICS ==========
+        # Only after location is known, ask about pattern-specific characteristics
+        incomplete_patterns = self._get_incomplete_patterns(pattern_state)
+
+        if incomplete_patterns:
+            # Focus on first incomplete pattern
+            pattern_id = incomplete_patterns[0]
+            next_char = self._get_next_characteristic_question(
+                pattern_id,
+                pattern_state[pattern_id]
+            )
+
+            if next_char:
+                priority_val = next_char.get("priority", "high")
+                # Ensure priority is a string (may be int from JSON)
+                if isinstance(priority_val, int):
+                    priority_val = ["low", "medium", "high", "critical"][min(priority_val - 1, 3)]
+
+                return {
+                    "question": next_char.get("question_ru", next_char.get("question", "")),
+                    "target_feature": next_char["id"],
+                    "type": "characteristic",
+                    "parent_pattern": pattern_id,
+                    "reason": f"Characterizing {self._humanize_feature(pattern_id)}",
+                    "priority": str(priority_val),
+                    "allowed_answers": self._format_characteristic_answers(next_char.get("options", []))
+                }
+
+        # ========== TIER 2: HIGH-VALUE DISCRIMINATORS (NEW Phase 3) ==========
+        # PRIORITY 2: Evidence-based discriminator selection
+        if differential:
+            high_value_q = self._select_high_value_discriminator(
+                current_findings,
+                differential,
+                clinical_facts_registry
+            )
+            if high_value_q:
+                logger.info(f"Selected high-value discriminator: {high_value_q['target_feature']} (DV={high_value_q.get('diagnostic_value', 0)})")
+                return high_value_q
+
+        # ========== TIER 3: RELATED FINDINGS (WITH DISCRIMINATION) ==========
+        # PRIORITY 3a: DIFFERENTIAL-DRIVEN (if differential available)
+        if differential:
+            discriminating_q = self._select_discriminating_question(
+                current_findings,
+                differential,
+                pattern_state,
+                clinical_facts_registry
+            )
+            if discriminating_q:
+                return discriminating_q
+
+        # PRIORITY 3b: Ask about new/related findings (pattern-based)
         unknown_findings = self._get_unknown_related_findings(current_findings)
 
         if not unknown_findings:
-            # If no related findings to ask about, return default
             return {
-                "question": "Have all key findings been evaluated?",
+                "question": "All patterns have been evaluated.",
                 "target_feature": None,
-                "reason": "All related findings for current patterns are known",
-                "priority": "low"
+                "type": "complete",
+                "reason": "Diagnostic evaluation complete",
+                "priority": "low",
+                "allowed_answers": []
             }
 
-        # Score findings by discriminating value
-        scored_findings = self._score_findings(unknown_findings, current_findings)
+        scored_findings = self._score_findings(unknown_findings, current_findings, differential=differential)
 
-        # Select highest-scoring finding
-        if scored_findings:
-            target_feature, score, reason = scored_findings[0]
+        # Filter scored findings to skip questions about already-known facts
+        valid_scored_findings = [
+            (feature, score, reason) for feature, score, reason in scored_findings
+            if self._should_ask_question(feature, clinical_facts_registry)
+        ]
+
+        if valid_scored_findings:
+            target_feature, score, reason = valid_scored_findings[0]
             priority = self._determine_priority(score, target_feature, current_findings)
+            allowed_answers = self._get_allowed_answers(target_feature)
+
+            # Mark new pattern as "needs characterization"
+            if target_feature not in pattern_state:
+                pattern_state[target_feature] = {
+                    "is_complete": False,
+                    "characteristics": {}
+                }
 
             return {
                 "question": f"Is {self._humanize_feature(target_feature)} present?",
                 "target_feature": target_feature,
+                "type": "primary",
                 "reason": reason,
-                "priority": priority
+                "priority": priority,
+                "allowed_answers": allowed_answers
             }
 
         return {
             "question": "Unable to determine next question",
             "target_feature": None,
+            "type": "unknown",
             "reason": "No unknown findings to evaluate",
-            "priority": "low"
+            "priority": "low",
+            "allowed_answers": []
+        }
+
+    def _select_location_question(self, location_state: LocationState) -> Optional[Dict]:
+        """Select next location context question (TIER 1 PRIORITY).
+
+        Location context is MANDATORY before asking about characteristics or related findings.
+        Questions follow strict priority order:
+        1. laterality (right/left/bilateral)
+        2. cranio_caudal (upper/middle/lower/diffuse)
+        3. axial_distribution (subpleural/peribronchovascular/central/diffuse)
+        4. extent (focal/multifocal/diffuse)
+        5. symmetry (symmetric/asymmetric/unilateral)
+        6. subpleural_sparing (if HP suspected)
+
+        Returns:
+            Question dict or None if location context is complete
+        """
+        # Get next unanswered location field
+        next_field = location_state.get_next_question_field()
+
+        if next_field is None:
+            # All required location fields answered
+            return None
+
+        # Get question template from library
+        question_template = self.location_question_library.get_question(next_field, language="en")
+
+        if question_template is None:
+            return None
+
+        # Format allowed_answers to include 'type' field for consistency
+        formatted_answers = [
+            {
+                "label": opt["label"],
+                "value": opt["value"],
+                "type": "location"  # All location answers are 'location' type
+            }
+            for opt in question_template.get("allowed_answers", [])
+        ]
+
+        return {
+            "question": question_template.get("question", ""),
+            "target_feature": f"location_{next_field}",
+            "type": "location",
+            "tier": 1,
+            "location_field": next_field,
+            "reason": question_template.get("reason_en", "Establishing spatial context for accurate diagnosis"),
+            "priority": question_template.get("priority", "critical"),
+            "allowed_answers": formatted_answers
+        }
+
+    def _select_discriminating_question(self,
+                                       current_findings: Set[str],
+                                       differential: Dict,
+                                       pattern_state: Dict,
+                                       clinical_facts_registry: ClinicalFactsRegistry) -> Optional[Dict]:
+        """Select question that best discriminates between current diagnoses.
+
+        DIFFERENTIAL-DRIVEN strategy:
+        1. Get discriminating features for current diagnostic candidates
+        2. Filter to only unknown features
+        3. Score by diagnostic value (how well they distinguish diagnoses)
+        4. Return highest-scoring discriminating question
+
+        Returns None if no discriminating features available.
+        """
+        # Get current diagnostic candidates
+        candidates = []
+        primary = differential.get('primary_candidate')
+        if primary:
+            candidates.append(primary)
+        candidates.extend(differential.get('alternative_candidates', []))
+
+        if len(candidates) < 2:
+            # Only one diagnosis - not a discrimination scenario
+            return None
+
+        # Get features that discriminate between current diagnoses
+        discriminating = self.diagnostic_feature_map.get_discriminating_features_for_differential(candidates)
+
+        if not discriminating:
+            return None
+
+        # Build set of answered features (including both positive and negative answers)
+        answered_features = set(current_findings)
+        for finding in current_findings:
+            # If we have no_<feature>, the feature itself has been answered
+            if finding.startswith('no_'):
+                base_feature = finding[3:]  # Remove 'no_' prefix
+                answered_features.add(base_feature)
+            # If we have <feature>, also add the no_ version to mark as answered
+            elif f'no_{finding}' not in current_findings:
+                # Only add if we don't have the explicit no_ version
+                pass
+
+        # Filter to unknown findings
+        unknown_discriminating = discriminating - answered_features
+
+        if not unknown_discriminating:
+            return None
+
+        # Score discriminating features by diagnostic value
+        scored = self.diagnostic_feature_map.filter_features_by_diagnostic_value(
+            unknown_discriminating, candidates
+        )
+
+        if not scored:
+            return None
+
+        # Filter by registry (skip if already known)
+        for target_feature, score in scored:
+            if not self._should_ask_question(target_feature, clinical_facts_registry):
+                continue
+
+            priority = "critical" if score >= 9 else "high" if score >= 7 else "medium"
+
+            return {
+                "question": f"Is {self._humanize_feature(target_feature)} present?",
+                "target_feature": target_feature,
+                "type": "discriminating",
+                "reason": f"Distinguishes between {candidates[0]} and alternatives (value: {score:.1f})",
+                "priority": priority,
+                "allowed_answers": self._get_allowed_answers(target_feature)
+            }
+
+        return None
+
+    def _select_high_value_discriminator(
+        self,
+        current_findings: Set[str],
+        differential: Dict,
+        clinical_facts_registry: ClinicalFactsRegistry,
+    ) -> Optional[Dict]:
+        """
+        Select highest-value discriminator between current competing diagnoses.
+
+        NEW Phase 3 method: Evidence-based question selection.
+
+        Uses diagnostic_discriminators and diagnostic_value_calculator
+        instead of pattern relationships.
+
+        Returns None if no high-value discriminators available.
+        """
+        # Get primary diagnosis and alternatives
+        primary = differential.get("primary_candidate")
+        alternatives = differential.get("alternative_candidates", [])
+
+        if not primary or len(alternatives) < 1:
+            return None
+
+        # Get all discriminators needed for this differential
+        all_discriminators = get_discriminators_for_differential(primary, alternatives)
+
+        if not all_discriminators:
+            return None
+
+        # Build set of answered features
+        answered_features = set(current_findings)
+        for finding in current_findings:
+            if finding.startswith("no_"):
+                base = finding[3:]
+                answered_features.add(base)
+
+        # Get top competing diagnoses (first two by score)
+        all_candidates = [primary] + alternatives
+        competing_pair = all_candidates[: min(2, len(all_candidates))]
+
+        if len(competing_pair) < 2:
+            return None
+
+        primary_comp = competing_pair[0]
+        alternative_comp = competing_pair[1]
+
+        # Get discriminators for this pair
+        pair_discriminators = get_discriminators_for_pair(primary_comp, alternative_comp)
+
+        if not pair_discriminators:
+            return None
+
+        # Find highest-value unanswered discriminator
+        best_feature = None
+        best_dv = 0
+
+        for feature in pair_discriminators:
+            # Skip if already answered
+            if feature in answered_features or f"no_{feature}" in answered_features:
+                continue
+
+            # Skip if already in registry
+            if not self._should_ask_question(feature, clinical_facts_registry):
+                continue
+
+            # Calculate diagnostic value
+            dv = self.diagnostic_value_calculator.calculate_diagnostic_value(
+                feature, primary_comp, alternative_comp
+            )
+
+            if dv > best_dv:
+                best_dv = dv
+                best_feature = feature
+
+        if not best_feature or best_dv == 0:
+            return None
+
+        # Categorize DV
+        dv_category = self.diagnostic_value_calculator.categorize_dv(best_dv)
+
+        # Set priority based on DV
+        if dv_category == "pathognomonic":
+            priority = "critical"
+        elif dv_category in ("very_high", "high"):
+            priority = "high"
+        else:
+            priority = "medium"
+
+        # Create reason with diagnostic explanation
+        reason = f"Discriminator between {primary_comp} and {alternative_comp} (diagnostic value: {best_dv})"
+
+        return {
+            "question": f"Is {self._humanize_feature(best_feature)} present?",
+            "target_feature": best_feature,
+            "type": "discriminating",
+            "competing_diagnoses": [primary_comp, alternative_comp],
+            "diagnostic_value": best_dv,
+            "dv_category": dv_category,
+            "reason": reason,
+            "priority": priority,
+            "allowed_answers": self._get_allowed_answers(best_feature),
         }
 
     def _get_unknown_related_findings(self, current_findings: Set[str]) -> Set[str]:
         """Get all unknown related findings for currently known patterns.
 
         For each known finding, collect its related_findings that are unknown.
+
+        A finding is considered "known" if either:
+        - The positive version is in current_findings (e.g., 'honeycombing')
+        - A negative version is in current_findings (e.g., 'no_honeycombing' or 'reticulation_no_honeycombing')
+
+        This ensures negative answers don't trigger the same question again.
+        Handles multiple negative formats:
+        - no_X (direct negative)
+        - pattern_no_X (characteristic negative, e.g., reticulation_no_honeycombing)
         """
         unknown = set()
+
+        # Build set of all answered findings (positive and negative versions)
+        answered_findings = set(current_findings)
+
+        for finding in current_findings:
+            # Handle format: no_X (e.g., no_traction_bronchiectasis, no_honeycombing)
+            if finding.startswith('no_'):
+                base_finding = finding[3:]  # Remove 'no_' prefix
+                answered_findings.add(base_finding)
+                answered_findings.add(f'no_{base_finding}')
+
+            # Handle format: pattern_no_X (e.g., reticulation_no_honeycombing)
+            elif '_no_' in finding:
+                # Split on '_no_' to get the base finding name
+                parts = finding.split('_no_')
+                if len(parts) >= 2:
+                    base_finding = parts[-1]  # Get X from pattern_no_X
+                    answered_findings.add(base_finding)
+                    answered_findings.add(f'no_{base_finding}')
+
+            # If positive base finding (no underscores or not a special format)
+            else:
+                if '_' not in finding or finding in self.patterns:
+                    # Mark both positive and negative versions as answered
+                    answered_findings.add(f'no_{finding}')
+                    # Also handle if it's a characteristic (has underscore)
+                    if '_' in finding:
+                        # Extract base pattern name (e.g., 'honeycombing' from 'reticulation_honeycombing')
+                        parts = finding.split('_')
+                        if len(parts) == 2:
+                            base = parts[-1]
+                            answered_findings.add(f'no_{base}')
 
         for finding_id in current_findings:
             if finding_id in self.patterns:
                 pattern = self.patterns[finding_id]
                 related = set(pattern.get('related_findings', []))
-                # Add related findings that are not yet known
-                unknown.update(related - current_findings)
+
+                # Filter by answered findings (base logic)
+                potential_unknown = related - answered_findings
+
+                # Further filter by concept resolution: exclude findings whose concepts are already resolved
+                # This prevents asking about traction_bronchiectasis if it was already answered
+                # as reticulation_with_traction during characteristic questions
+                truly_unknown = self.concept_resolution.get_unresolved_related_findings(
+                    potential_unknown,
+                    current_findings
+                )
+
+                unknown.update(truly_unknown)
 
         return unknown
 
     def _score_findings(self,
                        unknown_findings: Set[str],
-                       current_findings: Set[str]) -> List[tuple]:
+                       current_findings: Set[str],
+                       differential: Dict = None) -> List[tuple]:
         """Score unknown findings by their discriminating value.
 
         Higher score = more likely to narrow differential diagnosis.
@@ -136,7 +579,7 @@ class QuestionEngine:
                 continue
 
             score = self._calculate_discriminating_value(finding_id, current_findings)
-            reason = self._generate_reason(finding_id, current_findings)
+            reason = self._generate_reason(finding_id, current_findings, differential=differential)
 
             # Calculate position weight: earlier appearance in related_findings = higher priority
             position_weight = self._get_position_weight(finding_id, current_findings)
@@ -221,28 +664,54 @@ class QuestionEngine:
 
         return score
 
-    def _generate_reason(self, finding_id: str, current_findings: Set[str]) -> str:
-        """Generate human-readable reason for asking about this finding."""
+    def _generate_reason(self, finding_id: str, current_findings: Set[str],
+                         differential: Dict = None) -> str:
+        """Generate human-readable diagnostic reason for asking about this finding.
+
+        Prioritizes diagnostic reasoning over pattern relationships.
+        Shows which diagnoses this finding would help discriminate between.
+        """
         if finding_id not in self.patterns:
             return f"Evaluate {finding_id} to narrow differential"
 
         pattern = self.patterns[finding_id]
         finding_name = pattern.get('russian_name', finding_id)
 
-        # Check if this finding appears in related_findings of current patterns
-        connections = []
-        for current_id in current_findings:
-            if current_id in self.patterns:
-                current_pattern = self.patterns[current_id]
-                if finding_id in current_pattern.get('related_findings', []):
-                    current_name = current_pattern.get('russian_name', current_id)
-                    connections.append(current_name)
+        # If differential provided, explain diagnostic value
+        if differential:
+            candidates = []
+            primary = differential.get('primary_candidate')
+            if primary:
+                candidates.append(primary)
+            candidates.extend(differential.get('alternative_candidates', []))
 
-        if connections:
-            connected = ", ".join(connections[:2])  # Show up to 2 connections
-            return f"{finding_name} directly relates to {connected}"
+            if len(candidates) >= 2:
+                # Check which diagnoses this finding helps discriminate
+                discriminating = self.diagnostic_feature_map.get_discriminating_features_for_differential(candidates)
 
-        return f"{finding_name} is important to evaluate"
+                if finding_id in discriminating:
+                    # This finding distinguishes between current diagnoses
+                    # Map diagnosis IDs to readable names
+                    diagnosis_names = {
+                        'uip': 'UIP', 'definite_uip': 'Definite UIP', 'probable_uip_pattern': 'Probable UIP',
+                        'fibrotic_nsip': 'Fibrotic NSIP', 'fibrotic_hp': 'Chronic HP',
+                        'organizing_pneumonia': 'Organizing Pneumonia',
+                        'acute_infection': 'Acute Infection', 'necrotizing_infection': 'Necrotizing Infection'
+                    }
+                    primary_name = diagnosis_names.get(candidates[0], candidates[0])
+                    alternatives_str = " или ".join([diagnosis_names.get(c, c) for c in candidates[1:3]])
+                    return f"Помогает отличить {alternatives_str} от {primary_name}"
+
+        # Fallback: Show diagnostic importance without pattern relationships
+        # Don't use "directly relates to" language - focus on diagnostic value
+        supports = set(pattern.get('supports', []))
+        excludes = set(pattern.get('excludes', []))
+
+        if supports or excludes:
+            # This finding helps identify or exclude certain diagnoses
+            return f"Помогает подтвердить или исключить некоторые диагнозы"
+
+        return f"{finding_name} важен для оценки дифференциального диагноза"
 
     def _determine_priority(self, score: float, finding_id: str, current_findings: Set[str]) -> str:
         """Determine priority level based on score and context."""
@@ -263,6 +732,94 @@ class QuestionEngine:
             return name.lower()
         return feature_id.replace('_', ' ')
 
+    def _get_allowed_answers(self, target_feature: str) -> List[Dict[str, str]]:
+        """Get allowed answer options from Knowledge Base for a given feature.
+
+        Returns list of answer dictionaries with structure:
+        {
+            "label": "Display text",
+            "value": "ID to add to findings",
+            "type": "negative|positive|characteristic|uncertain"
+        }
+
+        Answers come from the pattern's report_phrases and characteristic_labels.
+        If pattern not found, returns fallback answers.
+
+        Args:
+            target_feature: Pattern ID being asked about
+
+        Returns:
+            List of answer option dictionaries
+        """
+        if target_feature not in self.patterns:
+            # Fallback for unknown patterns
+            return self._get_fallback_answers(target_feature)
+
+        pattern = self.patterns[target_feature]
+        answers = []
+
+        # Answer 1: Negative (Нет)
+        answers.append({
+            "label": "Нет",
+            "value": f"no_{target_feature}",
+            "type": "negative"
+        })
+
+        # Answer 2: Positive (Есть)
+        answers.append({
+            "label": "Есть",
+            "value": target_feature,
+            "type": "positive"
+        })
+
+        # Answers 3+: Characteristics from report_phrases + characteristic_labels
+        report_phrases = pattern.get("report_phrases", {})
+        characteristic_labels = pattern.get("characteristic_labels", {})
+
+        for key in report_phrases.keys():
+            label = characteristic_labels.get(key, key.replace('_', ' ').title())
+            answers.append({
+                "label": label,
+                "value": f"{target_feature}_{key}",
+                "type": "characteristic"
+            })
+
+        # Last answer: Uncertain (Сомневаюсь)
+        answers.append({
+            "label": "Сомневаюсь",
+            "value": f"uncertain_{target_feature}",
+            "type": "uncertain"
+        })
+
+        return answers
+
+    def _get_fallback_answers(self, target_feature: str) -> List[Dict[str, str]]:
+        """Return fallback answers when pattern is not found in Knowledge Base.
+
+        Args:
+            target_feature: Pattern ID being asked about
+
+        Returns:
+            List of basic answer options (Нет, Есть, Сомневаюсь)
+        """
+        return [
+            {
+                "label": "Нет",
+                "value": f"no_{target_feature}",
+                "type": "negative"
+            },
+            {
+                "label": "Есть",
+                "value": target_feature,
+                "type": "positive"
+            },
+            {
+                "label": "Сомневаюсь",
+                "value": f"uncertain_{target_feature}",
+                "type": "uncertain"
+            }
+        ]
+
     def get_pattern_info(self, pattern_id: str) -> Optional[Dict]:
         """Get full pattern definition by ID."""
         return self.patterns.get(pattern_id)
@@ -270,3 +827,172 @@ class QuestionEngine:
     def list_patterns(self) -> List[str]:
         """List all available pattern IDs."""
         return sorted(self.patterns.keys())
+
+    def _initialize_pattern_state(self, current_findings: Set[str]) -> Dict:
+        """Initialize pattern state tracking from current findings.
+
+        For each pattern that's been identified (has any finding related to it):
+        - Mark it as incomplete if it has characteristic_questions
+        - Track which characteristics have been answered
+
+        Args:
+            current_findings: Set of confirmed findings
+
+        Returns:
+            Dict mapping pattern_id to characterization state
+        """
+        pattern_state = {}
+        identified_patterns = set()
+
+        # Pass 1: Identify all patterns represented in findings
+        for finding in current_findings:
+            base_pattern = self._extract_base_pattern(finding)
+            if base_pattern and base_pattern in self.patterns:
+                identified_patterns.add(base_pattern)
+
+        # Pass 2: Initialize state for each pattern, track answered characteristics
+        for pattern_id in identified_patterns:
+            pattern = self.patterns[pattern_id]
+            char_questions = pattern.get("characteristic_questions", [])
+
+            # Build map of characteristic questions by their adds_finding
+            char_map = {}
+            for q in char_questions:
+                for opt in q.get("options", []):
+                    adds_finding = opt.get("adds_finding")
+                    if adds_finding:
+                        char_map[adds_finding] = q.get("id")
+
+            # Determine which characteristics have been answered
+            answered_characteristics = {}
+            for finding in current_findings:
+                if finding in char_map:
+                    answered_characteristics[char_map[finding]] = finding
+
+            # Check if pattern is complete (all characteristics answered)
+            is_complete = (
+                len(char_questions) > 0 and
+                len(answered_characteristics) >= len(char_questions)
+            )
+
+            pattern_state[pattern_id] = {
+                "is_complete": is_complete,
+                "characteristics": answered_characteristics,
+                "total_characteristics": len(char_questions)
+            }
+
+        return pattern_state
+
+    def _extract_base_pattern(self, finding: str) -> str:
+        """Extract base pattern ID from a finding ID.
+
+        Examples:
+            'reticulation' → 'reticulation'
+            'reticulation_mild' → 'reticulation'
+            'reticulation_subpleural' → 'reticulation'
+            'no_traction_bronchiectasis' → 'traction_bronchiectasis'
+
+        Args:
+            finding: Finding ID
+
+        Returns:
+            Base pattern ID or None if not recognized
+        """
+        # Handle negative findings
+        if finding.startswith("no_"):
+            finding = finding[3:]  # Remove "no_"
+
+        # Handle uncertain findings
+        if finding.startswith("uncertain_"):
+            finding = finding[10:]  # Remove "uncertain_"
+
+        # Try exact match first
+        if finding in self.patterns:
+            return finding
+
+        # Try to find base pattern by matching pattern IDs
+        for pattern_id in self.patterns.keys():
+            if finding.startswith(pattern_id + "_"):
+                return pattern_id
+
+        return None
+
+    def _get_incomplete_patterns(self, pattern_state: Dict) -> List[str]:
+        """Get list of patterns that need more characterization.
+
+        Args:
+            pattern_state: Dict of pattern characterization status
+
+        Returns:
+            List of pattern IDs that are not complete, sorted by priority
+        """
+        incomplete = []
+
+        for pattern_id, state in pattern_state.items():
+            if not state.get("is_complete", False):
+                incomplete.append(pattern_id)
+
+        # Sort by priority (patterns with fewer characteristics answered first)
+        def sort_key(pattern_id):
+            state = pattern_state[pattern_id]
+            characteristics = state.get("characteristics", {})
+            # Earlier patterns (more fundamental) get higher priority
+            pattern_list = sorted(self.patterns.keys())
+            pattern_index = pattern_list.index(pattern_id) if pattern_id in pattern_list else 999
+            return (len(characteristics), pattern_index)
+
+        incomplete.sort(key=sort_key)
+        return incomplete
+
+    def _get_next_characteristic_question(self, pattern_id: str, state: Dict) -> Dict:
+        """Get the next characteristic question to ask about a pattern.
+
+        Args:
+            pattern_id: Pattern being characterized
+            state: Current characterization state for this pattern
+
+        Returns:
+            Next characteristic question dict or None if pattern is complete
+        """
+        if pattern_id not in self.patterns:
+            return None
+
+        pattern = self.patterns[pattern_id]
+        char_questions = pattern.get("characteristic_questions", [])
+
+        if not char_questions:
+            # No characteristics defined, mark as complete
+            state["is_complete"] = True
+            return None
+
+        answered = state.get("characteristics", {})
+
+        # Find first unanswered question by priority
+        for q in sorted(char_questions, key=lambda x: x.get("priority", 999)):
+            q_id = q.get("id")
+            if q_id not in answered:
+                return q
+
+        # All questions answered, mark as complete
+        state["is_complete"] = True
+        return None
+
+    def _format_characteristic_answers(self, options: List[Dict]) -> List[Dict]:
+        """Format characteristic question options into allowed_answers format.
+
+        Args:
+            options: List of option dicts from characteristic_questions
+
+        Returns:
+            List of allowed_answer dicts for API response
+        """
+        answers = []
+
+        for option in options:
+            answers.append({
+                "label": option.get("label_ru", option.get("value", "")),
+                "value": option.get("adds_finding", option.get("value", "")),
+                "type": "characteristic"
+            })
+
+        return answers

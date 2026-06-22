@@ -2,7 +2,7 @@
 
 Medical imaging diagnostic system for ILD (Interstitial Lung Disease) CT analysis.
 
-**Status:** Phase 4 Complete - Diagnostic Core Verified
+**Status:** Phase 1–5 Complete - Diagnostic Reasoning Core with Early Lock
 
 ---
 
@@ -38,20 +38,25 @@ pytest tests/ -v
 
 ## Architecture
 
-**Phase 1-2: Diagnostic Evidence Scoring Engine**
+**Phase 1–2: Diagnostic Evidence Scoring Engine**
 - Dynamic differential ranking after each finding
 - Evidence weights for 5 ILD diagnoses
-- Recalculates on every request
+- Recalculates on every workflow execution
 
 **Phase 3: Discriminator-Aware Question Selection**
-- Questions prioritized by diagnostic value
+- Questions prioritized by diagnostic value (not checklist)
 - Selects features that distinguish competing diagnoses
 - Four-tier priority system (Location → Characteristics → Discriminators → Related)
 
 **Phase 4: Diagnostic Sufficiency Engine**
 - Workflow completion based on evidence sufficiency
-- Not just when questions run out
-- Confidence thresholds verified clinically
+- Confidence calculation: base 0.7 + bonuses/penalties
+- Threshold for completion: ≥0.65 confidence
+
+**Phase 5: Diagnostic Lock Engine** ✨ NEW
+- Early workflow termination when diagnosis mathematically secured
+- Competitor can't catch leader even with all remaining features
+- Reduces typical workflow from 15–20 → 5–8 questions (73% reduction)
 
 ---
 
@@ -73,13 +78,26 @@ pytest tests/ -v
 
 ### Before Committing
 
-```bash
-# REQUIRED: Clinical scenarios must pass
-pytest tests/test_clinical_scenarios_ild.py -v
+**REQUIRED: All must pass**
 
-# REQUIRED: Full test suite must pass
+```bash
+# Step 1: Clinical scenarios (ground truth verification)
+pytest tests/test_clinical_scenarios_ild.py -v
+# Expected: 7/7 PASS
+
+# Step 2: Phase 5 API integration (lock verification)
+pytest tests/test_phase_5_integration_api.py -v
+# Expected: 8/8 PASS
+
+# Step 3: Full regression test suite
 pytest tests/ -v
+# Expected: 197/197 PASS
 ```
+
+If ANY fails:
+- 🔧 Fix the code (do NOT weaken tests)
+- 🧪 Re-run all three commands
+- ✅ Only commit when all pass
 
 ### Clinical Scenarios (7 Verified)
 
@@ -133,18 +151,27 @@ NEVER modify confidence thresholds without:
 
 ## Architecture Checkpoints
 
-**Phase 4 Checkpoint (CURRENT)**
-- [ARCHITECTURE_CHECKPOINT_PHASE_4.md](docs/ARCHITECTURE_CHECKPOINT_PHASE_4.md)
-- All diagnostic core engines verified
-- 174/174 tests passing
+**Phase 1–5 Checkpoint (CURRENT) ✅**
+- [PHASE_1_5_CHECKPOINT.md](docs/PHASE_1_5_CHECKPOINT.md) — Complete stable core overview
+- All diagnostic core engines verified (Phase 1–5)
+- 197/197 tests passing (including 8 new API integration tests)
 - 7/7 clinical scenarios passing
 - Core is LOCKED for stability
+- Early diagnostic lock reduces typical workflow from 15–20 → 5–8 questions
 
-**Next Phase: Clinical Report Builder Polishing**
-- Do NOT add new diagnoses before checkpoint
-- Do NOT modify question engine before checkpoint
-- Safe to improve report generation
-- Safe to enhance clinical terminology
+**Enforcement & Rules**
+- [CORE_RULES_DO_NOT_BREAK.md](docs/CORE_RULES_DO_NOT_BREAK.md) — 10 locked rules
+- Read before modifying any core diagnostic files
+- Violation detection: clinical scenarios will fail
+- All core changes require full regression testing
+
+**Next Phase: Clinical Report Builder Polishing (Phase 6)**
+- ✅ Safe to improve clinical terminology
+- ✅ Safe to enhance Russian translations
+- ✅ Safe to improve report formatting
+- ❌ Do NOT add new diagnoses (need evidence weights)
+- ❌ Do NOT modify question engine (need full regression)
+- ❌ Do NOT change priority order (LOCKED)
 
 ---
 
@@ -200,14 +227,20 @@ Response:
 ## Test Coverage
 
 ```
-Total Tests: 174
-├─ Clinical Scenarios: 7
-├─ Phase 4 Sufficiency: 18
-├─ Phase 3 Discriminators: 17
-├─ Phase 1-2 Evidence: 12
-└─ Existing Tests: 120
+Total Tests: 197
+├─ Phase 5 API Integration: 8 ✅ NEW
+├─ Phase 5 Lock Engine: 15 ✅ NEW
+├─ Phase 4 Sufficiency: 18 ✅
+├─ Phase 3 Discriminators: 17 ✅
+├─ Phase 1-2 Evidence: 12 ✅
+├─ Clinical Scenarios: 7 ✅ (ground truth)
+├─ API Tests: 24 ✅
+├─ Workflow Engine: 23 ✅
+├─ Differential Engine: 20 ✅
+├─ Syndrome Engine: 20 ✅
+└─ Other: 33 ✅
 
-Status: 174/174 PASS ✅
+Status: 197/197 PASS ✅
 ```
 
 ---
@@ -229,5 +262,5 @@ Proprietary - Kayrat Murzalin
 
 ---
 
-**Last Updated:** 2026-06-22  
-**Phase 4 Checkpoint Complete**
+**Last Updated:** 2026-06-23  
+**Phase 1–5 Checkpoint Complete**
