@@ -361,9 +361,15 @@ class WorkflowEngine:
                 "recommended_checks": [],
             }
 
-        # Get primary and alternatives
-        primary = evidence_scores[0] if evidence_scores else None
-        alternatives = evidence_scores[1:] if len(evidence_scores) > 1 else []
+        # FIXED: Sort by score (highest first) to get actual leader diagnosis
+        # LocationEvidenceAdapter may have adjusted scores, so list order != score order
+        sorted_scores = sorted(evidence_scores, key=lambda x: x.score, reverse=True)
+
+        primary = sorted_scores[0] if sorted_scores else None
+        alternatives = sorted_scores[1:] if len(sorted_scores) > 1 else []
+
+        # Debug: Show which diagnosis is actually leading
+        print("FINAL LEADER:", primary.diagnosis if primary else None)
 
         return {
             "primary_candidate": primary.diagnosis if primary else None,
