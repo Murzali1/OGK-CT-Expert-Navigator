@@ -85,87 +85,52 @@ class WorkflowEngine:
         # Step 1b: Evidence-Based Differential - Recalculate after each finding
         # This is the NEW mechanism - differential is live, not static
 
-        # TRACE: Log entry point
-        logger.info("\n" + "="*80)
-        logger.info("TRACE: WorkflowEngine.execute_workflow() Step 1b - Evidence Calculation")
-        logger.info("="*80)
-        logger.info(f"Line 85: Calling evidence_engine.recalculate(findings)")
-        logger.info(f"  Raw findings: {findings}")
-
         # Calculate base evidence from clinical findings
         evidence_scores = self.evidence_engine.recalculate(findings)
 
-        # TRACE: Log base evidence scores
-        logger.info(f"\nLine 85 RESULT: Base evidence scores (BEFORE location adapter):")
-        if evidence_scores:
-            for hyp in sorted(evidence_scores, key=lambda x: x.score, reverse=True):
-                logger.info(f"  {hyp.diagnosis}: {hyp.score:.1f}")
-        else:
-            logger.info("  (empty)")
-
         # NEW: Apply location-based evidence adjustments to scores
         # Location context can suppress or boost diagnoses based on spatial distribution
-        logger.info(f"\nLine 103: Checking location_state: {location_state is not None}")
-
         if location_state and location_state.location_context:
-            logger.info(f"Line 105: Location state exists, calling adapter")
             location_context_dict = location_state.location_context.__dict__
 
-            logger.info(f"\nLine 108: Location context:")
-            for key, val in location_context_dict.items():
-                logger.info(f"  {key}: {val}")
-
             # Get location-derived findings
-            logger.info(f"\nLine 112: Calling convert_to_evidence_findings()")
             derived_findings = self.location_evidence_adapter.convert_to_evidence_findings(
                 location_context_dict
             )
-            logger.info(f"Line 115 RESULT: Derived findings: {derived_findings}")
 
             # Convert scores to dict, apply location adjustments, update evidence_scores
             if evidence_scores:
-                logger.info(f"\nLine 119: Evidence scores exist, applying location adjustments")
                 scores_dict = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
 
-                logger.info(f"Line 122: Calling apply_location_evidence()")
                 adjusted_scores = self.location_evidence_adapter.apply_location_evidence(
                     scores_dict,
                     location_context_dict
                 )
-
-                logger.info(f"\nLine 127 RESULT: Adjusted evidence scores (AFTER location adapter):")
-                for diagnosis in sorted(adjusted_scores.keys()):
-                    original = scores_dict.get(diagnosis, 0)
-                    adjusted = adjusted_scores[diagnosis]
-                    delta = adjusted - original
-                    delta_sign = "+" if delta >= 0 else ""
-                    logger.info(f"  {diagnosis}: {original:.1f} → {adjusted:.1f} ({delta_sign}{delta:.1f})")
 
                 # Update scores in evidence_scores objects
                 for hyp in evidence_scores:
                     hyp.score = adjusted_scores.get(hyp.diagnosis, hyp.score)
 
                 # TEMPORARY DEBUG LOGGING - After LocationEvidenceAdapter
-                logger.info("========== LOCATION DEBUG ==========")
-                logger.info(f"Raw findings: {findings}")
-                logger.info(f"Location context: laterality={location_state.location_context.laterality}, cranio_caudal={location_state.location_context.cranio_caudal}, axial_distribution={location_state.location_context.axial_distribution}, extent={location_state.location_context.extent}, symmetry={location_state.location_context.symmetry}")
-                logger.info(f"Evidence scores BEFORE adapter: {scores_dict}")
-                logger.info(f"Evidence scores AFTER adapter: {adjusted_scores}")
-                logger.info("====================================")
-        else:
-            logger.info(f"Line 145: No location state, skipping location adapter")
+                print("\n========== LOCATION DEBUG ==========")
+                print(f"Raw findings: {findings}")
+                print(f"Location context: {location_state}")
+                print(f"Evidence scores BEFORE adapter: {scores_dict}")
+                print(f"Evidence scores AFTER adapter: {adjusted_scores}")
+                print("====================================\n")
 
         # Convert evidence to differential
         differential_early = self._convert_evidence_to_differential(evidence_scores)
 
         # TEMPORARY DEBUG LOGGING - Before QuestionEngine
-        logger.info("========== QUESTION ENGINE INPUT ==========")
+        print("\n========== QUESTION ENGINE INPUT ==========")
         if isinstance(differential_early, dict):
-            logger.info(f"Differential passed to QuestionEngine: primary={differential_early.get('primary_candidate')}, alternatives={differential_early.get('alternative_candidates')}")
-            logger.info(f"Top diagnosis: {differential_early.get('primary_candidate')}")
+            print(f"Differential passed: {differential_early}")
+            print(f"Top diagnosis: {differential_early.get('primary_candidate')}")
         else:
-            logger.info(f"Differential passed to QuestionEngine: {differential_early}")
-        logger.info("===========================================")
+            print(f"Differential passed: {differential_early}")
+            print(f"Top diagnosis: {differential_early[0] if differential_early else None}")
+        print("===========================================\n")
 
         # Step 1c: Question Engine - Determine next question (differential-driven + location-first)
         next_question = self.question_engine.select_next_question(
