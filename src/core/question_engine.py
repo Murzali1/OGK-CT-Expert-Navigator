@@ -100,7 +100,8 @@ class QuestionEngine:
         clinical_facts_registry: ClinicalFactsRegistry = None,
         differential: Dict = None,
         location_state: LocationState = None,
-        evidence_scores: List = None
+        evidence_scores: List = None,
+        syndrome_result: "SyndromeDetectionResult" = None
     ) -> Dict[str, any]:
         """Select next question using NEW PRIORITY HIERARCHY.
 
@@ -139,6 +140,9 @@ class QuestionEngine:
         print(f"Findings: {current_findings}")
         print(f"Location state: {location_state}")
         print(f"Differential: {differential}")
+        if syndrome_result:
+            print(f"Syndrome: {syndrome_result.primary_syndrome}")
+            print(f"Allowed domains: {syndrome_result.allowed_question_domains}")
         print("===========================================\n")
 
         # ========== EARLY EXIT: DIAGNOSTIC LOCK CHECK (Phase 5) ==========
@@ -181,20 +185,28 @@ class QuestionEngine:
             )
 
             if next_char:
-                priority_val = next_char.get("priority", "high")
-                # Ensure priority is a string (may be int from JSON)
-                if isinstance(priority_val, int):
-                    priority_val = ["low", "medium", "high", "critical"][min(priority_val - 1, 3)]
+                # NEW Phase 5.6: Check if this question is allowed by active syndrome
+                target_feature = next_char["id"]
+                if not self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+                    # Skip this question, not allowed by syndrome
+                    print(f"[SYNDROME FILTER] Skipping characteristic question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
+                    # Mark as complete so we move to next
+                    pattern_state[pattern_id]["is_complete"] = True
+                else:
+                    priority_val = next_char.get("priority", "high")
+                    # Ensure priority is a string (may be int from JSON)
+                    if isinstance(priority_val, int):
+                        priority_val = ["low", "medium", "high", "critical"][min(priority_val - 1, 3)]
 
-                return {
-                    "question": next_char.get("question_ru", next_char.get("question", "")),
-                    "target_feature": next_char["id"],
-                    "type": "characteristic",
-                    "parent_pattern": pattern_id,
-                    "reason": f"Characterizing {self._humanize_feature(pattern_id)}",
-                    "priority": str(priority_val),
-                    "allowed_answers": self._format_characteristic_answers(next_char.get("options", []))
-                }
+                    return {
+                        "question": next_char.get("question_ru", next_char.get("question", "")),
+                        "target_feature": next_char["id"],
+                        "type": "characteristic",
+                        "parent_pattern": pattern_id,
+                        "reason": f"Characterizing {self._humanize_feature(pattern_id)}",
+                        "priority": str(priority_val),
+                        "allowed_answers": self._format_characteristic_answers(next_char.get("options", []))
+                    }
 
         # ========== TIER 2: HIGH-VALUE DISCRIMINATORS (NEW Phase 3) ==========
         # PRIORITY 2: Evidence-based discriminator selection
@@ -205,8 +217,13 @@ class QuestionEngine:
                 clinical_facts_registry
             )
             if high_value_q:
-                logger.info(f"Selected high-value discriminator: {high_value_q['target_feature']} (DV={high_value_q.get('diagnostic_value', 0)})")
-                return high_value_q
+                # NEW Phase 5.6: Check if allowed by syndrome
+                target_feature = high_value_q.get("target_feature")
+                if self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+                    logger.info(f"Selected high-value discriminator: {target_feature} (DV={high_value_q.get('diagnostic_value', 0)})")
+                    return high_value_q
+                else:
+                    print(f"[SYNDROME FILTER] Blocking high-value discriminator {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
 
         # ========== TIER 3: RELATED FINDINGS (WITH DISCRIMINATION) ==========
         # PRIORITY 3a: DIFFERENTIAL-DRIVEN (if differential available)
@@ -218,7 +235,12 @@ class QuestionEngine:
                 clinical_facts_registry
             )
             if discriminating_q:
-                return discriminating_q
+                # NEW Phase 5.6: Check if allowed by syndrome
+                target_feature = discriminating_q.get("target_feature")
+                if self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+                    return discriminating_q
+                else:
+                    print(f"[SYNDROME FILTER] Blocking discriminating question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
 
         # PRIORITY 3b: Ask about new/related findings (pattern-based)
         unknown_findings = self._get_unknown_related_findings(current_findings)
@@ -243,6 +265,25 @@ class QuestionEngine:
 
         if valid_scored_findings:
             target_feature, score, reason = valid_scored_findings[0]
+
+            # NEW Phase 5.6: Check if allowed by syndrome
+            if not self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+                print(f"[SYNDROME FILTER] Blocking related finding question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
+                # Skip to next finding
+                valid_scored_findings = valid_scored_findings[1:]
+                if valid_scored_findings:
+                    target_feature, score, reason = valid_scored_findings[0]
+                else:
+                    # No more valid findings
+                    return {
+                        "question": "All clinically relevant patterns have been evaluated.",
+                        "target_feature": None,
+                        "type": "complete",
+                        "reason": "Diagnostic evaluation complete (syndrome constraints met)",
+                        "priority": "low",
+                        "allowed_answers": []
+                    }
+
             priority = self._determine_priority(score, target_feature, current_findings)
             allowed_answers = self._get_allowed_answers(target_feature)
 
@@ -1003,3 +1044,31 @@ class QuestionEngine:
             })
 
         return answers
+
+    def _is_question_allowed_by_syndrome(
+        self,
+        target_feature: str,
+        syndrome_result: "SyndromeDetectionResult"
+    ) -> bool:
+        """Check if a question is allowed by active syndrome constraints.
+
+        Args:
+            target_feature: The finding being asked about
+            syndrome_result: SyndromeDetectionResult with allowed/suppressed domains
+
+        Returns:
+            True if question is allowed, False if suppressed by syndrome
+        """
+        if not syndrome_result or not syndrome_result.primary_syndrome:
+            return True  # No syndrome active, all questions allowed
+
+        # If there are suppressed features, check against them
+        if target_feature in syndrome_result.suppressed_features:
+            return False
+
+        # If there are specific allowed domains and this isn't in them, block it
+        if syndrome_result.allowed_question_domains:
+            return target_feature in syndrome_result.allowed_question_domains
+
+        # No restrictions
+        return True

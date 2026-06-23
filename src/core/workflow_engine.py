@@ -17,6 +17,7 @@ from .diagnostic_evidence_engine import DiagnosticEvidenceEngine
 from .diagnostic_sufficiency_engine import DiagnosticSufficiencyEngine
 from .diagnostic_lock_engine import DiagnosticLockEngine
 from .location_evidence_adapter import LocationEvidenceAdapter
+from .syndrome_formation_engine import SyndromeFormationEngine
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +42,7 @@ class WorkflowEngine:
         self.sufficiency_engine = DiagnosticSufficiencyEngine()
         self.diagnostic_lock_engine = DiagnosticLockEngine()
         self.location_evidence_adapter = LocationEvidenceAdapter()
+        self.syndrome_formation_engine = SyndromeFormationEngine()
 
     def execute_workflow(self, findings: Set[str], registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, any]:
         """Execute complete diagnostic workflow.
@@ -119,6 +121,20 @@ class WorkflowEngine:
                 print(f"Evidence scores AFTER adapter: {adjusted_scores}")
                 print("====================================\n")
 
+        # NEW: Phase 5.6 - Determine active clinical syndrome(s)
+        # Syndrome constrains both differential and allowed questions
+        syndrome_formation_result = self.syndrome_formation_engine.determine_syndrome(
+            findings, location_state
+        )
+
+        print("\n========== SYNDROME FORMATION ==========")
+        print(f"Primary syndrome: {syndrome_formation_result.primary_syndrome}")
+        print(f"Confidence: {syndrome_formation_result.confidence:.2f}")
+        print(f"Allowed question domains: {syndrome_formation_result.allowed_question_domains}")
+        print(f"Suppressed features: {syndrome_formation_result.suppressed_features}")
+        print(f"Reasoning: {syndrome_formation_result.reasoning}")
+        print("========================================\n")
+
         # Convert evidence to differential
         differential_early = self._convert_evidence_to_differential(evidence_scores)
 
@@ -132,14 +148,15 @@ class WorkflowEngine:
             print(f"Top diagnosis: {differential_early[0] if differential_early else None}")
         print("===========================================\n")
 
-        # Step 1c: Question Engine - Determine next question (differential-driven + location-first)
+        # Step 1c: Question Engine - Determine next question (differential-driven + location-first + syndrome-constrained)
         next_question = self.question_engine.select_next_question(
             findings,
             pattern_state,
             clinical_facts_registry=registry,
             differential=differential_early,
             location_state=location_state,
-            evidence_scores=evidence_scores
+            evidence_scores=evidence_scores,
+            syndrome_result=syndrome_formation_result
         )
 
         # DEBUG: Log question selection when location is complete
@@ -218,6 +235,13 @@ class WorkflowEngine:
             "location_state": location_state,  # Pass location_state for session persistence
             "diagnostic_sufficiency": diagnostic_sufficiency,  # Phase 4: Sufficiency evaluation
             "diagnostic_lock": diagnostic_lock,  # Phase 5: Early termination lock
+            "syndrome_formation": {  # Phase 5.6: Syndrome Formation Layer
+                "primary_syndrome": syndrome_formation_result.primary_syndrome,
+                "secondary_syndromes": syndrome_formation_result.secondary_syndromes,
+                "confidence": syndrome_formation_result.confidence,
+                "allowed_question_domains": list(syndrome_formation_result.allowed_question_domains),
+                "suppressed_features": list(syndrome_formation_result.suppressed_features),
+            },
             "workflow_status": {
                 "total_findings": len(findings),
                 "syndromes_detected": len(detected_syndromes),
@@ -230,7 +254,8 @@ class WorkflowEngine:
                 "unknown_facts_tracked": len([f for f in registry.facts if f]),
                 "location_complete": location_state.is_location_complete(),
                 "location_missing": location_state.location_context.get_missing_fields(),
-                "diagnostic_sufficiency": diagnostic_sufficiency.get("sufficient", False)
+                "diagnostic_sufficiency": diagnostic_sufficiency.get("sufficient", False),
+                "active_syndrome": syndrome_formation_result.primary_syndrome,
             }
         }
 
