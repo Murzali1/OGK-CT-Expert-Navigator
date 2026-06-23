@@ -134,6 +134,19 @@ class QuestionEngine:
             clinical_facts_registry = ClinicalFactsRegistry()
             clinical_facts_registry.register_findings(current_findings)
 
+        # TEMPORARY DEBUG LOGGING - Inside QuestionEngine
+        logger.info("========== QUESTION ENGINE TRACE ==========")
+        logger.info(f"Current findings: {current_findings}")
+        if location_state:
+            logger.info(f"Location state: laterality={location_state.location_context.laterality if location_state.location_context else None}, extent={location_state.location_context.extent if location_state.location_context else None}, complete={location_state.is_location_complete()}")
+        else:
+            logger.info(f"Location state: None")
+        if isinstance(differential, dict):
+            logger.info(f"Differential received: primary={differential.get('primary_candidate')}, alternatives={differential.get('alternative_candidates')}")
+        else:
+            logger.info(f"Differential received: {differential}")
+        logger.info("===========================================")
+
         # ========== EARLY EXIT: DIAGNOSTIC LOCK CHECK (Phase 5) ==========
         # If leading diagnosis is mathematically secured, complete workflow early
         if evidence_scores and len(evidence_scores) > 1:

@@ -142,34 +142,32 @@ class WorkflowEngine:
                     logger.info(f"  {diagnosis}: {original:.1f} → {adjusted:.1f} ({delta_sign}{delta:.1f})")
 
                 # Update scores in evidence_scores objects
-                logger.info(f"\nLine 140: Updating evidence_scores objects with adjusted values")
                 for hyp in evidence_scores:
                     hyp.score = adjusted_scores.get(hyp.diagnosis, hyp.score)
 
-                logger.info(f"Line 142 UPDATED: Evidence scores after object update:")
-                for hyp in sorted(evidence_scores, key=lambda x: x.score, reverse=True):
-                    logger.info(f"  {hyp.diagnosis}: {hyp.score:.1f}")
+                # TEMPORARY DEBUG LOGGING - After LocationEvidenceAdapter
+                logger.info("========== LOCATION DEBUG ==========")
+                logger.info(f"Raw findings: {findings}")
+                logger.info(f"Location context: laterality={location_state.location_context.laterality}, cranio_caudal={location_state.location_context.cranio_caudal}, axial_distribution={location_state.location_context.axial_distribution}, extent={location_state.location_context.extent}, symmetry={location_state.location_context.symmetry}")
+                logger.info(f"Evidence scores BEFORE adapter: {scores_dict}")
+                logger.info(f"Evidence scores AFTER adapter: {adjusted_scores}")
+                logger.info("====================================")
         else:
             logger.info(f"Line 145: No location state, skipping location adapter")
 
-        # TRACE: Convert evidence to differential
-        logger.info(f"\nLine 147: Calling _convert_evidence_to_differential()")
+        # Convert evidence to differential
         differential_early = self._convert_evidence_to_differential(evidence_scores)
 
-        logger.info(f"Line 148 RESULT: Differential passed to QuestionEngine:")
+        # TEMPORARY DEBUG LOGGING - Before QuestionEngine
+        logger.info("========== QUESTION ENGINE INPUT ==========")
         if isinstance(differential_early, dict):
-            logger.info(f"  primary_candidate: {differential_early.get('primary_candidate')}")
-            logger.info(f"  alternative_candidates: {differential_early.get('alternative_candidates')}")
+            logger.info(f"Differential passed to QuestionEngine: primary={differential_early.get('primary_candidate')}, alternatives={differential_early.get('alternative_candidates')}")
+            logger.info(f"Top diagnosis: {differential_early.get('primary_candidate')}")
         else:
-            logger.info(f"  Type: {type(differential_early)}")
+            logger.info(f"Differential passed to QuestionEngine: {differential_early}")
+        logger.info("===========================================")
 
         # Step 1c: Question Engine - Determine next question (differential-driven + location-first)
-        logger.info(f"\nLine 152: Calling question_engine.select_next_question()")
-        logger.info(f"  findings: {findings}")
-        logger.info(f"  differential: {differential_early}")
-        logger.info(f"  location_state: {location_state is not None}")
-        logger.info(f"  evidence_scores: {len(evidence_scores) if evidence_scores else 0} items")
-
         next_question = self.question_engine.select_next_question(
             findings,
             pattern_state,
@@ -178,13 +176,6 @@ class WorkflowEngine:
             location_state=location_state,
             evidence_scores=evidence_scores
         )
-
-        logger.info(f"\nLine 160 RESULT: Question selected:")
-        logger.info(f"  type: {next_question.get('type')}")
-        logger.info(f"  target_feature: {next_question.get('target_feature')}")
-        logger.info(f"  question: {next_question.get('question')}")
-        logger.info(f"  reason: {next_question.get('reason')}")
-        logger.info("="*80 + "\n")
 
         # DEBUG: Log question selection when location is complete
         if location_state and location_state.is_location_complete() and len(location_state.answered_fields) == 5:
