@@ -124,17 +124,27 @@ DIAGNOSTIC_EVIDENCE_MAP = {
         "supporting": {
             # Key findings
             "consolidation_lobar_or_segmental": 10,
+            "consolidation": 8,
             "bronchocentric_pattern": 8,
             "air_bronchogram": 7,
 
+            # Ground glass patterns (indicates inflammatory/organizing process)
+            "ground_glass_predominance": 4,
+            "ground_glass": 5,
+
             # Supporting distributions
             "peribronchovascular_distribution": 8,
+
+            # Location-derived evidence (focal pattern supports organizing pneumonia)
+            "focal_process": 3,
+            "subpleural_distribution": 3,
         },
         "opposing": {
-            # Against OP
+            # Against OP (advanced fibrosis indicates chronic disease, not organizing)
             "honeycombing": -8,
             "traction_bronchiectasis": -7,
             "advanced_fibrosis": -9,
+            "diffuse_fibrotic_pattern": -8,
         }
     },
 }
