@@ -1,0 +1,181 @@
+{
+  "engine": "LungCancer",
+  "version": "1.0",
+  "description": "Primary lung cancer diagnostic engine supporting detection of peripheral, central, cavitating, pleural invasion, and nodal spread presentations",
+
+  "required_features": [
+    "mass",
+    "spiculation"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "spiculation",
+      "weight": 18
+    },
+    {
+      "feature": "cavitation",
+      "weight": 12
+    },
+    {
+      "feature": "pleural_thickening",
+      "weight": 14
+    },
+    {
+      "feature": "mediastinal_lymphadenopathy",
+      "weight": 11
+    },
+    {
+      "feature": "hilar_lymphadenopathy",
+      "weight": 10
+    },
+    {
+      "feature": "pleural_effusion",
+      "weight": 9
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "ground_glass",
+      "weight": 6
+    },
+    {
+      "feature": "reticulation",
+      "weight": 5
+    },
+    {
+      "feature": "atelectasis",
+      "weight": 7
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "tree_in_bud",
+      "weight": -8
+    },
+    {
+      "feature": "centrilobular_nodules",
+      "weight": -6
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "lung_cancer_peripheral",
+      "required": [
+        "mass",
+        "spiculation"
+      ],
+      "forbidden": [
+        "multiple_nodules",
+        "miliary_nodules",
+        "cavitation"
+      ],
+      "clinical_context": "malignant_periphery",
+      "severity": "moderate"
+    },
+    {
+      "name": "lung_cancer_central",
+      "required": [
+        "mass"
+      ],
+      "major": [
+        "hilar_lymphadenopathy",
+        "atelectasis"
+      ],
+      "forbidden": [
+        "multiple_nodules",
+        "spiculation"
+      ],
+      "clinical_context": "central_obstruction",
+      "severity": "high"
+    },
+    {
+      "name": "lung_cancer_cavitating",
+      "required": [
+        "mass",
+        "cavitation"
+      ],
+      "major": [
+        "mediastinal_lymphadenopathy",
+        "hilar_lymphadenopathy"
+      ],
+      "forbidden": [
+        "multiple_nodules",
+        "tree_in_bud"
+      ],
+      "clinical_context": "malignant_necrosis",
+      "severity": "high"
+    },
+    {
+      "name": "lung_cancer_pleural_invasion",
+      "required": [
+        "mass",
+        "pleural_thickening"
+      ],
+      "major": [
+        "pleural_effusion",
+        "spiculation"
+      ],
+      "forbidden": [
+        "multiple_nodules",
+        "miliary_nodules"
+      ],
+      "clinical_context": "pleural_involvement",
+      "severity": "high"
+    },
+    {
+      "name": "lung_cancer_nodal_spread",
+      "required": [
+        "mass"
+      ],
+      "major": [
+        "mediastinal_lymphadenopathy",
+        "hilar_lymphadenopathy"
+      ],
+      "forbidden": [
+        "multiple_nodules",
+        "miliary_nodules"
+      ],
+      "clinical_context": "nodal_metastases",
+      "severity": "high"
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 85,
+    "good_confidence": 70,
+    "acceptable_confidence": 50,
+    "needs_work": 0
+  },
+
+  "emergency_triggers": [
+    {
+      "feature": "superior_vena_cava_obstruction",
+      "severity": "critical",
+      "action": "emergency_imaging_cardiothoracic_consult"
+    },
+    {
+      "feature": "airway_obstruction_with_hypoxia",
+      "severity": "critical",
+      "action": "emergency_airway_assessment"
+    },
+    {
+      "feature": "massive_pleural_effusion",
+      "severity": "high",
+      "action": "urgent_drainage"
+    },
+    {
+      "feature": "spinal_cord_compression",
+      "severity": "critical",
+      "action": "emergency_mri_spine"
+    },
+    {
+      "feature": "pericardial_tamponade",
+      "severity": "critical",
+      "action": "emergency_pericardiocentesis"
+    }
+  ]
+}

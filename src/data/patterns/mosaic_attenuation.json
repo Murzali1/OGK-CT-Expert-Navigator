@@ -2,7 +2,6 @@
   "id": "mosaic_attenuation",
   "name": "Mosaic Attenuation",
   "russian_name": "Мозаичная атенюация",
-
   "core_questions": [
     "focal_vs_multifocal_vs_diffuse",
     "upper_vs_mid_vs_lower_predominance",
@@ -10,7 +9,6 @@
     "centrilobular_nodules",
     "reticulation"
   ],
-
   "related_findings": [
     "air_trapping",
     "centrilobular_nodules",
@@ -18,22 +16,24 @@
     "reticulation",
     "consolidation"
   ],
-
   "supports": [
     "hypersensitivity_pneumonitis",
     "small_airway_disease",
     "organizing_pneumonia"
   ],
-
   "negative_findings": [
     "no_air_trapping",
     "no_centrilobular_nodules",
     "no_honeycombing"
   ],
-
   "report_phrases": {
     "simple": "Определяется мозаичная картина паренхимы лёгких без чётких морфологических границ.",
     "with_air_trapping": "Выявляется мозаичная атенюация паренхимы в сочетании с признаками воздушной ловушки.",
     "with_nodules": "Определяется мозаичная паренхимальная картина в сочетании с центрилобулярными узелками."
+  },
+  "characteristic_labels": {
+    "simple": "Простая",
+    "with_air_trapping": "With Air Trapping",
+    "with_nodules": "With Nodules"
   }
 }

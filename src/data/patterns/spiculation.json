@@ -1,0 +1,44 @@
+{
+  "id": "spiculation",
+  "name": "Spiculation",
+  "russian_name": "Спикуляция (тяжистые лучи)",
+  "core_questions": [
+    "spicule_length",
+    "spicule_density",
+    "location_peripheral_vs_central",
+    "associated_nodule_size",
+    "desmoplastic_reaction_extent",
+    "associated_pleural_involvement"
+  ],
+  "related_findings": [
+    "mass",
+    "ground_glass",
+    "pleural_thickening",
+    "pleural_involvement",
+    "mediastinal_lymphadenopathy"
+  ],
+  "supports": [
+    "lung_cancer_peripheral",
+    "lung_cancer_pleural_invasion",
+    "fibrosis_with_traction",
+    "pleural_thickening_post_infection"
+  ],
+  "negative_findings": [
+    "no_cavitation",
+    "no_multiple_lesions"
+  ],
+  "report_phrases": {
+    "fine_spiculation": "Выявляются нежные тяжистые лучи, отходящие от периферического узелка, что свидетельствует о десмопластической реакции, высоко специфичной для злокачественного процесса.",
+    "coarse_spiculation": "Определяются грубые спикулы, исходящие из образования и контактирующие с висцеральной плеврой, что указывает на вероятное прорастание в плеврально-легочный синус.",
+    "radiating_strands": "Визуализируются радиирующие тяжи, отходящие от периферического образования, образующие характерный паттерн, типичный для периферического рака легкого.",
+    "spiculated_margins": "Узелок с неровными, спикулированными контурами и втяжением прилежащей паренхимы - признаки, указывающие на высокую вероятность малигнизации.",
+    "pleural_contact_spiculation": "Спикулированное образование с контактом к плевре и признаками втяжения плевры на месте контакта."
+  },
+  "characteristic_labels": {
+    "fine_spiculation": "Fine Spiculation",
+    "coarse_spiculation": "Coarse Spiculation",
+    "radiating_strands": "Radiating Strands",
+    "spiculated_margins": "Spiculated Margins",
+    "pleural_contact_spiculation": "Pleural Contact Spiculation"
+  }
+}

@@ -359,9 +359,9 @@ def test_differential_engine_initialization():
     engine = DifferentialEngine()
 
     assert engine is not None
-    assert len(engine.diagnoses) == 5
+    assert len(engine.diagnoses) == 14  # Updated: added post_inflammatory_fibrosis, residual_fibrotic_changes, localized_scarring
     diagnoses = engine.list_diagnoses()
-    assert len(diagnoses) == 5
+    assert len(diagnoses) == 14
     print(f"✓ Initialized with {len(diagnoses)} diagnoses: {diagnoses}")
 
 

@@ -1,0 +1,68 @@
+[
+  {
+    "case_id": "UIP-001",
+    "name": "Definite UIP Pattern",
+    "description": "Complete UIP pattern with honeycombing, traction bronchiectasis, subpleural and basal predominance",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "honeycombing",
+      "subpleural_distribution",
+      "basal_predominance"
+    ],
+    "expected_primary": "uip",
+    "expected_syndrome": "definite_uip"
+  },
+  {
+    "case_id": "UIP-002",
+    "name": "Probable UIP - No Honeycombing",
+    "description": "UIP pattern without honeycombing but with traction bronchiectasis",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "subpleural_distribution",
+      "basal_predominance"
+    ],
+    "expected_primary": "probable_uip_pattern",
+    "expected_syndrome": "probable_uip"
+  },
+  {
+    "case_id": "UIP-003",
+    "name": "Indeterminate UIP - Minimal Findings",
+    "description": "Early UIP pattern with only reticulation",
+    "findings": [
+      "reticulation"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip"
+  },
+  {
+    "case_id": "UIP-004",
+    "name": "Definite UIP with Ground Glass",
+    "description": "UIP pattern with secondary ground glass opacities",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "honeycombing",
+      "ground_glass",
+      "subpleural_distribution",
+      "basal_predominance"
+    ],
+    "expected_primary": "uip",
+    "expected_syndrome": "definite_uip"
+  },
+  {
+    "case_id": "UIP-005",
+    "name": "Probable UIP - Progressive Fibrosis",
+    "description": "Progressive fibrosis with traction and architecture distortion",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "subpleural_distribution",
+      "basal_predominance",
+      "consolidation"
+    ],
+    "expected_primary": "probable_uip_pattern",
+    "expected_syndrome": "probable_uip"
+  }
+]

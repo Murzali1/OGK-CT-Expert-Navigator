@@ -1,0 +1,152 @@
+{
+  "engine": "Sarcoidosis",
+  "version": "1.0",
+  "description": "Sarcoidosis diagnostic engine supporting staging of pulmonary sarcoidosis from asymptomatic lymphadenopathy to progressive fibrosis",
+
+  "required_features": [
+    "hilar_lymphadenopathy",
+    "mediastinal_lymphadenopathy"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "ground_glass",
+      "weight": 14
+    },
+    {
+      "feature": "centrilobular_nodules",
+      "weight": 13
+    },
+    {
+      "feature": "reticulation",
+      "weight": 12
+    },
+    {
+      "feature": "consolidation",
+      "weight": 10
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "honeycombing",
+      "weight": 16
+    },
+    {
+      "feature": "traction_bronchiectasis",
+      "weight": 12
+    },
+    {
+      "feature": "calcification",
+      "weight": 8
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "cavitation",
+      "weight": -15
+    },
+    {
+      "feature": "pleural_involvement",
+      "weight": -8
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "sarcoidosis_stage_1",
+      "required": [
+        "hilar_lymphadenopathy"
+      ],
+      "forbidden": [
+        "cavitation",
+        "ground_glass",
+        "centrilobular_nodules",
+        "reticulation",
+        "consolidation",
+        "honeycombing"
+      ],
+      "clinical_context": "asymptomatic_lymphadenopathy",
+      "severity": "low"
+    },
+    {
+      "name": "sarcoidosis_stage_2",
+      "required": [
+        "hilar_lymphadenopathy"
+      ],
+      "major": [
+        "ground_glass",
+        "centrilobular_nodules"
+      ],
+      "forbidden": [
+        "cavitation",
+        "honeycombing",
+        "extensive_fibrosis"
+      ],
+      "clinical_context": "active_pulmonary_disease",
+      "severity": "moderate"
+    },
+    {
+      "name": "sarcoidosis_stage_3",
+      "required": [
+        "reticulation",
+        "traction_bronchiectasis"
+      ],
+      "forbidden": [
+        "cavitation",
+        "massive_effusion",
+        "hilar_lymphadenopathy"
+      ],
+      "clinical_context": "progressive_fibrosis",
+      "severity": "high"
+    },
+    {
+      "name": "sarcoidosis_fibrotic",
+      "required": [
+        "honeycombing",
+        "reticulation"
+      ],
+      "major": [
+        "traction_bronchiectasis",
+        "architectural_distortion"
+      ],
+      "forbidden": [
+        "cavitation",
+        "massive_effusion"
+      ],
+      "clinical_context": "end_stage_fibrosis",
+      "severity": "critical"
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 85,
+    "good_confidence": 70,
+    "acceptable_confidence": 50,
+    "needs_work": 0
+  },
+
+  "emergency_triggers": [
+    {
+      "feature": "massive_mediastinal_adenopathy",
+      "severity": "high",
+      "action": "urgent_imaging"
+    },
+    {
+      "feature": "hypercalcemia_indicators",
+      "severity": "high",
+      "action": "urgent_labs"
+    },
+    {
+      "feature": "airway_compression",
+      "severity": "critical",
+      "action": "emergency_airway_assessment"
+    },
+    {
+      "feature": "neurological_signs",
+      "severity": "critical",
+      "action": "urgent_neurology_consult"
+    }
+  ]
+}

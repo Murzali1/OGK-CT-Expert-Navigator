@@ -1,0 +1,137 @@
+[
+  {
+    "case_id": "SARC-E-001",
+    "findings": [
+      "hilar_lymphadenopathy"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_1",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic Stage I presentation - bilateral hilar lymphadenopathy without any parenchymal involvement, typical asymptomatic initial discovery"
+  },
+  {
+    "case_id": "SARC-E-002",
+    "findings": [
+      "hilar_lymphadenopathy",
+      "mediastinal_lymphadenopathy"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_1",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Stage I with prominent mediastinal involvement - bilateral symmetric adenopathy without parenchymal disease, clear sarcoidosis pattern"
+  },
+  {
+    "case_id": "SARC-E-003",
+    "findings": [
+      "hilar_lymphadenopathy",
+      "ground_glass",
+      "centrilobular_nodules"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_2",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic Stage II - persistent lymphadenopathy with centrilobular nodules and ground glass indicating active pulmonary inflammation"
+  },
+  {
+    "case_id": "SARC-M-001",
+    "findings": [
+      "hilar_lymphadenopathy",
+      "ground_glass"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_2",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Stage II with minimal parenchymal findings - subtle ground glass with lymphadenopathy indicates early parenchymal involvement"
+  },
+  {
+    "case_id": "SARC-M-002",
+    "findings": [
+      "hilar_lymphadenopathy",
+      "ground_glass",
+      "centrilobular_nodules",
+      "reticulation"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_2",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Stage II with progressive pattern - combined ground glass, centrilobular nodules, and early reticulation with persistent adenopathy"
+  },
+  {
+    "case_id": "SARC-M-003",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_3",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Stage III - progressive fibrosis without lymphadenopathy indicating transition to chronic fibrotic phase"
+  },
+  {
+    "case_id": "SARC-M-004",
+    "findings": [
+      "reticulation",
+      "hilar_lymphadenopathy",
+      "traction_bronchiectasis"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_3",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Stage III with residual adenopathy - fibrosis developing despite persistent lymph node enlargement, indicates active disease progression"
+  },
+  {
+    "case_id": "SARC-H-001",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "consolidation"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_3",
+    "expected_alternatives": [
+        "pulmonary_fibrosis_idiopathic"
+      ],
+    "difficulty": "hard",
+    "rationale": "Stage III vs IPF differentiation challenge - upper lobe fibrosis pattern overlaps with idiopathic pulmonary fibrosis, requires clinical history"
+  },
+  {
+    "case_id": "SARC-H-002",
+    "findings": [
+      "honeycombing",
+      "reticulation",
+      "traction_bronchiectasis",
+      "architectural_distortion"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_fibrotic",
+    "expected_alternatives": [
+        "pulmonary_fibrosis_idiopathic"
+      ],
+    "difficulty": "hard",
+    "rationale": "End-stage fibrotic sarcoidosis - massive architectural distortion with honeycombing, extremely challenging to distinguish from advanced IPF without clinical context"
+  },
+  {
+    "case_id": "SARC-H-003",
+    "findings": [
+      "hilar_lymphadenopathy",
+      "ground_glass",
+      "pleural_effusion",
+      "pleural_thickening"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "sarcoidosis_stage_2",
+    "expected_alternatives": [
+        "systemic_lupus_erythematosus",
+        "pleural_disease_other"
+      ],
+    "difficulty": "hard",
+    "rationale": "Atypical presentation - Stage II with pleural involvement (uncommon in sarcoidosis), mimics other autoimmune/inflammatory conditions"
+  }
+]

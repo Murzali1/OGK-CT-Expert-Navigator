@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "OP-CH-001",
+    "findings": ["consolidation", "ground_glass"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Classic organizing pneumonia but system may default to NSIP"
+  },
+  {
+    "case_id": "OP-CH-002",
+    "findings": ["consolidation", "reticulation"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Consolidation with reticulation - organizing pneumonia with fibrotic component"
+  },
+  {
+    "case_id": "OP-CH-003",
+    "findings": ["consolidation", "consolidation", "consolidation"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Diffuse consolidation typical of organizing pneumonia"
+  },
+  {
+    "case_id": "OP-CH-004",
+    "findings": ["consolidation", "cavity"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Cavitation suggests infection rather than simple organizing pneumonia"
+  },
+  {
+    "case_id": "OP-CH-005",
+    "findings": ["ground_glass", "consolidation", "traction_bronchiectasis"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia", "fibrotic_nsip"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Organizing pneumonia with developing traction - difficult to distinguish from NSIP"
+  },
+  {
+    "case_id": "OP-CH-006",
+    "findings": ["consolidation", "honeycombing"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia", "uip"],
+    "expected_syndrome": null,
+    "difficulty": "expert",
+    "rationale": "Honeycombing with consolidation - rare combination suggesting mixed pathology"
+  },
+  {
+    "case_id": "OP-CH-007",
+    "findings": ["consolidation", "ground_glass", "air_trapping"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia", "fibrotic_hp"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Consolidation and air trapping suggest organizing pneumonia with HP features"
+  },
+  {
+    "case_id": "OP-CH-008",
+    "findings": ["ground_glass", "ground_glass"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Pure ground glass - minimal findings for organizing pneumonia diagnosis"
+  },
+  {
+    "case_id": "OP-CH-009",
+    "findings": ["consolidation", "mosaic_attenuation", "centrilobular_nodules"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia", "infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Complex pattern with air trapping and nodules - mixed airway disease"
+  },
+  {
+    "case_id": "OP-CH-010",
+    "findings": ["consolidation", "reticulation", "ground_glass", "traction_bronchiectasis"],
+    "expected_primary": null,
+    "expected_alternatives": ["organizing_pneumonia", "fibrotic_nsip"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "expert",
+    "rationale": "Complex organizing pneumonia with evolving traction - difficult from NSIP"
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "case_id": "HP-001",
+    "name": "Fibrotic HP with Air Trapping",
+    "description": "Hypersensitivity pneumonitis with air trapping and ground glass",
+    "findings": [
+      "reticulation",
+      "air_trapping",
+      "ground_glass"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_hp"
+  },
+  {
+    "case_id": "HP-002",
+    "name": "Fibrotic HP with Centrilobular Nodules",
+    "description": "HP pattern with characteristic centrilobular nodules and air trapping",
+    "findings": [
+      "reticulation",
+      "centrilobular_nodules",
+      "air_trapping"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_hp"
+  },
+  {
+    "case_id": "HP-003",
+    "name": "Fibrotic HP with Mosaic Pattern",
+    "description": "HP with mosaic attenuation indicating air trapping",
+    "findings": [
+      "reticulation",
+      "mosaic_attenuation",
+      "air_trapping"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_hp"
+  },
+  {
+    "case_id": "HP-004",
+    "name": "Fibrotic HP without Honeycombing",
+    "description": "Advanced HP with fibrosis but no honeycombing",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "air_trapping",
+      "ground_glass"
+    ],
+    "expected_primary": "probable_uip_pattern",
+    "expected_syndrome": "probable_uip",
+    "expected_alternative": "fibrotic_hp"
+  },
+  {
+    "case_id": "HP-005",
+    "name": "HP with Upper Lobe Predominance",
+    "description": "HP with upper lung involvement (different from UIP)",
+    "findings": [
+      "reticulation",
+      "centrilobular_nodules",
+      "ground_glass",
+      "air_trapping"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_hp"
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "case_id": "METS-E-001",
+    "findings": [
+      "multiple_nodules"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_multiple_nodules",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic metastatic presentation - multiple rounded nodules bilateral and peripheral indicate hematogenous dissemination"
+  },
+  {
+    "case_id": "METS-E-002",
+    "findings": [
+      "multiple_nodules",
+      "lower_lobe_predominance"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_multiple_nodules",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Typical metastatic distribution - bilateral lower lobe nodules classic for hematogenous spread"
+  },
+  {
+    "case_id": "METS-E-003",
+    "findings": [
+      "miliary_nodules"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_miliary",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Miliary pattern metastases - innumerable tiny nodules indicating massive disease burden"
+  },
+  {
+    "case_id": "METS-M-001",
+    "findings": [
+      "multiple_nodules",
+      "pleural_effusion"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_multiple_nodules",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Metastases with pleural involvement - nodules + effusion indicates systemic disease with pleural seeding"
+  },
+  {
+    "case_id": "METS-M-002",
+    "findings": [
+      "multiple_nodules",
+      "cavitation"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_cavitating",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Cavitating metastases - cavity in metastatic nodule indicates tumor necrosis"
+  },
+  {
+    "case_id": "METS-M-003",
+    "findings": [
+      "multiple_nodules",
+      "mediastinal_lymphadenopathy",
+      "pleural_effusion"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_multiple_nodules",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Advanced metastatic disease - parenchymal nodules + nodal + pleural involvement"
+  },
+  {
+    "case_id": "METS-M-004",
+    "findings": [
+      "pleural_effusion",
+      "pleural_thickening",
+      "multiple_nodules"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_pleural",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Pleural metastases - pleural nodularity/thickening with effusion and parenchymal disease"
+  },
+  {
+    "case_id": "METS-H-001",
+    "findings": [
+      "miliary_nodules",
+      "ground_glass"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_miliary",
+    "expected_alternatives": [
+        "miliary_tuberculosis",
+        "miliary_fungal_infection"
+      ],
+    "difficulty": "hard",
+    "rationale": "Miliary metastases vs miliary TB differentiation - imaging similar, clinical history critical"
+  },
+  {
+    "case_id": "METS-H-002",
+    "findings": [
+      "multiple_nodules",
+      "cavitation",
+      "pleural_effusion"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_cavitating",
+    "expected_alternatives": [
+        "lung_cancer_cavitating"
+      ],
+    "difficulty": "hard",
+    "rationale": "Cavitating metastases vs primary cavitating cancer - multiple nodules favor metastases, but distinction requires clinical context"
+  },
+  {
+    "case_id": "METS-H-003",
+    "findings": [
+      "pleural_effusion",
+      "pleural_thickening",
+      "pleural_nodules",
+      "multiple_nodules"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "metastases_pleural",
+    "expected_alternatives": [],
+    "difficulty": "hard",
+    "rationale": "Extensive pleural metastases - nodular thickening + nodules + effusion + parenchymal disease = massive pleural seeding"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "INF-EXP-001",
+    "findings": ["consolidation", "air_bronchogram", "pleural_effusion"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": [],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Classic CAP: consolidation + air bronchogram + pleural effusion"
+  },
+  {
+    "case_id": "INF-EXP-002",
+    "findings": ["cavitation", "consolidation"],
+    "expected_primary": "necrotizing_infection",
+    "expected_alternatives": [],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Cavitation is critical marker of necrotizing infection - urgent finding"
+  },
+  {
+    "case_id": "INF-EXP-003",
+    "findings": ["consolidation", "ground_glass"],
+    "expected_primary": "viral_pneumonia",
+    "expected_alternatives": [],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Viral pneumonia typical with ground glass and minimal consolidation"
+  },
+  {
+    "case_id": "INF-EXP-004",
+    "findings": ["consolidation", "pleural_effusion"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["aspiration_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Consolidation + effusion - acute infection pattern"
+  },
+  {
+    "case_id": "INF-EXP-005",
+    "findings": ["cavitation", "cavitation"],
+    "expected_primary": "necrotizing_infection",
+    "expected_alternatives": [],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Multiple cavitations - severe necrotizing infection"
+  },
+  {
+    "case_id": "INF-EXP-006",
+    "findings": ["consolidation", "air_bronchogram", "cavitation"],
+    "expected_primary": "necrotizing_infection",
+    "expected_alternatives": ["community_acquired_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "CAP with complication - cavitation suggests necrotizing phase"
+  },
+  {
+    "case_id": "INF-EXP-007",
+    "findings": ["ground_glass", "consolidation", "consolidation"],
+    "expected_primary": "viral_pneumonia",
+    "expected_alternatives": ["community_acquired_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Mixed pattern with bilateral consolidation - viral or atypical CAP"
+  },
+  {
+    "case_id": "INF-EXP-008",
+    "findings": ["consolidation", "air_bronchogram"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "CAP or OP - both present with consolidation + air bronchogram"
+  },
+  {
+    "case_id": "INF-EXP-009",
+    "findings": ["cavitation", "ground_glass", "consolidation"],
+    "expected_primary": "necrotizing_infection",
+    "expected_alternatives": [],
+    "expected_syndrome": null,
+    "difficulty": "hard",
+    "rationale": "Complex pattern with cavitation - dictates necrotizing diagnosis"
+  },
+  {
+    "case_id": "INF-EXP-010",
+    "findings": ["consolidation", "pleural_effusion", "pleural_effusion"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["aspiration_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Extensive effusion suggests acute bacterial infection"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "case_id": "LYMP-E-001",
+    "findings": [
+      "mediastinal_lymphadenopathy"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_predominantly_nodal",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic Hodgkin lymphoma presentation - massive anterior mediastinal mass with minimal other findings"
+  },
+  {
+    "case_id": "LYMP-E-002",
+    "findings": [
+      "mediastinal_lymphadenopathy",
+      "hilar_lymphadenopathy"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_predominantly_nodal",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Bilateral massive adenopathy - Hodgkin pattern with prominent mediastinal and hilar involvement without parenchymal disease"
+  },
+  {
+    "case_id": "LYMP-E-003",
+    "findings": [
+      "mediastinal_lymphadenopathy",
+      "hilar_lymphadenopathy",
+      "calcification"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_predominantly_nodal",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic Hodgkin with calcification - treated/responding disease pattern showing nodal involvement with characteristic calcification"
+  },
+  {
+    "case_id": "LYMP-M-001",
+    "findings": [
+      "mediastinal_lymphadenopathy",
+      "ground_glass"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_nodal_pulmonary",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "NHL presentation - adenopathy with subtle ground glass pulmonary involvement indicating parenchymal infiltration"
+  },
+  {
+    "case_id": "LYMP-M-002",
+    "findings": [
+      "mediastinal_lymphadenopathy",
+      "hilar_lymphadenopathy",
+      "consolidation"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_nodal_pulmonary",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Advanced NHL - bilateral adenopathy with significant consolidation indicating advanced parenchymal involvement"
+  },
+  {
+    "case_id": "LYMP-M-003",
+    "findings": [
+      "mediastinal_lymphadenopathy",
+      "centrilobular_nodules",
+      "ground_glass",
+      "reticulation"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_nodal_pulmonary",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "NHL with multifocal parenchymal pattern - adenopathy with mixed centrilobular nodules, ground glass and reticulation"
+  },
+  {
+    "case_id": "LYMP-M-004",
+    "findings": [
+      "pleural_effusion",
+      "pleural_thickening",
+      "mediastinal_lymphadenopathy"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_pleural_involvement",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Secondary pleural involvement - lymphadenopathy with pleural effusion and thickening indicating pleural disease extension"
+  },
+  {
+    "case_id": "LYMP-H-001",
+    "findings": [
+      "hilar_lymphadenopathy",
+      "mediastinal_lymphadenopathy",
+      "centrilobular_nodules",
+      "ground_glass"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_nodal_pulmonary",
+    "expected_alternatives": [
+        "sarcoidosis_stage_2"
+      ],
+    "difficulty": "hard",
+    "rationale": "Lymphoma vs sarcoidosis differentiation challenge - bilateral adenopathy with centrilobular nodules and ground glass (both conditions present similarly)"
+  },
+  {
+    "case_id": "LYMP-H-002",
+    "findings": [
+      "pleural_effusion",
+      "pleural_thickening",
+      "pleural_nodules",
+      "rib_involvement",
+      "mediastinal_lymphadenopathy"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_pleural_involvement",
+    "expected_alternatives": [
+        "mesothelioma",
+        "pleural_disease_malignant"
+      ],
+    "difficulty": "hard",
+    "rationale": "Pleural lymphoma vs mesothelioma - pleural nodularity with effusion and rib involvement; lymph node presence favors lymphoma but not definitive"
+  },
+  {
+    "case_id": "LYMP-H-003",
+    "findings": [
+      "mediastinal_lymphadenopathy",
+      "hilar_lymphadenopathy",
+      "consolidation",
+      "centrilobular_nodules",
+      "pleural_effusion",
+      "reticulation"
+    ],
+    "expected_primary": "lymph_node_disease",
+    "expected_syndrome": "lymphoma_nodal_pulmonary",
+    "expected_alternatives": [
+        "sarcoidosis_stage_2"
+      ],
+    "difficulty": "hard",
+    "rationale": "Massive advanced disease - extensive nodal involvement with multifocal parenchymal and pleural manifestations, diagnostic challenge requiring tissue confirmation"
+  }
+]

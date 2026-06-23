@@ -1,0 +1,162 @@
+{
+  "engine": "Metastases",
+  "version": "1.0",
+  "description": "Pulmonary metastases diagnostic engine supporting detection of multiple nodules, miliary pattern, cavitating metastases, and pleural involvement",
+
+  "required_features": [
+    "multiple_nodules"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "multiple_nodules",
+      "weight": 16
+    },
+    {
+      "feature": "miliary_nodules",
+      "weight": 17
+    },
+    {
+      "feature": "pleural_effusion",
+      "weight": 12
+    },
+    {
+      "feature": "pleural_thickening",
+      "weight": 13
+    },
+    {
+      "feature": "cavitation",
+      "weight": 10
+    },
+    {
+      "feature": "mediastinal_lymphadenopathy",
+      "weight": 9
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "hilar_lymphadenopathy",
+      "weight": 8
+    },
+    {
+      "feature": "ground_glass",
+      "weight": 6
+    },
+    {
+      "feature": "consolidation",
+      "weight": 5
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "spiculation",
+      "weight": -10
+    },
+    {
+      "feature": "cavitation_with_airway_involvement",
+      "weight": -5
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "metastases_multiple_nodules",
+      "required": [
+        "multiple_nodules"
+      ],
+      "major": [
+        "pleural_effusion",
+        "mediastinal_lymphadenopathy"
+      ],
+      "forbidden": [
+        "spiculation",
+        "central_location"
+      ],
+      "clinical_context": "hematogenous_dissemination",
+      "severity": "high"
+    },
+    {
+      "name": "metastases_miliary",
+      "required": [
+        "miliary_nodules"
+      ],
+      "forbidden": [
+        "spiculation",
+        "cavitation",
+        "central_mass"
+      ],
+      "clinical_context": "massive_disease_burden",
+      "severity": "critical"
+    },
+    {
+      "name": "metastases_cavitating",
+      "required": [
+        "multiple_nodules",
+        "cavitation"
+      ],
+      "major": [
+        "mass",
+        "pleural_involvement"
+      ],
+      "forbidden": [
+        "spiculation"
+      ],
+      "clinical_context": "tumor_necrosis",
+      "severity": "high"
+    },
+    {
+      "name": "metastases_pleural",
+      "required": [
+        "pleural_effusion",
+        "pleural_thickening"
+      ],
+      "major": [
+        "multiple_nodules",
+        "pleural_nodules",
+        "mediastinal_lymphadenopathy"
+      ],
+      "forbidden": [
+        "spiculation"
+      ],
+      "clinical_context": "pleural_seeding",
+      "severity": "critical"
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 85,
+    "good_confidence": 70,
+    "acceptable_confidence": 50,
+    "needs_work": 0
+  },
+
+  "emergency_triggers": [
+    {
+      "feature": "massive_pleural_effusion",
+      "severity": "high",
+      "action": "urgent_drainage"
+    },
+    {
+      "feature": "miliary_with_acute_hypoxia",
+      "severity": "critical",
+      "action": "icu_admission"
+    },
+    {
+      "feature": "central_metastasis_airway_obstruction",
+      "severity": "critical",
+      "action": "emergency_airway_management"
+    },
+    {
+      "feature": "pericardial_involvement",
+      "severity": "high",
+      "action": "urgent_echocardiogram"
+    },
+    {
+      "feature": "spinal_epidural_involvement",
+      "severity": "critical",
+      "action": "emergency_mri_spine"
+    }
+  ]
+}

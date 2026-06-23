@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OGK CT Expert Navigator — Clinical Test UI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>OGK CT Expert Navigator</h1>
+                <p class="subtitle">Clinical Diagnostic Testing Interface</p>
+            </div>
+            <button id="themeToggle" class="theme-toggle">🌙 Dark</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Column: Findings Log -->
+            <section class="findings-panel findings-log-panel">
+                <h3>Findings Log</h3>
+                <div id="findingsLog" class="findings-log">
+                    <p class="empty-state">Select a starting pattern to begin</p>
+                </div>
+
+                <!-- Debug: Starting Pattern Selector (can be hidden) -->
+                <div id="startingPatternSection" class="starting-pattern-section">
+                    <h4>Quick Start</h4>
+                    <div class="quick-start-buttons">
+                        <button class="quick-start-btn" data-finding="reticulation">Reticulation</button>
+                        <button class="quick-start-btn" data-finding="ground_glass">Ground Glass</button>
+                        <button class="quick-start-btn" data-finding="honeycombing">Honeycombing</button>
+                        <button class="quick-start-btn" data-finding="consolidation">Consolidation</button>
+                        <button class="quick-start-btn" data-finding="cavity">Cavity</button>
+                        <button class="quick-start-btn" data-finding="pleural_effusion">Pleural Effusion</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="findings-actions">
+                    <button id="generateReportBtn" class="generate-report-btn" disabled title="Generate full CT report">📋 Generate Report</button>
+                    <button id="resetBtn" class="reset-btn">Reset</button>
+                    <button id="debugAnalyzeBtn" class="debug-btn" title="Debug: Manual analyze">Debug</button>
+                </div>
+            </section>
+
+            <!-- Right Column: Guided Workflow -->
+            <section class="results-panel guided-workflow">
+                <!-- Large Question Card (Main Focus) -->
+                <div id="questionSection" class="guided-question-card result-card">
+                    <h3 class="card-title">Next Question</h3>
+                    <div id="nextQuestion" class="card-content guided-question-content">
+                        <p class="empty-state">👈 Select a starting pattern to begin guided workflow</p>
+                    </div>
+                </div>
+
+                <!-- Analysis Complete Section (Hidden Initially) -->
+                <div id="analysisCompleteSection" class="analysis-complete-section" style="display: none;">
+                    <div class="result-card">
+                        <h3 class="card-title">✓ Analysis Complete</h3>
+                        <div class="card-content">
+                            <p class="completion-message">Вопросы по выбранным находкам завершены.</p>
+
+                            <!-- Findings Summary -->
+                            <div class="summary-block">
+                                <h4>Отмеченные находки:</h4>
+                                <div id="findingsSummary" class="summary-content">
+                                    <p class="empty-state">No findings</p>
+                                </div>
+                            </div>
+
+                            <!-- Syndromes Summary -->
+                            <div class="summary-block">
+                                <h4>Выявленные синдромы:</h4>
+                                <div id="syndromesSummary" class="summary-content">
+                                    <p class="empty-state">No syndromes</p>
+                                </div>
+                            </div>
+
+                            <!-- Differential Summary -->
+                            <div class="summary-block">
+                                <h4>Предварительный диагноз:</h4>
+                                <div id="differentialSummary" class="summary-content">
+                                    <p class="empty-state">Insufficient data</p>
+                                </div>
+                            </div>
+
+                            <!-- Generate Report Button -->
+                            <button id="generateReportFromCompleteBtn" class="generate-report-main-btn">
+                                📄 Сформировать полный протокол
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Summary (Below Question) -->
+                <div id="resultsSummary" class="results-summary">
+                    <!-- Detected Syndromes Card -->
+                    <div class="result-card compact-card">
+                        <h3 class="card-title">Detected Syndromes</h3>
+                        <div id="syndromes" class="card-content">
+                            <p class="empty-state">Pending...</p>
+                        </div>
+                    </div>
+
+                    <!-- Differential Diagnosis Card -->
+                    <div class="result-card compact-card">
+                        <h3 class="card-title">Differential Diagnosis</h3>
+                        <div id="differential" class="card-content">
+                            <p class="empty-state">Pending...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Report Modal -->
+                <div id="reportModal" class="report-modal" style="display: none;">
+                    <div class="report-modal-content">
+                        <div class="report-modal-header">
+                            <h2>КТ-Протокол</h2>
+                            <button id="closeReportBtn" class="close-report-btn">✕</button>
+                        </div>
+                        <div class="report-modal-body">
+                            <div id="reportContent" class="report-content">
+                                <p class="empty-state">Report will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <div class="status-content">
+                <span id="status" class="status-text">Ready</span>
+                <span class="status-indicator" id="statusIndicator"></span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

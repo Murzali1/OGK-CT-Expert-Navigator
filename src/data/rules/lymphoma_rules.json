@@ -1,0 +1,160 @@
+{
+  "engine": "Lymphoma",
+  "version": "1.0",
+  "description": "Lymphoma diagnostic engine supporting detection of thoracic lymphoma presentations including predominantly nodal disease, combined nodal-pulmonary involvement, and pleural involvement",
+
+  "required_features": [
+    "mediastinal_lymphadenopathy",
+    "hilar_lymphadenopathy"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "ground_glass",
+      "weight": 12
+    },
+    {
+      "feature": "centrilobular_nodules",
+      "weight": 11
+    },
+    {
+      "feature": "consolidation",
+      "weight": 13
+    },
+    {
+      "feature": "pleural_effusion",
+      "weight": 14
+    },
+    {
+      "feature": "pleural_nodules",
+      "weight": 15
+    },
+    {
+      "feature": "pleural_thickening",
+      "weight": 12
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "reticulation",
+      "weight": 8
+    },
+    {
+      "feature": "pleural_enhancement",
+      "weight": 10
+    },
+    {
+      "feature": "rib_involvement",
+      "weight": 11
+    },
+    {
+      "feature": "mediastinal_shift",
+      "weight": 7
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "cavitation",
+      "weight": -12
+    },
+    {
+      "feature": "tree_in_bud",
+      "weight": -8
+    },
+    {
+      "feature": "honeycombing",
+      "weight": -10
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "lymphoma_predominantly_nodal",
+      "required": [
+        "mediastinal_lymphadenopathy"
+      ],
+      "forbidden": [
+        "cavitation",
+        "ground_glass",
+        "centrilobular_nodules",
+        "reticulation",
+        "honeycombing",
+        "extensive_consolidation"
+      ],
+      "clinical_context": "massive_adenopathy",
+      "severity": "moderate"
+    },
+    {
+      "name": "lymphoma_nodal_pulmonary",
+      "required": [
+        "mediastinal_lymphadenopathy"
+      ],
+      "major": [
+        "ground_glass",
+        "centrilobular_nodules",
+        "consolidation"
+      ],
+      "forbidden": [
+        "cavitation",
+        "honeycombing"
+      ],
+      "clinical_context": "multifocal_disease",
+      "severity": "high"
+    },
+    {
+      "name": "lymphoma_pleural_involvement",
+      "required": [
+        "pleural_effusion",
+        "pleural_thickening"
+      ],
+      "major": [
+        "pleural_nodules",
+        "pleural_enhancement",
+        "mediastinal_lymphadenopathy"
+      ],
+      "forbidden": [
+        "cavitation",
+        "honeycombing"
+      ],
+      "clinical_context": "pleural_malignancy",
+      "severity": "high"
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 85,
+    "good_confidence": 70,
+    "acceptable_confidence": 50,
+    "needs_work": 0
+  },
+
+  "emergency_triggers": [
+    {
+      "feature": "massive_mediastinal_mass",
+      "severity": "critical",
+      "action": "emergency_airway_assessment"
+    },
+    {
+      "feature": "superior_vena_cava_obstruction",
+      "severity": "critical",
+      "action": "urgent_cardiothoracic_consult"
+    },
+    {
+      "feature": "pericardial_involvement",
+      "severity": "critical",
+      "action": "urgent_echocardiogram"
+    },
+    {
+      "feature": "spinal_cord_compression",
+      "severity": "critical",
+      "action": "emergency_mri_spine"
+    },
+    {
+      "feature": "massive_pleural_effusion",
+      "severity": "high",
+      "action": "urgent_drainage"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ from .location_context import LocationState
 from .diagnostic_evidence_engine import DiagnosticEvidenceEngine
 from .diagnostic_sufficiency_engine import DiagnosticSufficiencyEngine
 from .diagnostic_lock_engine import DiagnosticLockEngine
+from .location_evidence_adapter import LocationEvidenceAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +40,7 @@ class WorkflowEngine:
         self.evidence_engine = DiagnosticEvidenceEngine()
         self.sufficiency_engine = DiagnosticSufficiencyEngine()
         self.diagnostic_lock_engine = DiagnosticLockEngine()
+        self.location_evidence_adapter = LocationEvidenceAdapter()
 
     def execute_workflow(self, findings: Set[str], registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, any]:
         """Execute complete diagnostic workflow.
@@ -82,7 +84,32 @@ class WorkflowEngine:
 
         # Step 1b: Evidence-Based Differential - Recalculate after each finding
         # This is the NEW mechanism - differential is live, not static
+
+        # Calculate base evidence from clinical findings
         evidence_scores = self.evidence_engine.recalculate(findings)
+
+        # NEW: Apply location-based evidence adjustments to scores
+        # Location context can suppress or boost diagnoses based on spatial distribution
+        if location_state and location_state.location_context:
+            location_context_dict = location_state.location_context.__dict__
+
+            # Get location-derived findings
+            derived_findings = self.location_evidence_adapter.convert_to_evidence_findings(
+                location_context_dict
+            )
+
+            # Convert scores to dict, apply location adjustments, update evidence_scores
+            if evidence_scores:
+                scores_dict = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
+                adjusted_scores = self.location_evidence_adapter.apply_location_evidence(
+                    scores_dict,
+                    location_context_dict
+                )
+
+                # Update scores in evidence_scores objects
+                for hyp in evidence_scores:
+                    hyp.score = adjusted_scores.get(hyp.diagnosis, hyp.score)
+
         differential_early = self._convert_evidence_to_differential(evidence_scores)
 
         # Step 1c: Question Engine - Determine next question (differential-driven + location-first)
@@ -111,7 +138,7 @@ class WorkflowEngine:
 
         # Step 4: Report Engine - Generate comprehensive report
         report_result = self.report_engine.generate_report(
-            findings, detected_syndromes, differential_result
+            findings, detected_syndromes, differential_result, location_context=location_state.location_context.__dict__ if location_state else {}
         )
 
         # Step 5: Validate report
@@ -261,7 +288,7 @@ class WorkflowEngine:
         # Step 4: Report Engine
         try:
             report_result = self.report_engine.generate_report(
-                findings, detected_syndromes, differential_result
+                findings, detected_syndromes, differential_result, location_context={}
             )
             is_valid = self.report_engine.validate_report(report_result)
             results["pipeline"]["report_engine"] = {

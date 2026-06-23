@@ -1,0 +1,148 @@
+[
+  {
+    "case_id": "TB-E-001",
+    "findings": [
+      "cavitation",
+      "apical_predominance",
+      "consolidation",
+      "tree_in_bud"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "pulmonary_tb_cavitary",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic cavitary TB with apical distribution and endobronchial spread - textbook presentation with all four cardinal features"
+  },
+  {
+    "case_id": "TB-E-002",
+    "findings": [
+      "consolidation",
+      "apical_predominance",
+      "hilar_lymphadenopathy",
+      "tree_in_bud"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "pulmonary_tb_noncavitary",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Active pulmonary TB without cavitation - upper lobe consolidation with lymphadenopathy and endobronchial spread indicate active disease"
+  },
+  {
+    "case_id": "TB-E-003",
+    "findings": [
+      "cavitation",
+      "consolidation",
+      "apical_predominance"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "pulmonary_tb_cavitary",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Cavitary TB with surrounding consolidation - clear infectious cavity in apical region, highly suspicious for TB"
+  },
+  {
+    "case_id": "TB-M-001",
+    "findings": [
+      "consolidation",
+      "apical_predominance",
+      "mediastinal_lymphadenopathy"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "tb_lymphadenitis",
+    "expected_alternatives": [
+        "sarcoidosis"
+      ],
+    "difficulty": "moderate",
+    "rationale": "TB with prominent lymph node involvement but minimal parenchymal findings - requires good apical localization to distinguish from sarcoid"
+  },
+  {
+    "case_id": "TB-M-002",
+    "findings": [
+      "tree_in_bud",
+      "apical_predominance",
+      "consolidation",
+      "centrilobular_nodules"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "tb_endobronchial_spread",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Endobronchial TB with tree-in-bud pattern and surrounding consolidation - indicates progressive airway involvement"
+  },
+  {
+    "case_id": "TB-M-003",
+    "findings": [
+      "reticulation",
+      "apical_predominance",
+      "traction_bronchiectasis"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "post_tb_fibrotic_changes",
+    "expected_alternatives": [
+        "uip"
+      ],
+    "difficulty": "moderate",
+    "rationale": "Post-TB fibrotic sequelae with apical distribution and traction changes - chronic scarring without active consolidation, must distinguish from UIP"
+  },
+  {
+    "case_id": "TB-M-004",
+    "findings": [
+      "consolidation",
+      "apical_predominance",
+      "hilar_lymphadenopathy",
+      "air_trapping"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "pulmonary_tb_noncavitary",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Active TB with airway involvement causing air trapping - partial tree-in-bud equivalent from bronchiolar involvement"
+  },
+  {
+    "case_id": "TB-H-001",
+    "findings": [
+      "cavitation",
+      "ground_glass",
+      "consolidation"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "pulmonary_tb_cavitary",
+    "expected_alternatives": [
+        "fungal_infection"
+      ],
+    "difficulty": "hard",
+    "rationale": "TB cavitation with surrounding ground glass inflammation - lacks clear apical predominance making differential with fungal disease challenging"
+  },
+  {
+    "case_id": "TB-H-002",
+    "findings": [
+      "consolidation",
+      "tree_in_bud",
+      "hilar_lymphadenopathy"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "tb_endobronchial_spread",
+    "expected_alternatives": [
+        "hypersensitivity_pneumonitis"
+      ],
+    "difficulty": "hard",
+    "rationale": "TB with endobronchial features but unclear distribution - tree-in-bud pattern can mimic HP, requires clinical context to differentiate"
+  },
+  {
+    "case_id": "TB-H-003",
+    "findings": [
+      "reticulation",
+      "traction_bronchiectasis",
+      "pleural_thickening",
+      "ground_glass"
+    ],
+    "expected_primary": "tuberculosis",
+    "expected_syndrome": "post_tb_fibrotic_changes",
+    "expected_alternatives": [
+        "fibrotic_nsip",
+        "uip"
+      ],
+    "difficulty": "hard",
+    "rationale": "Advanced post-TB fibrosis with mixed fibrotic patterns - difficult to distinguish from idiopathic fibrotic diseases without apical distribution emphasis"
+  }
+]

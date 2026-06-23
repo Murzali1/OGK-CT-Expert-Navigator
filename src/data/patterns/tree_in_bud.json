@@ -1,0 +1,43 @@
+{
+  "id": "tree_in_bud",
+  "name": "Tree-in-Bud Pattern",
+  "russian_name": "Паттерн ёлочки",
+  "core_questions": [
+    "severity",
+    "focal_vs_multifocal_vs_diffuse",
+    "upper_vs_mid_vs_lower_predominance",
+    "centrilobular_distribution",
+    "associated_consolidation",
+    "air_trapping"
+  ],
+  "related_findings": [
+    "centrilobular_nodules",
+    "consolidation",
+    "air_trapping",
+    "bronchial_wall_thickening"
+  ],
+  "supports": [
+    "tuberculosis",
+    "follicular_bronchiolitis",
+    "viral_bronchiolitis",
+    "hypersensitivity_pneumonitis",
+    "endobronchial_infection"
+  ],
+  "negative_findings": [
+    "no_consolidation",
+    "no_air_trapping",
+    "no_bronchial_involvement"
+  ],
+  "report_phrases": {
+    "mild": "Определяются мелкие линейные и точечные опацификации в проксимальных отделах дыхательных путей и альвеолах, создающие картину 'ёлочки'.",
+    "with_consolidation": "Выявляется паттерн 'ёлочки' с перилимфатическим расположением мелких опацификаций и окружающей зоной консолидации паренхимы.",
+    "diffuse": "Определяется диффузный паттерн 'ёлочки' с вовлечением дыхательных путей, свидетельствующий об эндобронхиальном распространении процесса.",
+    "with_air_trapping": "Паттерн 'ёлочки' с признаками воздушной гиперинфляции и нарушением дренажа мелких бронхиол."
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "with_consolidation": "With Consolidation",
+    "diffuse": "Diffuse",
+    "with_air_trapping": "With Air Trapping"
+  }
+}

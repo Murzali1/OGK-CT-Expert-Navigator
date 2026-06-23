@@ -1,0 +1,46 @@
+{
+  "id": "pleural_effusion",
+  "name": "Pleural Effusion",
+  "russian_name": "Плевральный выпот",
+  "core_questions": [
+    "unilateral_vs_bilateral",
+    "size_small_vs_moderate_vs_large",
+    "free_vs_loculated",
+    "associated_consolidation",
+    "associated_thickening"
+  ],
+  "related_findings": [
+    "pleural_thickening",
+    "loculated_pleural_fluid",
+    "consolidation",
+    "pleural_enhancement"
+  ],
+  "supports": [
+    "pleural_effusion_simple",
+    "pleural_effusion_cardiac",
+    "pleural_effusion_infection",
+    "pleural_effusion_malignant",
+    "parapneumonic_effusion",
+    "pulmonary_embolism",
+    "liver_cirrhosis"
+  ],
+  "negative_findings": [
+    "no_loculation",
+    "no_malignant_nodules",
+    "no_rib_involvement"
+  ],
+  "report_phrases": {
+    "small_unilateral": "Определяется небольшой плевральный выпот с одной стороны, без признаков осумкования.",
+    "moderate_bilateral": "Выявляется умеренный двусторонний плевральный выпот, симметричный, без локуляции.",
+    "large_with_shift": "Определяется значительный плевральный выпот с девиацией медиастинума.",
+    "with_consolidation": "Плевральный выпот в сочетании с фокусом консолидации паренхимы, что соответствует парапневмоническому выпоту.",
+    "loculated_pattern": "Осумкованный плевральный выпот с видимыми перегородками, что указывает на хронизацию или инфицирование процесса."
+  },
+  "characteristic_labels": {
+    "small_unilateral": "Small Unilateral",
+    "moderate_bilateral": "Moderate Bilateral",
+    "large_with_shift": "Large With Shift",
+    "with_consolidation": "With Consolidation",
+    "loculated_pattern": "Loculated Pattern"
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "NSIP-CH-001",
+    "findings": ["reticulation", "traction_bronchiectasis", "honeycombing"],
+    "expected_primary": "uip",
+    "expected_alternatives": ["fibrotic_nsip"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "hard",
+    "rationale": "NSIP features (mild traction, no consolidation) masked by honeycombing"
+  },
+  {
+    "case_id": "NSIP-CH-002",
+    "findings": ["ground_glass", "consolidation"],
+    "expected_primary": "fibrotic_nsip",
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Pure ground glass and consolidation - typical organizing pneumonia masquerading as NSIP"
+  },
+  {
+    "case_id": "NSIP-CH-003",
+    "findings": ["reticulation", "ground_glass", "consolidation", "cavity"],
+    "expected_primary": null,
+    "expected_alternatives": ["fibrotic_nsip", "infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Cavitation suggests infection over NSIP"
+  },
+  {
+    "case_id": "NSIP-CH-004",
+    "findings": ["ground_glass", "air_trapping", "centrilobular_nodules"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": ["fibrotic_nsip"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Air trapping and nodules suggest HP despite ground glass from NSIP"
+  },
+  {
+    "case_id": "NSIP-CH-005",
+    "findings": ["reticulation"],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_alternatives": ["fibrotic_nsip"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "easy",
+    "rationale": "Minimal findings - could be early NSIP or other diseases"
+  },
+  {
+    "case_id": "NSIP-CH-006",
+    "findings": ["consolidation", "consolidation", "ground_glass"],
+    "expected_primary": "fibrotic_nsip",
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Extensive consolidation could be NSIP or organizing pneumonia"
+  },
+  {
+    "case_id": "NSIP-CH-007",
+    "findings": ["ground_glass", "mosaic_attenuation", "centrilobular_nodules"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": ["fibrotic_nsip"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Mixed pattern: ground glass suggests NSIP but mosaic and nodules suggest HP"
+  },
+  {
+    "case_id": "NSIP-CH-008",
+    "findings": ["reticulation", "consolidation", "traction_bronchiectasis"],
+    "expected_primary": "fibrotic_nsip",
+    "expected_alternatives": ["uip"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "hard",
+    "rationale": "NSIP typically lacks honeycombing but can have traction - confused with UIP"
+  },
+  {
+    "case_id": "NSIP-CH-009",
+    "findings": ["ground_glass", "honeycombing", "traction_bronchiectasis"],
+    "expected_primary": "uip",
+    "expected_alternatives": ["fibrotic_nsip"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "expert",
+    "rationale": "NSIP can have honeycombing rarely - conflicting with UIP diagnosis"
+  },
+  {
+    "case_id": "NSIP-CH-010",
+    "findings": ["reticulation", "ground_glass", "air_trapping", "consolidation"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": ["fibrotic_nsip"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "expert",
+    "rationale": "Complex overlap: air trapping suggests HP, ground glass suggests NSIP, reticulation suggests UIP"
+  }
+]

@@ -2,7 +2,6 @@
   "id": "cavity",
   "name": "Cavity",
   "russian_name": "Полость",
-
   "core_questions": [
     "mild_vs_moderate_vs_severe",
     "focal_vs_multifocal_vs_diffuse",
@@ -11,29 +10,30 @@
     "pleural_thickening",
     "acute_vs_chronic"
   ],
-
   "related_findings": [
     "consolidation",
     "pleural_thickening",
     "pleural_effusion"
   ],
-
   "supports": [
     "tuberculosis",
     "fungal_infection",
     "lung_abscess",
     "necrotic_malignancy"
   ],
-
   "negative_findings": [
     "no_consolidation",
     "no_pleural_thickening",
     "no_pleural_effusion"
   ],
-
   "report_phrases": {
     "simple": "Определяется воздухосодержащее пространство с чёткими стенками в зоне консолидации.",
     "thick_walled": "Выявляется полость с утолщённой стенкой и неровными контурами, окружённая зоной консолидации паренхимы.",
     "with_fluid_level": "Определяется полость с видимым уровнем жидкости внутри и окружающей консолидацией."
+  },
+  "characteristic_labels": {
+    "simple": "Простая",
+    "thick_walled": "Толстостенная",
+    "with_fluid_level": "С уровнем жидкости"
   }
 }

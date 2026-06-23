@@ -1,0 +1,48 @@
+{
+  "id": "multiple_nodules",
+  "name": "Multiple Nodules",
+  "russian_name": "Множественные узелки",
+  "core_questions": [
+    "nodule_count",
+    "nodule_size_distribution",
+    "morphology_rounded_vs_irregular",
+    "bilateral_vs_unilateral",
+    "upper_vs_lower_predominance",
+    "peripheral_vs_central_distribution"
+  ],
+  "related_findings": [
+    "miliary_nodules",
+    "centrilobular_nodules",
+    "ground_glass",
+    "pleural_effusion",
+    "mediastinal_lymphadenopathy",
+    "hilar_lymphadenopathy"
+  ],
+  "supports": [
+    "metastases_multiple_nodules",
+    "lung_cancer_nodal_spread",
+    "miliary_tuberculosis",
+    "miliary_fungal_infection",
+    "viral_pneumonia",
+    "hypersensitivity_pneumonitis",
+    "sarcoidosis_stage_2"
+  ],
+  "negative_findings": [
+    "no_associated_consolidation",
+    "stable_on_priors"
+  ],
+  "report_phrases": {
+    "multiple_rounded_nodules": "Выявляются множественные округлые узелки размером 5-15 мм, распределенные двусторонне с преимущественной периферической локализацией.",
+    "miliary_pattern": "Описывается диссеминированный процесс с многочисленными мелкими узелками размером 1-3 мм, визуализируемыми по всем полям легкого.",
+    "nodules_with_lower_predominance": "Множественные узелки преимущественно в нижних долях с двусторонней локализацией, что соответствует гематогенному распространению.",
+    "bilateral_symmetric_nodules": "Определяются двусторонние симметричные множественные узелки размером 3-10 мм, соответствующие метастатическому поражению.",
+    "nodules_with_adenopathy": "Множественные узелки в сочетании с гилярной и медиастинальной лимфаденопатией."
+  },
+  "characteristic_labels": {
+    "multiple_rounded_nodules": "Multiple Rounded Nodules",
+    "miliary_pattern": "Miliary Pattern",
+    "nodules_with_lower_predominance": "Nodules With Lower Predominance",
+    "bilateral_symmetric_nodules": "Bilateral Symmetric Nodules",
+    "nodules_with_adenopathy": "Nodules With Adenopathy"
+  }
+}

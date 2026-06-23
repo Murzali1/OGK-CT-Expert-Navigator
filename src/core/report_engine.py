@@ -3,15 +3,31 @@
 Core responsibility: Transform clinical findings, detected syndromes, and differential
 diagnoses into a structured radiological report with description, differential diagnosis,
 impression, and diagnostic justification.
+
+Phase 6 Enhancement:
+- Clinical Language Layer: professional Russian radiological terminology
+- Description Builder: location + pattern + characteristics → fluent clinical prose
+- Differential Builder: structured clinical differential with reasoning
+- Explainability: transparent diagnostic reasoning for clinician review
+- All output matches professional radiologist's language and style
 """
 
 import json
 from pathlib import Path
 from typing import Dict, List, Optional, Set
+from src.core.semantic_layer import SemanticLayer
+from src.core.clinical_language_map import (
+    get_clinical_description,
+    get_pattern_name,
+    get_impression,
+)
+from src.core.clinical_description_builder import ClinicalDescriptionBuilder
+from src.core.clinical_differential_builder import ClinicalDifferentialBuilder
+from src.core.clinical_explainability import DiagnosticExplainability
 
 
 class ReportEngine:
-    """Generates structured radiological reports."""
+    """Generates structured radiological reports with clinical language."""
 
     def __init__(self, patterns_dir: Optional[str] = None):
         """Initialize Report Engine with pattern definitions.
@@ -26,6 +42,10 @@ class ReportEngine:
 
         self.patterns_dir = Path(patterns_dir)
         self.patterns: Dict[str, dict] = {}
+        self.semantic_layer = SemanticLayer()
+        self.description_builder = ClinicalDescriptionBuilder()
+        self.differential_builder = ClinicalDifferentialBuilder()
+        self.explainability = DiagnosticExplainability()
         self._load_patterns()
 
     def _load_patterns(self) -> None:
@@ -46,30 +66,36 @@ class ReportEngine:
     def generate_report(self,
                        findings: Set[str],
                        syndromes: List[str],
-                       differential: Dict) -> Dict[str, str]:
-        """Generate complete radiological report.
+                       differential: Dict,
+                       location_context: Optional[Dict] = None) -> Dict[str, str]:
+        """Generate complete radiological report with clinical language.
 
         Args:
             findings: Set of confirmed finding IDs
             syndromes: List of detected syndrome names
             differential: Dictionary with primary_candidate, alternative_candidates, etc.
+            location_context: Location information (laterality, distribution, etc.)
 
         Returns:
             Dictionary with report sections:
-            - description: Clinical description from findings
-            - differential_diagnosis: Formatted differential with supporting/conflicting
-            - impression: Clinical impression based on syndrome
-            - diagnostic_justification: List of findings supporting diagnosis
+            - description: Clinical description in professional Russian
+            - differential_diagnosis: Formatted differential with clinical reasoning
+            - impression: Professional clinical impression
+            - diagnostic_justification: Transparent diagnostic reasoning
         """
         findings = set(findings) if findings else set()
         syndromes = list(syndromes) if syndromes else []
+        location_context = location_context or {}
 
-        description = self._generate_description(findings)
-        differential_diagnosis = self._generate_differential_diagnosis(
-            findings, differential
+        # Generate sections using clinical builders
+        description = self._generate_clinical_description(findings, location_context)
+        differential_diagnosis = self._generate_clinical_differential(
+            findings, differential, syndromes
         )
-        impression = self._generate_impression(syndromes)
-        diagnostic_justification = self._generate_diagnostic_justification(findings)
+        impression = self._generate_clinical_impression(syndromes, differential)
+        diagnostic_justification = self._generate_diagnostic_reasoning(
+            findings, syndromes, differential
+        )
 
         return {
             "description": description,
@@ -78,144 +104,177 @@ class ReportEngine:
             "diagnostic_justification": diagnostic_justification
         }
 
-    def _generate_description(self, findings: Set[str]) -> str:
-        """Generate clinical description from findings using report_phrases.
+    def _generate_clinical_description(self, findings: Set[str], location_context: Optional[Dict] = None) -> str:
+        """Generate professional clinical description using Clinical Description Builder.
 
-        For each finding, get its report_phrases and create coherent description.
+        Transforms technical feature IDs into fluent, natural clinical prose that
+        reads like a professional radiologist's CT report findings section.
+
+        Example output:
+        "В обоих лёгких преимущественно в нижних долях определяются ретикулярные
+        изменения, тракционные бронхоэктазы и участки сотовой перестройки лёгочной
+        ткани с деформацией архитектоники."
         """
         if not findings:
             return "КТ-данные легких: без выраженных патологических изменений."
 
-        phrases = []
+        # Use Clinical Description Builder for fluent prose
+        description = self.description_builder.build_description(
+            findings,
+            location_context=location_context or {}
+        )
 
-        # Maintain order of findings for consistency
-        for finding_id in sorted(findings):
-            if finding_id not in self.patterns:
-                continue
+        if description:
+            return f"КТ-данные легких: {description}"
+        else:
+            return "КТ-данные легких: выявлены патологические изменения лёгочной паренхимы."
 
-            pattern = self.patterns[finding_id]
-            report_phrases = pattern.get('report_phrases', {})
+    def _generate_clinical_differential(self, findings: Set[str],
+                                        differential: Dict,
+                                        syndromes: List[str] = None) -> str:
+        """Generate clinical differential diagnosis using Clinical Differential Builder.
 
-            # Use 'basic' phrase as default
-            phrase = report_phrases.get('basic')
-            if phrase:
-                phrases.append(phrase)
+        Formats differential as professional clinical statements with supporting
+        and opposing findings, diagnostic reasoning, and alternatives.
 
-        if not phrases:
-            return "КТ-данные легких: выявлены интерстициальные изменения."
+        Example output:
+        "ДИФФЕРЕНЦИАЛЬНЫЙ ДИАГНОЗ:
 
-        # Join phrases with proper punctuation
-        description = "\n".join(phrases)
-        return description
+        1. Типичный UIP-паттерн интерстициального заболевания лёгких.
+        Поддерживающие признаки:
+        • Сотовое лёгкое
+        • Тракционные бронхоэктазы
+        • Базальное преобладание
 
-    def _generate_differential_diagnosis(self, findings: Set[str],
-                                        differential: Dict) -> str:
-        """Generate differential diagnosis section with supporting/conflicting findings.
-
-        Format:
-        1. Diagnosis Name
-
-        За (Supporting):
-        * finding 1
-        * finding 2
-
-        Против (Conflicting):
-        * finding 1
+        2. Фиброзная неспецифическая интерстициальная пневмония.
+        Менее вероятна из-за наличия признаков, более специфичных для UIP."
         """
         primary = differential.get('primary_candidate')
         alternatives = differential.get('alternative_candidates', [])
         supporting = differential.get('supporting_findings', {})
         conflicting = differential.get('conflicting_findings', {})
 
-        candidates = []
-        if primary:
-            candidates.append(primary)
-        candidates.extend(alternatives)
-
-        if not candidates:
+        if not primary:
             return "Дифференциальный диагноз: требуется дополнительная оценка."
 
-        sections = []
-        for idx, candidate in enumerate(candidates, 1):
-            # Get diagnosis full name
-            full_name = self._get_diagnosis_full_name(candidate)
+        # Use Clinical Differential Builder
+        report_text = self.differential_builder.format_for_report(
+            primary,
+            alternatives or [],
+            supporting or {},
+            conflicting or {},
+            findings
+        )
 
-            section = f"{idx}. {full_name}"
+        return report_text
 
-            # Add supporting findings
-            supporting_list = supporting.get(candidate, [])
-            if supporting_list:
-                section += "\n\nЗа:\n"
-                for finding in supporting_list:
-                    finding_name = self._humanize_finding(finding)
-                    section += f"• {finding_name}\n"
-                section = section.rstrip('\n')
+    def _generate_clinical_impression(self, syndromes: List[str], differential: Dict = None) -> str:
+        """Generate professional clinical impression using predefined templates.
 
-            # Add conflicting findings
-            conflicting_list = conflicting.get(candidate, [])
-            if conflicting_list:
-                section += "\n\nПротив:\n"
-                for finding in conflicting_list:
-                    finding_name = self._humanize_finding(finding)
-                    section += f"• {finding_name}\n"
-                section = section.rstrip('\n')
+        Returns impression that matches professional radiologist's reporting style.
 
-            sections.append(section)
-
-        return "\n\n".join(sections)
-
-    def _generate_impression(self, syndromes: List[str]) -> str:
-        """Generate clinical impression based on detected syndromes.
-
-        Uses predefined templates for each syndrome type.
+        Example outputs:
+        - "КТ-картина наиболее соответствует типичному UIP-паттерну интерстициального заболевания лёгких."
+        - "КТ-картина наиболее соответствует фиброзному гиперчувствительному пневмониту."
+        - "Локальные фиброзные изменения рубцового характера, вероятнее поствоспалительного генеза."
         """
-        if not syndromes:
-            return "Заключение: Требуется клиническая корреляция и дополнительное обследование."
+        differential = differential or {}
+        primary_dx = differential.get('primary_candidate')
 
-        # Map syndromes to impression templates
-        templates = {
-            'definite_uip': (
-                'КТ-картина наиболее соответствует UIP-паттерну интерстициального '
-                'заболевания лёгких.'
-            ),
-            'probable_uip': (
-                'КТ-картина наиболее соответствует вероятному UIP-паттерну '
-                'интерстициального заболевания лёгких.'
-            ),
-            'indeterminate_uip': (
-                'Выявленные изменения не позволяют достоверно отнести процесс к '
-                'типичному UIP-паттерну. Требуется клиническая корреляция.'
-            )
-        }
+        if not primary_dx:
+            return "Заключение: Требуется дополнительная оценка."
 
-        # Get first matching syndrome (in priority order)
-        for syndrome in syndromes:
-            if syndrome in templates:
-                return templates[syndrome]
+        # Use Clinical Language Map for impression
+        impression = get_impression(primary_dx)
 
-        return "Заключение: Интерстициальные изменения, требующие уточнения."
+        if impression:
+            return f"Заключение: {impression}"
+        else:
+            # Fallback: use pattern name
+            pattern_name = get_pattern_name(primary_dx, full=True)
+            return f"Заключение: КТ-картина соответствует {pattern_name}."
+
+    def _generate_diagnostic_reasoning(self, findings: Set[str], syndromes: List[str], differential: Dict) -> str:
+        """Generate transparent diagnostic reasoning explanation using Explainability builder.
+
+        Explains why the system arrived at this diagnosis, what evidence supports it,
+        and why alternatives are less likely. Written for clinician review.
+
+        Example section:
+        "ОБОСНОВАНИЕ ДИАГНОЗА:
+
+        Система пришла к выводу о типичном UIP-паттерне на основании КТ-признаков.
+        Сотовое лёгкое (honeycombing) с тракционными бронхоэктазами базально-субплевральной
+        локализации — классический признак UIP...
+
+        ПОДДЕРЖИВАЮЩИЕ ПРИЗНАКИ:
+        • Сотовое лёгкое — наиболее характерный признак
+        • Тракционные бронхоэктазы
+        • Базальное преобладание
+
+        ИСКЛЮЧЕНИЕ АЛЬТЕРНАТИВ:
+        Фиброзная неспецифическая интерстициальная пневмония:
+        Отсутствуют характерные признаки: матовое стекло, симметричное распределение."
+        """
+        primary_dx = differential.get('primary_candidate')
+        alternatives = differential.get('alternative_candidates', [])
+        supporting = differential.get('supporting_findings', {})
+        conflicting = differential.get('conflicting_findings', {})
+
+        if not primary_dx:
+            return "Обоснование: Требуется дополнительная оценка для постановки диагноза."
+
+        # Use Explainability builder
+        reasoning_section = self.explainability.format_for_report(
+            primary_dx,
+            alternatives or [],
+            findings,
+            supporting or {},
+            conflicting or {}
+        )
+
+        return reasoning_section
 
     def _generate_diagnostic_justification(self, findings: Set[str]) -> str:
-        """Generate diagnostic justification listing supporting findings.
+        """Generate diagnostic justification with proper clinical terminology.
 
-        Lists findings that form the basis of the diagnosis.
+        Lists findings that form the basis of the diagnosis using professional
+        Russian radiological terminology. Separates supporting and excluding findings
+        for clearer clinical reasoning.
         """
         if not findings:
             return "Основанием для заключения служит отсутствие выраженных патологических изменений."
 
-        # Get humanized names for findings
-        finding_names = []
-        for finding_id in sorted(findings):
-            finding_name = self._humanize_finding(finding_id)
-            if finding_name:
-                finding_names.append(finding_name)
+        # Filter to clinically significant findings (remove characteristic modifiers like _focal, _mild, etc.)
+        base_findings = {f for f in findings
+                        if not any(keyword in f for keyword in ['_subpleural', '_upper', '_lower', '_focal', '_localized', '_bilateral', '_unilateral', '_mild', '_moderate', '_severe', '_with_']
+                                   ) or f.startswith('no_') or f in ['traction_bronchiectasis', 'honeycombing', 'reticulation', 'consolidation', 'ground_glass', 'air_trapping', 'architectural_distortion', 'cavitation']}
 
-        if not finding_names:
+        if not base_findings:
             return "Основанием для заключения служат выявленные изменения в легочной паренхиме."
 
-        justification = "Основанием для заключения являются:\n"
-        for finding_name in finding_names:
-            justification += f"• {finding_name}\n"
+        # Separate positive and negative findings
+        positive_findings = [f for f in base_findings if not f.startswith('no_')]
+        negative_findings = [f for f in base_findings if f.startswith('no_')]
+
+        justification = "Основанием для заключения являются:\n\n"
+
+        # Add positive findings with clinical terminology
+        if positive_findings:
+            justification += "Поддерживающие признаки:\n"
+            for finding_id in sorted(positive_findings):
+                finding_desc = get_clinical_description(finding_id)
+                if finding_desc:
+                    justification += f"• {finding_desc}\n"
+            justification += "\n"
+
+        # Add negative findings (important for differential reasoning)
+        if negative_findings:
+            justification += "Признаки, исключающие некоторые диагнозы:\n"
+            for finding_id in sorted(negative_findings):
+                finding_desc = get_clinical_description(finding_id)
+                if finding_desc:
+                    justification += f"• {finding_desc}\n"
 
         return justification.rstrip('\n')
 
@@ -226,7 +285,15 @@ class ReportEngine:
             'probable_uip_pattern': 'Вероятный UIP-паттерн',
             'indeterminate_uip_pattern': 'Неопределённый UIP-паттерн',
             'fibrotic_hp': 'Фиброзная гиперсенситивная пневмонит',
-            'fibrotic_nsip': 'Фиброзная неспецифичная интерстициальная пневмония'
+            'fibrotic_nsip': 'Фиброзная неспецифичная интерстициальная пневмония',
+            'post_inflammatory_fibrosis': 'Поствоспалительный фиброз',
+            'residual_fibrotic_changes': 'Остаточные фиброзные изменения',
+            'localized_scarring': 'Локализованные рубцовые изменения',
+            'organizing_pneumonia': 'Организующаяся пневмония (COP/OP)',
+            'infectious_inflammatory': 'Инфекционно-воспалительные изменения',
+            'drug_induced_lung_disease': 'Лекарственное поражение лёгких',
+            'acute_infection': 'Острое инфекционное поражение',
+            'necrotizing_infection': 'Некротизирующая инфекция'
         }
         return names.get(diagnosis_id, diagnosis_id)
 

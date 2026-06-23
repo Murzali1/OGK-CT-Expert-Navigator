@@ -1,0 +1,107 @@
+{
+  "engine": "Infection",
+  "version": "1.0",
+
+  "required_features": [
+    "consolidation"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "air_bronchogram",
+      "weight": 8
+    },
+    {
+      "feature": "acute_onset",
+      "weight": 7
+    },
+    {
+      "feature": "pleural_effusion",
+      "weight": 6
+    },
+    {
+      "feature": "cavitation",
+      "weight": 15
+    },
+    {
+      "feature": "pneumothorax",
+      "weight": 12
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "fever_history",
+      "weight": 3
+    },
+    {
+      "feature": "productive_cough",
+      "weight": 2
+    },
+    {
+      "feature": "lymphadenopathy",
+      "weight": 2
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "honeycombing",
+      "weight": -10
+    },
+    {
+      "feature": "traction_bronchiectasis",
+      "weight": -9
+    },
+    {
+      "feature": "chronic_presentation",
+      "weight": -5
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "necrotizing_infection",
+      "required": [
+        "consolidation",
+        "cavitation"
+      ],
+      "severity": "critical"
+    },
+    {
+      "name": "acute_infection",
+      "required": [
+        "consolidation",
+        "cavitation"
+      ],
+      "forbidden": [
+        "honeycombing",
+        "traction_bronchiectasis"
+      ]
+    }
+  ],
+
+  "emergency_triggers": [
+    {
+      "feature": "cavitation",
+      "severity": "critical",
+      "action": "urgent_hospitalization"
+    },
+    {
+      "feature": "pneumothorax",
+      "severity": "critical",
+      "action": "intensive_care"
+    },
+    {
+      "feature": "pneumomediastinum",
+      "severity": "critical",
+      "action": "intensive_care"
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 75,
+    "moderate_confidence": 50,
+    "critical_confidence": 85
+  }
+}

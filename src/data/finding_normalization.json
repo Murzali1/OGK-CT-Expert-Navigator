@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "description": "Canonical finding ID normalization mapping - resolves synonyms and variants",
+  "canonical_findings": {
+    "cavitation": {
+      "canonical": "cavitation",
+      "synonyms": ["cavity"],
+      "description": "Cavitary lesion with central necrosis"
+    },
+    "consolidation": {
+      "canonical": "consolidation",
+      "synonyms": ["extensive_consolidation", "consolidation_patch"],
+      "description": "Alveolar consolidation/opacification"
+    },
+    "ground_glass": {
+      "canonical": "ground_glass",
+      "synonyms": ["ground_glass_opacity", "ground_glass_attenuation"],
+      "description": "Ground glass pattern - increased density without bronchial consolidation"
+    },
+    "honeycombing": {
+      "canonical": "honeycombing",
+      "synonyms": ["honeycomb", "honeycomb_pattern"],
+      "description": "Honeycomb pattern - end-stage fibrosis"
+    },
+    "reticulation": {
+      "canonical": "reticulation",
+      "synonyms": ["reticular_pattern", "reticular_opacities"],
+      "description": "Reticular/reticulonodular pattern"
+    },
+    "traction_bronchiectasis": {
+      "canonical": "traction_bronchiectasis",
+      "synonyms": ["traction_bronchiectasia"],
+      "description": "Bronchial dilation due to traction from fibrosis"
+    },
+    "air_trapping": {
+      "canonical": "air_trapping",
+      "synonyms": ["mosaic_attenuation", "extensive_air_trapping"],
+      "description": "Air trapping from small airway disease"
+    },
+    "subpleural_distribution": {
+      "canonical": "subpleural_distribution",
+      "synonyms": ["peripheral_distribution", "subpleural"],
+      "description": "Findings predominantly in subpleural/peripheral lung"
+    },
+    "basal_predominance": {
+      "canonical": "basal_predominance",
+      "synonyms": ["basilar_predominance", "lower_lobe_predominance"],
+      "description": "Findings concentrated in lung bases"
+    },
+    "upper_lung_predominance": {
+      "canonical": "upper_lung_predominance",
+      "synonyms": ["apical_predominance", "upper_lobe_predominance"],
+      "description": "Findings concentrated in upper lungs"
+    },
+    "centrilobular_nodules": {
+      "canonical": "centrilobular_nodules",
+      "synonyms": ["centrilobular_nodule", "centrilobular_pattern"],
+      "description": "Nodules in centrilobular distribution"
+    },
+    "pleural_effusion": {
+      "canonical": "pleural_effusion",
+      "synonyms": ["pleural_effusion_association", "minimal_pleural_effusion"],
+      "description": "Fluid in pleural space"
+    },
+    "lymphadenopathy": {
+      "canonical": "lymphadenopathy",
+      "synonyms": ["hilar_lymphadenopathy", "mediastinal_lymphadenopathy"],
+      "description": "Enlarged lymph nodes"
+    },
+    "pneumothorax": {
+      "canonical": "pneumothorax",
+      "synonyms": [],
+      "description": "Air in pleural space"
+    },
+    "pneumomediastinum": {
+      "canonical": "pneumomediastinum",
+      "synonyms": [],
+      "description": "Air in mediastinum"
+    },
+    "mosaic_attenuation": {
+      "canonical": "mosaic_attenuation",
+      "synonyms": ["mosaic_pattern"],
+      "description": "Patchy areas of varying attenuation - air trapping marker"
+    },
+    "air_bronchogram": {
+      "canonical": "air_bronchogram",
+      "synonyms": ["air_bronchogram_sign"],
+      "description": "Visible bronchi within consolidation"
+    }
+  },
+  "normalization_rules": [
+    {
+      "type": "cavity_cavitation",
+      "from": ["cavity"],
+      "to": "cavitation",
+      "reason": "Validation uses 'cavity', rules use 'cavitation' - normalize to canonical"
+    },
+    {
+      "type": "distribution_consolidation",
+      "from": ["extensive_consolidation", "consolidation_patch"],
+      "to": "consolidation",
+      "reason": "Reduce variants to single canonical finding"
+    },
+    {
+      "type": "air_trapping_variants",
+      "from": ["mosaic_attenuation"],
+      "to": "air_trapping",
+      "reason": "Mosaic pattern is clinical marker of air trapping"
+    }
+  ]
+}

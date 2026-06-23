@@ -1,0 +1,257 @@
+"""
+Clinical Language Map - Convert feature IDs to professional Russian radiological terminology
+
+Maps internal feature identifiers to human-readable clinical descriptions that match
+professional radiological reporting standards.
+"""
+
+# Feature ID → Clinical Description (Russian)
+CLINICAL_LANGUAGE_MAP = {
+    # Core UIP Pattern Features
+    "honeycombing": "участки сотовой перестройки лёгочной ткани",
+    "traction_bronchiectasis": "тракционные бронхоэктазы",
+    "reticulation": "ретикулярные изменения",
+    "architectural_distortion": "деформация архитектоники лёгочной ткани",
+    "basal_predominance": "базальное преобладание изменений",
+    "subpleural_distribution": "субплевральное распределение процесса",
+    "bilateral_symmetric": "двусторонний симметричный характер поражения",
+
+    # HP/Hypersensitivity Pneumonitis Features
+    "air_trapping": "участки воздушной ловушки",
+    "mosaic_attenuation": "мозаичная перестройка лёгочной ткани",
+    "centrilobular_distribution": "центрилобулярное распределение",
+    "centrilobular_nodules": "центрилобулярные узелки",
+    "upper_mid_predominance": "преобладание в верхних и средних отделах",
+
+    # NSIP Features
+    "ground_glass_predominance": "участки матового стекла",
+    "symmetric_distribution": "симметричное распределение",
+    "subpleural_sparing": "сохранность субплевральной зоны",
+
+    # Localized/Scar Features
+    "unilateral": "односторонний характер поражения",
+    "upper_lobe": "локализация в верхней доле",
+    "scar_like_opacity": "рубцовоподобное затемнение",
+    "focal_distribution": "фокальное распределение",
+
+    # Organizing Pneumonia Features
+    "consolidation": "консолидативные изменения",
+    "lobar_segmental": "долевое/сегментарное распределение",
+    "bronchocentric": "перибронхиальное распределение",
+    "peribronchovascular": "перибронховаскулярное распределение",
+
+    # Associated/Safety Features
+    "pleural_effusion": "плевральный выпот",
+    "pleural_thickening": "утолщение плевры",
+    "mediastinal_lymphadenopathy": "медиастинальная лимфаденопатия",
+    "hilar_lymphadenopathy": "корневая лимфаденопатия",
+
+    # Negative Findings (Absence Features)
+    "no_honeycombing": "отсутствие сотовой перестройки",
+    "no_air_trapping": "отсутствие выраженной воздушной ловушки",
+    "no_centrilobular_nodules": "отсутствие центрилобулярных узелков",
+    "no_consolidation": "отсутствие консолидативных изменений",
+    "no_reticulation": "отсутствие выраженной ретикуляции",
+    "no_subpleural_sparing": "субплевральная зона не сохранена",
+    "no_mosaic_attenuation": "отсутствие мозаичной перестройки",
+    "no_pleural_effusion": "отсутствие плеврального выпота",
+    "no_ground_glass": "минимальные участки матового стекла",
+
+    # Distribution/Location Terms
+    "lower_lobe": "нижние доли",
+    "bilateral": "в обоих лёгких",
+    "diffuse": "диффузный характер",
+    "patchy": "очаговое распределение",
+
+    # Severity/Extent Terms
+    "prominent": "выраженные",
+    "extensive": "обширные",
+    "minimal": "минимальные",
+    "mild": "умеренные",
+    "severe": "значительные",
+}
+
+# Pattern → Clinical Description (for pattern-level descriptions)
+PATTERN_DESCRIPTIONS = {
+    "probable_uip": {
+        "name": "типичный UIP-паттерн",
+        "full_name": "типичный паттерн обычной интерстициальной пневмонии",
+    },
+    "probable_uip_pattern": {
+        "name": "вероятный UIP-паттерн",
+        "full_name": "вероятный паттерн обычной интерстициальной пневмонии",
+    },
+    "fibrotic_hp": {
+        "name": "фиброзный гиперсенситивный пневмонит",
+        "full_name": "фиброзный гиперсенситивный пневмонит",
+    },
+    "fibrotic_nsip": {
+        "name": "фиброзная неспецифическая интерстициальная пневмония",
+        "full_name": "фиброзная неспецифическая интерстициальная пневмония",
+    },
+    "localized_fibrotic_scar_pattern": {
+        "name": "локальный фиброзный рубец",
+        "full_name": "локальные фиброзные изменения рубцового характера",
+    },
+    "organizing_pneumonia": {
+        "name": "организующаяся пневмония",
+        "full_name": "организующаяся пневмония",
+    },
+}
+
+# Impression Templates (for final clinical impression)
+IMPRESSION_TEMPLATES = {
+    "uip": "КТ-картина наиболее соответствует UIP-паттерну интерстициального заболевания лёгких.",
+    "probable_uip": "КТ-картина наиболее соответствует типичному UIP-паттерну интерстициального заболевания лёгких.",
+    "probable_uip_pattern": "КТ-картина наиболее соответствует вероятному UIP-паттерну интерстициального заболевания лёгких.",
+    "indeterminate_uip": "Выявленные изменения не позволяют достоверно отнести процесс к типичному UIP-паттерну. Требуется клиническая корреляция.",
+    "indeterminate_uip_pattern": "Выявленные изменения не позволяют достоверно отнести процесс к типичному UIP-паттерну. Требуется клиническая корреляция.",
+    "fibrotic_hp": "КТ-картина наиболее соответствует фиброзному гиперсенситивному пневмониту.",
+    "fibrotic_nsip": "КТ-картина наиболее соответствует фиброзной неспецифической интерстициальной пневмонии.",
+    "localized_fibrotic_scar_pattern": "Локальные фиброзные изменения рубцового характера, вероятнее поствоспалительного генеза.",
+    "organizing_pneumonia": "КТ-картина соответствует организующейся пневмонии.",
+}
+
+
+def get_clinical_description(feature_id: str) -> str:
+    """Get clinical description for a feature ID.
+
+    Args:
+        feature_id: Internal feature identifier
+
+    Returns:
+        Professional clinical description in Russian
+
+    Example:
+        get_clinical_description("honeycombing")
+        → "участки сотовой перестройки лёгочной ткани"
+    """
+    return CLINICAL_LANGUAGE_MAP.get(feature_id, feature_id)
+
+
+def get_pattern_name(diagnosis: str, full: bool = False) -> str:
+    """Get clinical pattern name for diagnosis.
+
+    Args:
+        diagnosis: Diagnosis identifier
+        full: If True, return full name; else short name
+
+    Returns:
+        Clinical pattern name
+
+    Example:
+        get_pattern_name("probable_uip")
+        → "типичный UIP-паттерн"
+
+        get_pattern_name("probable_uip", full=True)
+        → "типичный паттерн обычной интерстициальной пневмонии"
+    """
+    if diagnosis not in PATTERN_DESCRIPTIONS:
+        return diagnosis
+
+    key = "full_name" if full else "name"
+    return PATTERN_DESCRIPTIONS[diagnosis].get(key, diagnosis)
+
+
+def get_impression(diagnosis: str) -> str:
+    """Get clinical impression statement for diagnosis.
+
+    Args:
+        diagnosis: Diagnosis identifier
+
+    Returns:
+        Professional clinical impression
+
+    Example:
+        get_impression("probable_uip")
+        → "КТ-картина наиболее соответствует типичному UIP-паттерну..."
+    """
+    return IMPRESSION_TEMPLATES.get(diagnosis, "")
+
+
+def format_feature_list(features: list, as_text: bool = True) -> str:
+    """Format list of features into clinical prose.
+
+    Args:
+        features: List of feature IDs
+        as_text: If True, join into sentence; else return list
+
+    Returns:
+        Formatted feature description
+    """
+    descriptions = [get_clinical_description(f) for f in features if f]
+
+    if not descriptions:
+        return ""
+
+    if as_text:
+        if len(descriptions) == 1:
+            return descriptions[0]
+        elif len(descriptions) == 2:
+            return f"{descriptions[0]} и {descriptions[1]}"
+        else:
+            # Join with commas and "и" before last item
+            return ", ".join(descriptions[:-1]) + f" и {descriptions[-1]}"
+    else:
+        return descriptions
+
+
+# Helper for building clinical descriptions
+def build_clinical_description_with_location(
+    location_context: dict,
+    pattern: str,
+    characteristics: list,
+) -> str:
+    """Build full clinical description from location, pattern, and characteristics.
+
+    Args:
+        location_context: Dict with location information (laterality, distribution, etc.)
+        pattern: Primary pattern name
+        characteristics: List of characteristic feature IDs
+
+    Returns:
+        Complete clinical description sentence
+
+    Example:
+        location = {
+            "laterality": "bilateral",
+            "distribution": "lower",
+            "symmetry": "symmetric"
+        }
+        characteristics = ["honeycombing", "traction_bronchiectasis", "basal_predominance"]
+
+        Returns:
+        "В обоих лёгких преимущественно в субплевральных отделах нижних долей определяются
+        участки сотовой перестройки лёгочной ткани, тракционные бронхоэктазы..."
+    """
+    # Build location clause
+    location_parts = []
+
+    if location_context.get("laterality") == "bilateral":
+        location_parts.append("в обоих лёгких")
+    elif location_context.get("laterality") == "unilateral":
+        location_parts.append("в одном из лёгких")
+
+    if location_context.get("distribution") == "lower":
+        location_parts.append("преимущественно в нижних долях")
+    elif location_context.get("distribution") == "upper":
+        location_parts.append("преимущественно в верхних долях")
+    elif location_context.get("distribution") == "upper_mid":
+        location_parts.append("в верхних и средних отделах")
+
+    if location_context.get("axial_distribution") == "subpleural":
+        location_parts.append("в субплевральных отделах")
+    elif location_context.get("axial_distribution") == "centrilobular":
+        location_parts.append("в центрилобулярном распределении")
+
+    location_clause = ", ".join(location_parts)
+
+    # Build characteristics clause
+    char_descriptions = format_feature_list(characteristics, as_text=True)
+
+    if location_clause and char_descriptions:
+        return f"{location_clause} определяются {char_descriptions}."
+    elif char_descriptions:
+        return f"Определяются {char_descriptions}."
+    else:
+        return ""

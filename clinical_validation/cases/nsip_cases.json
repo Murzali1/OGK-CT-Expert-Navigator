@@ -1,0 +1,67 @@
+[
+  {
+    "case_id": "NSIP-001",
+    "name": "Fibrotic NSIP with Ground Glass",
+    "description": "NSIP pattern with prominent ground glass without honeycombing",
+    "findings": [
+      "reticulation",
+      "ground_glass"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_nsip"
+  },
+  {
+    "case_id": "NSIP-002",
+    "name": "Fibrotic NSIP with Consolidation",
+    "description": "NSIP with organizing pneumonia features",
+    "findings": [
+      "reticulation",
+      "ground_glass",
+      "consolidation"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_nsip"
+  },
+  {
+    "case_id": "NSIP-003",
+    "name": "NSIP without Traction Bronchiectasis",
+    "description": "Early NSIP with reticulation but minimal architectural distortion",
+    "findings": [
+      "reticulation",
+      "ground_glass",
+      "mosaic_attenuation"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_nsip"
+  },
+  {
+    "case_id": "NSIP-004",
+    "name": "NSIP with Airway Disease",
+    "description": "NSIP with secondary airway involvement",
+    "findings": [
+      "reticulation",
+      "ground_glass",
+      "centrilobular_nodules"
+    ],
+    "expected_primary": "indeterminate_uip_pattern",
+    "expected_syndrome": "indeterminate_uip",
+    "expected_alternative": "fibrotic_nsip"
+  },
+  {
+    "case_id": "NSIP-005",
+    "name": "Fibrotic NSIP Progressive",
+    "description": "Progressive NSIP with developing traction but no honeycombing",
+    "findings": [
+      "reticulation",
+      "ground_glass",
+      "traction_bronchiectasis",
+      "consolidation"
+    ],
+    "expected_primary": "probable_uip_pattern",
+    "expected_syndrome": "probable_uip",
+    "expected_alternative": "fibrotic_nsip"
+  }
+]

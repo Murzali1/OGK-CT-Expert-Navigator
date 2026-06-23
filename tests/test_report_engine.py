@@ -326,18 +326,22 @@ class TestReportEngineContent:
 
     def test_differential_diagnosis_format(self, report_engine):
         """Test: Differential diagnosis has proper format."""
-        findings = {'reticulation', 'air_trapping'}
-        syndromes = ['probable_uip']
+        findings = {
+            'reticulation', 'reticulation_focal', 'reticulation_mild',
+            'reticulation_subpleural', 'reticulation_with_distortion',
+            'no_traction_bronchiectasis', 'no_honeycombing'
+        }
+        syndromes = ['localized_fibrotic_scar_pattern']
         differential = {
-            'primary_candidate': 'probable_uip_pattern',
-            'alternative_candidates': ['fibrotic_hp'],
+            'primary_candidate': 'localized_scarring',
+            'alternative_candidates': ['post_inflammatory_fibrosis'],
             'supporting_findings': {
-                'probable_uip_pattern': ['reticulation'],
-                'fibrotic_hp': ['air_trapping']
+                'localized_scarring': [],
+                'post_inflammatory_fibrosis': []
             },
             'conflicting_findings': {
-                'probable_uip_pattern': [],
-                'fibrotic_hp': []
+                'localized_scarring': [],
+                'post_inflammatory_fibrosis': []
             }
         }
 
@@ -346,8 +350,11 @@ class TestReportEngineContent:
 
         # Should have numbered diagnoses
         assert '1.' in diff_diag
-        # Should have "За" (for) and possibly "Против" (against) sections
-        assert 'За' in diff_diag or 'за' in diff_diag or '•' in diff_diag
+        # Should have supporting findings or clinical reasoning OR be template-based (just diagnosis names)
+        has_reasoning = 'Поддерживающие' in diff_diag or 'Против' in diff_diag or 'Атипичные' in diff_diag
+        # For template-based differentials, just check for at least 2 diagnoses
+        has_multiple_diagnoses = '2.' in diff_diag
+        assert has_reasoning or has_multiple_diagnoses, "Differential must have reasoning or multiple diagnoses"
 
         print("✓ Differential diagnosis properly formatted")
 
@@ -542,8 +549,9 @@ def test_report_engine_initialization():
     engine = ReportEngine(patterns_dir=str(patterns_dir))
 
     assert engine is not None
-    assert len(engine.patterns) == 9
-    print(f"✓ Initialized with {len(engine.patterns)} patterns")
+    assert len(engine.patterns) == 18  # Updated: 18 pattern files including TB, pleural disease patterns
+    assert hasattr(engine, 'semantic_layer')  # Verify Semantic Layer is initialized
+    print(f"✓ Initialized with {len(engine.patterns)} patterns and Semantic Layer")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@
   "id": "reticulation",
   "name": "Reticulation",
   "russian_name": "Ретикуляция",
-
   "core_questions": [
     "severity",
     "focal_vs_multifocal_vs_diffuse",
@@ -11,30 +10,244 @@
     "honeycombing",
     "ground_glass"
   ],
-
   "related_findings": [
     "traction_bronchiectasis",
     "honeycombing",
     "air_trapping",
     "ground_glass"
   ],
-
   "supports": [
     "fibrotic_uip",
     "fibrotic_nsip",
     "fibrotic_hp",
     "connective_tissue_disease_ild"
   ],
-
   "negative_findings": [
     "no_traction_bronchiectasis",
     "no_honeycombing",
     "no_air_trapping"
   ],
-
   "report_phrases": {
     "mild": "Определяются умеренно выраженные ретикулярные изменения лёгочного интерстиция.",
     "fibrotic": "Определяются ретикулярные изменения в сочетании с тракционными бронхоэктазами и деформацией лёгочной архитектоники.",
     "advanced": "Определяются выраженные ретикулярные изменения в сочетании с тракционными бронхоэктазами и формированием участков сотового лёгкого."
-  }
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "fibrotic": "Fibrotic",
+    "advanced": "Выраженные"
+  },
+  "characteristic_questions": [
+    {
+      "id": "reticulation_localization",
+      "question": "What is the localization of reticulation?",
+      "question_ru": "Какова локализация ретикуляции?",
+      "type": "single_select",
+      "priority": 1,
+      "options": [
+        {
+          "value": "subpleural",
+          "label_ru": "Субплевральная",
+          "adds_finding": "reticulation_subpleural"
+        },
+        {
+          "value": "peribronchovascular",
+          "label_ru": "Перибронховаскулярная",
+          "adds_finding": "reticulation_peribronchovascular"
+        },
+        {
+          "value": "diffuse",
+          "label_ru": "Диффузная",
+          "adds_finding": "reticulation_diffuse"
+        },
+        {
+          "value": "central",
+          "label_ru": "Центральная",
+          "adds_finding": "reticulation_central"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_distribution",
+      "question": "What is the distribution pattern?",
+      "question_ru": "Каково распределение по отделам?",
+      "type": "single_select",
+      "priority": 2,
+      "options": [
+        {
+          "value": "upper",
+          "label_ru": "Верхние отделы",
+          "adds_finding": "reticulation_upper"
+        },
+        {
+          "value": "middle",
+          "label_ru": "Средние отделы",
+          "adds_finding": "reticulation_middle"
+        },
+        {
+          "value": "lower",
+          "label_ru": "Нижние отделы",
+          "adds_finding": "reticulation_lower"
+        },
+        {
+          "value": "diffuse_distribution",
+          "label_ru": "Диффузно",
+          "adds_finding": "reticulation_diffuse_distribution"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_extent",
+      "question": "What is the extent?",
+      "question_ru": "Какова распространённость?",
+      "type": "single_select",
+      "priority": 3,
+      "options": [
+        {
+          "value": "focal",
+          "label_ru": "Очаговая",
+          "adds_finding": "reticulation_focal"
+        },
+        {
+          "value": "multifocal",
+          "label_ru": "Мультифокальная",
+          "adds_finding": "reticulation_multifocal"
+        },
+        {
+          "value": "diffuse_extent",
+          "label_ru": "Диффузная",
+          "adds_finding": "reticulation_diffuse_extent"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_symmetry",
+      "question": "Is the pattern bilateral and symmetric?",
+      "question_ru": "Двусторонняя и симметричная?",
+      "type": "single_select",
+      "priority": 4,
+      "options": [
+        {
+          "value": "bilateral_symmetric",
+          "label_ru": "Двусторонняя симметричная",
+          "adds_finding": "reticulation_bilateral_symmetric"
+        },
+        {
+          "value": "bilateral_asymmetric",
+          "label_ru": "Двусторонняя асимметричная",
+          "adds_finding": "reticulation_bilateral_asymmetric"
+        },
+        {
+          "value": "unilateral",
+          "label_ru": "Односторонняя",
+          "adds_finding": "reticulation_unilateral"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_severity",
+      "question": "What is the severity?",
+      "question_ru": "Какова выраженность?",
+      "type": "single_select",
+      "priority": 5,
+      "options": [
+        {
+          "value": "mild",
+          "label_ru": "Лёгкая",
+          "adds_finding": "reticulation_mild"
+        },
+        {
+          "value": "moderate",
+          "label_ru": "Умеренная",
+          "adds_finding": "reticulation_moderate"
+        },
+        {
+          "value": "severe",
+          "label_ru": "Выраженная",
+          "adds_finding": "reticulation_severe"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_architectural_distortion",
+      "question": "Is there architectural distortion?",
+      "question_ru": "Есть ли деформация архитектоники?",
+      "type": "single_select",
+      "priority": 6,
+      "options": [
+        {
+          "value": "yes_distortion",
+          "label_ru": "Да",
+          "adds_finding": "reticulation_with_distortion"
+        },
+        {
+          "value": "no_distortion",
+          "label_ru": "Нет",
+          "adds_finding": "reticulation_no_distortion"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_traction_changes",
+      "question": "Are there traction changes associated?",
+      "question_ru": "Есть ли тракционные изменения?",
+      "type": "single_select",
+      "priority": 7,
+      "options": [
+        {
+          "value": "yes_traction",
+          "label_ru": "Да",
+          "adds_finding": "reticulation_with_traction"
+        },
+        {
+          "value": "no_traction",
+          "label_ru": "Нет",
+          "adds_finding": "reticulation_no_traction"
+        },
+        {
+          "value": "uncertain_traction",
+          "label_ru": "Сомневаюсь",
+          "adds_finding": "uncertain_reticulation_traction"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_ground_glass_association",
+      "question": "Is ground glass opacity associated?",
+      "question_ru": "Есть ли ассоциированное матовое стекло?",
+      "type": "single_select",
+      "priority": 8,
+      "options": [
+        {
+          "value": "yes_gg",
+          "label_ru": "Да",
+          "adds_finding": "reticulation_with_ground_glass"
+        },
+        {
+          "value": "no_gg",
+          "label_ru": "Нет",
+          "adds_finding": "reticulation_no_ground_glass"
+        }
+      ]
+    },
+    {
+      "id": "reticulation_honeycombing_association",
+      "question": "Is honeycombing associated?",
+      "question_ru": "Есть ли ассоциированное сотовое лёгкое?",
+      "type": "single_select",
+      "priority": 9,
+      "options": [
+        {
+          "value": "yes_hc",
+          "label_ru": "Да",
+          "adds_finding": "reticulation_with_honeycombing"
+        },
+        {
+          "value": "no_hc",
+          "label_ru": "Нет",
+          "adds_finding": "reticulation_no_honeycombing"
+        }
+      ]
+    }
+  ]
 }

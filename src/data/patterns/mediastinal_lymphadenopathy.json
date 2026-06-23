@@ -1,0 +1,46 @@
+{
+  "id": "mediastinal_lymphadenopathy",
+  "name": "Mediastinal Lymphadenopathy",
+  "russian_name": "Медиастинальная лимфаденопатия",
+  "core_questions": [
+    "location_of_nodes",
+    "size_of_nodes",
+    "necrosis_present",
+    "compression_symptoms",
+    "associated_findings",
+    "calcification"
+  ],
+  "related_findings": [
+    "hilar_lymphadenopathy",
+    "consolidation",
+    "pleural_effusion",
+    "airway_compression"
+  ],
+  "supports": [
+    "tuberculosis",
+    "sarcoidosis",
+    "lymphoma",
+    "fungal_infection",
+    "silicosis",
+    "bronchial_obstruction"
+  ],
+  "negative_findings": [
+    "no_airway_compression",
+    "no_vascular_compression",
+    "no_calcification"
+  ],
+  "report_phrases": {
+    "mild": "Определяется небольшое увеличение медиастинальных лимфоузлов без признаков компрессии.",
+    "moderate": "Выявляется увеличение лимфоузлов переднего и среднего средостения с возможной компрессией трахеи.",
+    "with_necrosis": "Определяются увеличенные медиастинальные лимфоузлы с признаками центрального некроза, свидетельствующие об активном инфекционном процессе.",
+    "with_compression": "Выраженное увеличение медиастинальных лимфоузлов со сдавлением дыхательных путей и сосудов средостения.",
+    "with_calcification": "Медиастинальная лимфаденопатия с признаками кальцификации, свидетельствующие о хронизации процесса."
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "moderate": "Умеренные",
+    "with_necrosis": "With Necrosis",
+    "with_compression": "With Compression",
+    "with_calcification": "With Calcification"
+  }
+}

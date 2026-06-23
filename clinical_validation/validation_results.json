@@ -1,0 +1,294 @@
+{
+  "cases": [
+    {
+      "case_id": "NSIP-001",
+      "name": "Fibrotic NSIP with Ground Glass",
+      "description": "NSIP pattern with prominent ground glass without honeycombing",
+      "findings_count": 2,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_nsip",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "NSIP-002",
+      "name": "Fibrotic NSIP with Consolidation",
+      "description": "NSIP with organizing pneumonia features",
+      "findings_count": 3,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_nsip",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "NSIP-003",
+      "name": "NSIP without Traction Bronchiectasis",
+      "description": "Early NSIP with reticulation but minimal architectural distortion",
+      "findings_count": 3,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_nsip",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "NSIP-004",
+      "name": "NSIP with Airway Disease",
+      "description": "NSIP with secondary airway involvement",
+      "findings_count": 3,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_nsip",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "NSIP-005",
+      "name": "Fibrotic NSIP Progressive",
+      "description": "Progressive NSIP with developing traction but no honeycombing",
+      "findings_count": 4,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_primary": "probable_uip_pattern",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_alternative": "fibrotic_nsip",
+      "alternative_present": true,
+      "all_match": false
+    },
+    {
+      "case_id": "HP-001",
+      "name": "Fibrotic HP with Air Trapping",
+      "description": "Hypersensitivity pneumonitis with air trapping and ground glass",
+      "findings_count": 3,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_hp",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "HP-002",
+      "name": "Fibrotic HP with Centrilobular Nodules",
+      "description": "HP pattern with characteristic centrilobular nodules and air trapping",
+      "findings_count": 3,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_hp",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "HP-003",
+      "name": "Fibrotic HP with Mosaic Pattern",
+      "description": "HP with mosaic attenuation indicating air trapping",
+      "findings_count": 3,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_hp",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "HP-004",
+      "name": "Fibrotic HP without Honeycombing",
+      "description": "Advanced HP with fibrosis but no honeycombing",
+      "findings_count": 4,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_primary": "probable_uip_pattern",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_alternative": "fibrotic_hp",
+      "alternative_present": true,
+      "all_match": false
+    },
+    {
+      "case_id": "HP-005",
+      "name": "HP with Upper Lobe Predominance",
+      "description": "HP with upper lung involvement (different from UIP)",
+      "findings_count": 4,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": "fibrotic_hp",
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "UIP-001",
+      "name": "Definite UIP Pattern",
+      "description": "Complete UIP pattern with honeycombing, traction bronchiectasis, subpleural and basal predominance",
+      "findings_count": 5,
+      "expected_syndrome": "definite_uip",
+      "actual_syndromes": [
+        "definite_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "uip",
+      "actual_primary": "uip",
+      "primary_match": true,
+      "expected_alternative": null,
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "UIP-002",
+      "name": "Probable UIP - No Honeycombing",
+      "description": "UIP pattern without honeycombing but with traction bronchiectasis",
+      "findings_count": 4,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [
+        "probable_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "probable_uip_pattern",
+      "actual_primary": "probable_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": null,
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "UIP-003",
+      "name": "Indeterminate UIP - Minimal Findings",
+      "description": "Early UIP pattern with only reticulation",
+      "findings_count": 1,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": null,
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "UIP-004",
+      "name": "Definite UIP with Ground Glass",
+      "description": "UIP pattern with secondary ground glass opacities",
+      "findings_count": 6,
+      "expected_syndrome": "definite_uip",
+      "actual_syndromes": [
+        "definite_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "uip",
+      "actual_primary": "uip",
+      "primary_match": true,
+      "expected_alternative": null,
+      "alternative_present": true,
+      "all_match": true
+    },
+    {
+      "case_id": "UIP-005",
+      "name": "Probable UIP - Progressive Fibrosis",
+      "description": "Progressive fibrosis with traction and architecture distortion",
+      "findings_count": 5,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [
+        "probable_uip"
+      ],
+      "syndrome_match": true,
+      "expected_primary": "probable_uip_pattern",
+      "actual_primary": "probable_uip_pattern",
+      "primary_match": true,
+      "expected_alternative": null,
+      "alternative_present": true,
+      "all_match": true
+    }
+  ],
+  "statistics": {
+    "total_cases": 15,
+    "error_cases": 0,
+    "valid_cases": 15,
+    "syndrome_accuracy": "86.7%",
+    "syndrome_matches": "13/15",
+    "primary_accuracy": "86.7%",
+    "primary_matches": "13/15",
+    "alternative_accuracy": "100.0%",
+    "alternative_matches": "15/15",
+    "overall_accuracy": "86.7%",
+    "overall_matches": "13/15"
+  },
+  "summary_by_category": {
+    "UIP": {
+      "total": 5,
+      "valid": 5,
+      "errors": 0,
+      "syndrome_accuracy": "100.0%",
+      "primary_accuracy": "100.0%",
+      "overall_accuracy": "100.0%"
+    },
+    "HP": {
+      "total": 5,
+      "valid": 5,
+      "errors": 0,
+      "syndrome_accuracy": "80.0%",
+      "primary_accuracy": "80.0%",
+      "overall_accuracy": "80.0%"
+    },
+    "NSIP": {
+      "total": 5,
+      "valid": 5,
+      "errors": 0,
+      "syndrome_accuracy": "80.0%",
+      "primary_accuracy": "80.0%",
+      "overall_accuracy": "80.0%"
+    }
+  }
+}

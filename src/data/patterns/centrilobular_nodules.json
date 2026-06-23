@@ -2,7 +2,6 @@
   "id": "centrilobular_nodules",
   "name": "Centrilobular Nodules",
   "russian_name": "Центрилобулярные узелки",
-
   "core_questions": [
     "mild_vs_moderate_vs_severe",
     "focal_vs_multifocal_vs_diffuse",
@@ -10,7 +9,6 @@
     "air_trapping",
     "ground_glass"
   ],
-
   "related_findings": [
     "air_trapping",
     "mosaic_attenuation",
@@ -18,23 +16,25 @@
     "consolidation",
     "tree_in_bud"
   ],
-
   "supports": [
     "hypersensitivity_pneumonitis",
     "viral_infection",
     "small_airway_disease"
   ],
-
   "negative_findings": [
     "no_air_trapping",
     "no_mosaic_attenuation",
     "no_consolidation",
     "no_honeycombing"
   ],
-
   "report_phrases": {
     "mild": "Определяются единичные центрилобулярные узелки, расположенные на фоне паренхимы без признаков воздушной ловушки.",
     "moderate": "Выявляются множественные центрилобулярные узелки в сочетании с воздушной ловушкой и мозаичной атенюацией.",
     "extensive": "Определяются профузные центрилобулярные узелки с выраженной воздушной ловушкой и признаками интерстициальных изменений."
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "moderate": "Умеренные",
+    "extensive": "Extensive"
   }
 }

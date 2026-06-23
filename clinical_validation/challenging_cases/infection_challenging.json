@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "INF-CH-001",
+    "findings": ["consolidation", "cavity"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Cavitation is hallmark of infection - clear non-interstitial disease"
+  },
+  {
+    "case_id": "INF-CH-002",
+    "findings": ["consolidation"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection", "organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Single consolidation - could be infection or organizing pneumonia"
+  },
+  {
+    "case_id": "INF-CH-003",
+    "findings": ["cavity", "consolidation", "ground_glass"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Cavitation with ground glass suggests infection with surrounding inflammation"
+  },
+  {
+    "case_id": "INF-CH-004",
+    "findings": ["consolidation", "centrilobular_nodules"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Consolidation with nodules suggests infection (viral or atypical)"
+  },
+  {
+    "case_id": "INF-CH-005",
+    "findings": ["ground_glass", "consolidation", "consolidation"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection", "organizing_pneumonia"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Bilateral consolidation pattern typical of viral or bacterial pneumonia"
+  },
+  {
+    "case_id": "INF-CH-006",
+    "findings": ["cavity", "cavity"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Multiple cavities hallmark of tuberculosis or fungal infection"
+  },
+  {
+    "case_id": "INF-CH-007",
+    "findings": ["consolidation", "reticulation"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Infection with superimposed fibrotic reaction - mimics fibrotic disease"
+  },
+  {
+    "case_id": "INF-CH-008",
+    "findings": ["centrilobular_nodules", "consolidation"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Centrilobular distribution typical of viral or endobronchial infection"
+  },
+  {
+    "case_id": "INF-CH-009",
+    "findings": ["consolidation", "ground_glass", "air_trapping"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Infection with bronchial involvement causing air trapping"
+  },
+  {
+    "case_id": "INF-CH-010",
+    "findings": ["cavity", "reticulation", "traction_bronchiectasis"],
+    "expected_primary": null,
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "expert",
+    "rationale": "Chronic infection with secondary fibrotic changes - difficult to distinguish from UIP"
+  }
+]

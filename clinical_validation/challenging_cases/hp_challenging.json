@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "HP-CH-001",
+    "findings": ["reticulation", "traction_bronchiectasis", "honeycombing"],
+    "expected_primary": "uip",
+    "expected_alternatives": ["fibrotic_hp"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "hard",
+    "rationale": "Honeycombing + traction bronchiectasis mimics UIP but could be fibrotic HP"
+  },
+  {
+    "case_id": "HP-CH-002",
+    "findings": ["air_trapping", "ground_glass"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": [],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Air trapping and ground glass without reticulation - atypical HP presentation"
+  },
+  {
+    "case_id": "HP-CH-003",
+    "findings": ["centrilobular_nodules", "consolidation"],
+    "expected_primary": null,
+    "expected_alternatives": ["fibrotic_hp", "infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Consolidation unusual in HP - suggests infection or organizing pneumonia"
+  },
+  {
+    "case_id": "HP-CH-004",
+    "findings": ["reticulation", "centrilobular_nodules", "honeycombing"],
+    "expected_primary": "uip",
+    "expected_alternatives": ["fibrotic_hp"],
+    "expected_syndrome": "definite_uip",
+    "difficulty": "expert",
+    "rationale": "Conflicting: honeycombing suggests UIP but centrilobular pattern suggests HP"
+  },
+  {
+    "case_id": "HP-CH-005",
+    "findings": ["air_trapping", "consolidation", "centrilobular_nodules"],
+    "expected_primary": null,
+    "expected_alternatives": ["fibrotic_hp", "infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Air trapping with consolidation - mixed infection and HP features"
+  },
+  {
+    "case_id": "HP-CH-006",
+    "findings": ["mosaic_attenuation"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": [],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "moderate",
+    "rationale": "Mosaic pattern alone without other findings - incomplete presentation"
+  },
+  {
+    "case_id": "HP-CH-007",
+    "findings": ["ground_glass", "consolidation", "centrilobular_nodules"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": ["infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "hard",
+    "rationale": "Ground glass and consolidation mixture - HP with organizing features"
+  },
+  {
+    "case_id": "HP-CH-008",
+    "findings": ["reticulation", "air_trapping", "cavity"],
+    "expected_primary": null,
+    "expected_alternatives": ["fibrotic_hp", "infection"],
+    "expected_syndrome": "indeterminate_uip",
+    "difficulty": "expert",
+    "rationale": "Cavitation rare in HP - suggests infection despite air trapping"
+  },
+  {
+    "case_id": "HP-CH-009",
+    "findings": ["centrilobular_nodules", "mosaic_attenuation", "traction_bronchiectasis"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": ["uip"],
+    "expected_syndrome": "probable_uip",
+    "difficulty": "expert",
+    "rationale": "Mixed HP (nodules, mosaic) and UIP (traction) features - overlapping"
+  },
+  {
+    "case_id": "HP-CH-010",
+    "findings": ["air_trapping", "honeycombing", "ground_glass", "consolidation"],
+    "expected_primary": "fibrotic_hp",
+    "expected_alternatives": ["uip"],
+    "expected_syndrome": "definite_uip",
+    "difficulty": "expert",
+    "rationale": "Complex pattern: honeycombing suggests UIP but air trapping dominates suggesting HP"
+  }
+]

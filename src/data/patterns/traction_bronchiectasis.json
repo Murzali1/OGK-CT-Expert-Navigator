@@ -2,7 +2,6 @@
   "id": "traction_bronchiectasis",
   "name": "Traction Bronchiectasis",
   "russian_name": "Тракционные бронхоэктазы",
-
   "core_questions": [
     "severity",
     "focal_vs_multifocal_vs_diffuse",
@@ -11,26 +10,27 @@
     "reticulation",
     "honeycombing"
   ],
-
   "related_findings": [
     "reticulation",
     "honeycombing",
     "ground_glass"
   ],
-
   "supports": [
     "fibrotic_uip",
     "fibrotic_nsip",
     "progressive_fibrosing_ild"
   ],
-
   "negative_findings": [
     "no_honeycombing"
   ],
-
   "report_phrases": {
     "mild": "Определяются единичные тракционные бронхоэктазы на фоне интерстициальных изменений.",
     "moderate": "Определяются множественные тракционные бронхоэктазы в сочетании с ретикулярными изменениями.",
     "severe": "Определяются выраженные тракционные бронхоэктазы в сочетании с деформацией архитектоники лёгочной ткани."
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "moderate": "Умеренные",
+    "severe": "Выраженные"
   }
 }

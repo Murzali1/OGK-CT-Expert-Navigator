@@ -2,7 +2,6 @@
   "id": "air_trapping",
   "name": "Air Trapping",
   "russian_name": "Воздушная ловушка",
-
   "core_questions": [
     "focal_vs_multifocal_vs_diffuse",
     "severity",
@@ -10,7 +9,6 @@
     "reticulation",
     "honeycombing"
   ],
-
   "related_findings": [
     "mosaic_attenuation",
     "centrilobular_nodules",
@@ -18,23 +16,25 @@
     "reticulation",
     "honeycombing"
   ],
-
   "supports": [
     "hypersensitivity_pneumonitis",
     "small_airway_disease",
     "fibrotic_hp"
   ],
-
   "negative_findings": [
     "no_mosaic_attenuation",
     "no_centrilobular_nodules",
     "no_reticulation",
     "no_honeycombing"
   ],
-
   "report_phrases": {
     "mild": "Выявляются участки сниженной плотности лёгочной паренхимы на выдохе, соответствующие воздушной ловушке лёгкой степени выраженности.",
     "moderate": "Определяются множественные участки воздушной ловушки на фоне мозаичной атенюации лёгочной паренхимы.",
     "severe": "Выявляется выраженная воздушная ловушка с диффузной мозаичной картиной паренхимы."
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "moderate": "Умеренные",
+    "severe": "Выраженные"
   }
 }

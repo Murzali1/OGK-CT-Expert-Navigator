@@ -1,0 +1,44 @@
+{
+  "id": "loculated_pleural_fluid",
+  "name": "Loculated Pleural Fluid",
+  "russian_name": "Осумкованный плевральный выпот",
+  "core_questions": [
+    "number_of_locules",
+    "septation_visibility",
+    "mobility_vs_fixed",
+    "associated_consolidation",
+    "associated_thickening",
+    "density_characteristics"
+  ],
+  "related_findings": [
+    "pleural_effusion",
+    "fibrin_strands",
+    "pleural_thickening",
+    "consolidation"
+  ],
+  "supports": [
+    "loculated_pleural_effusion",
+    "empyema",
+    "chronic_pleural_effusion",
+    "rheumatoid_effusion",
+    "post_infection_sequela"
+  ],
+  "negative_findings": [
+    "no_malignant_nodules",
+    "no_mass_effect"
+  ],
+  "report_phrases": {
+    "simple_loculation": "Определяются признаки осумкования плевральной жидкости с наличием перегородок в пределах одного-двух карманов.",
+    "multiple_locules": "Выявляется множественное осумкование плевральной жидкости с образованием нескольких камер, разделённых фибринозными перегородками.",
+    "with_septations": "Осумкованный выпот с хорошо визуализируемыми перегородками, свидетельствующими о хронизации процесса.",
+    "with_consolidation": "Осумкованный плевральный выпот в сочетании с консолидацией в прилежащих отделах лёгкого, что указывает на эмпиему.",
+    "enhanced_walls": "Осумкованный выпот с усилением контраста в стенках абсцесса плевры, что соответствует активному воспалению."
+  },
+  "characteristic_labels": {
+    "simple_loculation": "Simple Loculation",
+    "multiple_locules": "Multiple Locules",
+    "with_septations": "With Septations",
+    "with_consolidation": "With Consolidation",
+    "enhanced_walls": "Enhanced Walls"
+  }
+}

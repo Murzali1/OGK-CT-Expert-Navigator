@@ -2,6 +2,12 @@
 
 Core responsibility: Given detected syndromes and findings, determine primary
 diagnosis candidate and alternative diagnoses with supporting/conflicting evidence.
+
+Enhanced with:
+- Negative finding weighting: absence of key findings (honeycombing, traction)
+  strongly reduces UIP probability
+- Post-inflammatory diagnoses: new category for localized, mild patterns
+- Semantic layer integration: understands clinical significance of patterns
 """
 
 from typing import Dict, List, Optional, Set
@@ -81,6 +87,147 @@ class DifferentialEngine:
                     'extensive_air_trapping',
                     'centrilobular_nodules'
                 ]
+            },
+            'organizing_pneumonia': {
+                'full_name': 'Organizing Pneumonia',
+                'disease_category': 'inflammatory',
+                'supporting_findings': [
+                    'consolidation',
+                    'air_bronchogram',
+                    'subpleural_distribution',
+                    'ground_glass'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'traction_bronchiectasis',
+                    'extensive_air_trapping'
+                ]
+            },
+            'acute_infection': {
+                'full_name': 'Acute Infection',
+                'disease_category': 'infectious',
+                'supporting_findings': [
+                    'consolidation',
+                    'pleural_effusion',
+                    'lymphadenopathy',
+                    'centrilobular_nodules'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'traction_bronchiectasis',
+                    'extensive_air_trapping'
+                ]
+            },
+            'community_acquired_pneumonia': {
+                'full_name': 'Community Acquired Pneumonia',
+                'disease_category': 'infectious',
+                'supporting_findings': [
+                    'consolidation',
+                    'air_bronchogram',
+                    'pleural_effusion'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'extensive_air_trapping'
+                ]
+            },
+            'viral_pneumonia': {
+                'full_name': 'Viral Pneumonia',
+                'disease_category': 'infectious',
+                'supporting_findings': [
+                    'ground_glass',
+                    'consolidation',
+                    'centrilobular_nodules'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'traction_bronchiectasis'
+                ]
+            },
+            'aspiration_pneumonia': {
+                'full_name': 'Aspiration Pneumonia',
+                'disease_category': 'infectious',
+                'supporting_findings': [
+                    'consolidation',
+                    'air_bronchogram'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'extensive_air_trapping'
+                ]
+            },
+            'necrotizing_infection': {
+                'full_name': 'Necrotizing Infection',
+                'disease_category': 'infectious',
+                'severity': 'critical',
+                'supporting_findings': [
+                    'consolidation',
+                    'cavitation',
+                    'pleural_effusion'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'traction_bronchiectasis'
+                ]
+            },
+            'post_inflammatory_fibrosis': {
+                'full_name': 'Post-inflammatory Fibrosis',
+                'disease_category': 'post_inflammatory',
+                'supporting_findings': [
+                    'reticulation',
+                    'architectural_distortion'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'traction_bronchiectasis',
+                    'diffuse_distribution',
+                    'basal_predominance'
+                ],
+                'negative_findings_required': [
+                    'no_honeycombing',
+                    'no_traction_bronchiectasis'
+                ],
+                'patterns_required': [
+                    'localized',
+                    'mild'
+                ]
+            },
+            'residual_fibrotic_changes': {
+                'full_name': 'Residual Fibrotic Changes',
+                'disease_category': 'post_inflammatory',
+                'supporting_findings': [
+                    'reticulation',
+                    'architectural_distortion'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'extensive_air_trapping',
+                    'traction_bronchiectasis'
+                ],
+                'negative_findings_required': [
+                    'no_honeycombing',
+                    'no_traction_bronchiectasis'
+                ]
+            },
+            'localized_scarring': {
+                'full_name': 'Localized Scar-like Fibrosis',
+                'disease_category': 'post_inflammatory',
+                'supporting_findings': [
+                    'reticulation',
+                    'architectural_distortion'
+                ],
+                'conflicting_findings': [
+                    'honeycombing',
+                    'diffuse_distribution',
+                    'bilateral_distribution'
+                ],
+                'negative_findings_required': [
+                    'no_honeycombing'
+                ],
+                'patterns_required': [
+                    'unilateral',
+                    'localized'
+                ]
             }
         }
 
@@ -90,10 +237,12 @@ class DifferentialEngine:
         """Generate differential diagnoses based on findings and syndromes.
 
         Algorithm:
-        1. If syndromes detected, use primary syndrome to suggest primary candidate
-        2. Analyze findings to add alternative diagnoses
-        3. For each candidate, collect supporting and conflicting findings
-        4. Generate recommended checks
+        1. Check for post-inflammatory patterns first (localized, mild, strong negatives)
+        2. If syndromes detected, use primary syndrome to suggest primary candidate
+        3. Analyze findings to add alternative diagnoses
+        4. For each candidate, collect supporting and conflicting findings
+        5. Weight negatives: if strong negative findings present, downgrade UIP
+        6. Generate recommended checks
 
         Args:
             current_findings: Set of finding IDs confirmed on imaging
@@ -110,10 +259,26 @@ class DifferentialEngine:
         current_findings = set(current_findings) if current_findings else set()
         detected_syndromes = list(detected_syndromes) if detected_syndromes else []
 
+        # Step 0: Check for post-inflammatory pattern (takes priority over UIP in certain scenarios)
+        post_inflammatory = self._check_post_inflammatory_pattern(current_findings)
+
         # Step 1: Determine primary candidate from syndromes
         primary = self._get_primary_from_syndromes(detected_syndromes)
 
+        # Step 1a: FALLBACK - If no syndromes, generate preliminary diagnosis from findings
+        # This enables differential-driven question selection BEFORE full syndrome detection
+        if not primary and not detected_syndromes:
+            primary = self._get_preliminary_differential_from_findings(current_findings)
+
+        # Step 1b: Override primary if strong post-inflammatory pattern detected
+        # This handles two scenarios:
+        # 1. Primary is UIP variant and post-inflammatory pattern is detected (override)
+        # 2. No primary detected (None) but post-inflammatory pattern is detected (use as primary)
+        if post_inflammatory and (primary is None or primary in ['indeterminate_uip_pattern', 'probable_uip_pattern']):
+            primary = post_inflammatory
+
         # Step 2: Generate alternative candidates based on findings
+        # Note: Always generate alternatives to enable differential-driven question selection
         alternatives = self._get_alternative_candidates(current_findings, primary)
 
         # Step 3: Collect all candidates (primary + alternatives)
@@ -143,20 +308,135 @@ class DifferentialEngine:
             "recommended_checks": recommended
         }
 
+    def _check_post_inflammatory_pattern(self, current_findings: Set[str]) -> Optional[str]:
+        """Check if findings suggest post-inflammatory fibrosis rather than progressive UIP.
+
+        Post-inflammatory patterns are characterized by:
+        1. Absence of honeycombing (strong negative for UIP)
+        2. Absence of traction bronchiectasis (strong negative for UIP)
+        3. Localized or unilateral distribution
+        4. Mild severity
+        5. Architecture distortion present
+
+        Returns diagnosis ID if pattern matches post-inflammatory, None otherwise.
+        """
+        has_reticulation = 'reticulation' in current_findings
+        if not has_reticulation:
+            return None
+
+        # Check for strong negative findings (strong evidence AGAINST UIP)
+        has_no_honeycombing = 'no_honeycombing' in current_findings
+        has_no_traction = 'no_traction_bronchiectasis' in current_findings
+        strong_negatives = has_no_honeycombing and has_no_traction
+
+        # Check for localization pattern
+        is_unilateral = 'reticulation_unilateral' in current_findings
+        is_localized = 'reticulation_localized' in current_findings
+        is_localized_pattern = is_unilateral or is_localized
+
+        # Check for mild severity
+        is_mild = 'reticulation_mild' in current_findings
+
+        # Check for architecture distortion
+        has_arch_distortion = 'reticulation_architectural_distortion' in current_findings or \
+                             'architectural_distortion' in current_findings
+
+        # Rule 1: Unilateral + mild + strong negatives → localized_scarring
+        if is_unilateral and is_mild and strong_negatives:
+            return 'localized_scarring'
+
+        # Rule 2: Localized + mild + strong negatives → post_inflammatory_fibrosis
+        if is_localized_pattern and is_mild and strong_negatives:
+            return 'post_inflammatory_fibrosis'
+
+        # Rule 3: Localized + no honeycombing + architecture distortion → residual changes
+        if is_localized_pattern and has_no_honeycombing and has_arch_distortion:
+            return 'residual_fibrotic_changes'
+
+        return None
+
     def _get_primary_from_syndromes(self, detected_syndromes: List[str]) -> Optional[str]:
         """Determine primary diagnosis candidate from detected syndromes.
 
-        Priority: definite_uip > probable_uip > indeterminate_uip
+        Syndrome → Diagnosis mapping with priority ordering.
+        Priority: definite_uip > probable_uip > indeterminate_uip >
+                  necrotizing_infection > acute_infection > organizing_pneumonia
         """
         if not detected_syndromes:
             return None
 
-        # Check in priority order
+        # Pattern-based syndromes (priority tier 0 - most specific)
+        if 'localized_fibrotic_scar_pattern' in detected_syndromes:
+            return 'localized_scarring'
+        elif 'fibrotic_hp' in detected_syndromes:
+            return 'fibrotic_hp'
+        elif 'fibrotic_nsip' in detected_syndromes:
+            return 'fibrotic_nsip'
+
+        # Fibrotic UIP patterns (priority tier 1)
         if 'definite_uip' in detected_syndromes:
             return 'uip'
         elif 'probable_uip' in detected_syndromes:
             return 'probable_uip_pattern'
         elif 'indeterminate_uip' in detected_syndromes:
+            return 'indeterminate_uip_pattern'
+
+        # Infectious patterns (priority tier 2 - critical severity first)
+        if 'necrotizing_infection' in detected_syndromes:
+            return 'necrotizing_infection'
+
+        # Non-fibrotic patterns
+        if 'acute_infection' in detected_syndromes:
+            return 'acute_infection'
+        elif 'organizing_pneumonia' in detected_syndromes:
+            return 'organizing_pneumonia'
+
+        return None
+
+    def _get_preliminary_differential_from_findings(self, current_findings: Set[str]) -> Optional[str]:
+        """Generate preliminary diagnosis from findings alone (without syndromes).
+
+        Enables differential-driven question selection BEFORE full syndrome detection.
+
+        Pattern recognition (priority order):
+        1. honeycombing + traction + reticulation → UIP
+        2. ground_glass + reticulation + traction (no honeycombing) → NSIP
+        3. air_trapping + ground_glass + nodules → HP
+        4. consolidation + ground_glass + air_bronchogram → OP/Infection
+        5. reticulation (no honeycombing, no traction) → Post-inflammatory
+        """
+        # Pattern 1: UIP (most specific)
+        if {'honeycombing', 'traction_bronchiectasis', 'reticulation'}.issubset(current_findings):
+            return 'uip'
+
+        # Pattern 2: NSIP (ground_glass + reticulation, no honeycombing)
+        if ({'ground_glass', 'reticulation', 'traction_bronchiectasis'}.issubset(current_findings) and
+            'honeycombing' not in current_findings):
+            return 'fibrotic_nsip'
+
+        # Pattern 3: HP (air_trapping + ground_glass + suspicious for nodules)
+        if ({'air_trapping', 'ground_glass'}.issubset(current_findings) or
+            {'centrilobular_nodules', 'ground_glass'}.issubset(current_findings)):
+            return 'fibrotic_hp'
+
+        # Pattern 4: OP/Infection (consolidation + ground_glass + air_bronchogram)
+        if ({'consolidation', 'ground_glass'}.issubset(current_findings) or
+            'air_bronchogram' in current_findings):
+            return 'organizing_pneumonia'
+
+        # Pattern 5: Post-inflammatory (reticulation alone or with mild distribution)
+        if 'reticulation' in current_findings:
+            is_localized = any(p in current_findings for p in ['reticulation_focal', 'reticulation_localized', 'reticulation_unilateral'])
+            is_mild = 'reticulation_mild' in current_findings
+            has_no_honeycombing = 'no_honeycombing' in current_findings or 'honeycombing' not in current_findings
+
+            if is_localized or (is_mild and has_no_honeycombing):
+                return 'localized_scarring'
+
+            if has_no_honeycombing and 'no_traction_bronchiectasis' in current_findings:
+                return 'post_inflammatory_fibrosis'
+
+            # Generic fibrotic pattern
             return 'indeterminate_uip_pattern'
 
         return None
@@ -166,15 +446,66 @@ class DifferentialEngine:
         """Generate alternative diagnosis candidates based on findings.
 
         Logic:
-        - If air_trapping or centrilobular_nodules present in fibrotic context → fibrotic_hp
-        - If ground_glass + reticulation without honeycombing → fibrotic_nsip
+        - Consolidation patterns → organizing_pneumonia, infection variants
+        - Cavitation → infection (critical)
+        - Fibrotic patterns → fibrotic_hp, fibrotic_nsip
+        - Localized mild reticulation → post-inflammatory diagnoses (multiple options)
         """
         alternatives = []
 
-        # Check for fibrotic_hp indicators
+        # Special handling for localized scarring pattern: always suggest relevant alternatives
+        if primary == 'localized_scarring' and 'reticulation' in current_findings:
+            # Add other post-inflammatory diagnoses as alternatives
+            if 'post_inflammatory_fibrosis' not in alternatives:
+                alternatives.append('post_inflammatory_fibrosis')
+            if 'residual_fibrotic_changes' not in alternatives:
+                alternatives.append('residual_fibrotic_changes')
+
+        # Check for post-inflammatory candidates (if not already primary)
+        is_post_inflammatory = primary in ['post_inflammatory_fibrosis', 'residual_fibrotic_changes', 'localized_scarring']
+        if not is_post_inflammatory and 'reticulation' in current_findings:
+            # Suggest post-inflammatory alternatives if pattern matches
+            if 'reticulation_unilateral' in current_findings and 'reticulation_mild' in current_findings:
+                if 'localized_scarring' not in alternatives and primary != 'localized_scarring':
+                    alternatives.append('localized_scarring')
+            if 'reticulation_localized' in current_findings and 'reticulation_mild' in current_findings:
+                if 'post_inflammatory_fibrosis' not in alternatives and primary != 'post_inflammatory_fibrosis':
+                    alternatives.append('post_inflammatory_fibrosis')
+            if ('reticulation_architectural_distortion' in current_findings or 'architectural_distortion' in current_findings):
+                if 'no_honeycombing' in current_findings:
+                    if 'residual_fibrotic_changes' not in alternatives and primary != 'residual_fibrotic_changes':
+                        alternatives.append('residual_fibrotic_changes')
+
+        # Check for consolidation-based diseases (infectious/inflammatory)
+        if 'consolidation' in current_findings:
+            # Cavitation indicates infection (critical)
+            if 'cavitation' in current_findings:
+                if 'necrotizing_infection' not in alternatives and 'necrotizing_infection' != primary:
+                    alternatives.append('necrotizing_infection')
+                if 'acute_infection' not in alternatives and 'acute_infection' != primary:
+                    alternatives.append('acute_infection')
+            # Air bronchogram + consolidation suggests organizing pneumonia or CAP
+            elif 'air_bronchogram' in current_findings:
+                if 'organizing_pneumonia' not in alternatives and 'organizing_pneumonia' != primary:
+                    alternatives.append('organizing_pneumonia')
+                if 'community_acquired_pneumonia' not in alternatives and 'community_acquired_pneumonia' != primary:
+                    alternatives.append('community_acquired_pneumonia')
+            # Consolidation alone suggests infection variants
+            else:
+                if 'organizing_pneumonia' not in alternatives and 'organizing_pneumonia' != primary:
+                    alternatives.append('organizing_pneumonia')
+                if 'acute_infection' not in alternatives and 'acute_infection' != primary:
+                    alternatives.append('acute_infection')
+
+        # Centrilobular nodules suggest viral or infection
+        if 'centrilobular_nodules' in current_findings and 'consolidation' not in current_findings:
+            if 'viral_pneumonia' not in alternatives and 'viral_pneumonia' != primary:
+                alternatives.append('viral_pneumonia')
+
+        # Check for fibrotic_hp indicators (in fibrotic context)
         if ('air_trapping' in current_findings or
                 'centrilobular_nodules' in current_findings):
-            if 'reticulation' in current_findings:
+            if 'reticulation' in current_findings and 'consolidation' not in current_findings:
                 # Fibrotic pattern with air trapping/nodules suggests HP
                 if 'fibrotic_hp' not in alternatives and 'fibrotic_hp' != primary:
                     alternatives.append('fibrotic_hp')
@@ -182,12 +513,41 @@ class DifferentialEngine:
         # Check for fibrotic_nsip indicators
         if ('ground_glass' in current_findings and
                 'reticulation' in current_findings and
-                'honeycombing' not in current_findings):
+                'honeycombing' not in current_findings and
+                'consolidation' not in current_findings):
             # Ground glass + reticulation without honeycombing suggests NSIP
             if 'fibrotic_nsip' not in alternatives and 'fibrotic_nsip' != primary:
                 alternatives.append('fibrotic_nsip')
 
+        # ENHANCEMENT: Always add default alternatives based on primary diagnosis
+        # This enables differential-driven question selection even when specific pattern rules don't match
+        if not alternatives and primary:
+            alternatives = self._get_default_alternatives_for_primary(primary)
+
         return alternatives
+
+    def _get_default_alternatives_for_primary(self, primary: Optional[str]) -> List[str]:
+        """Get default alternative candidates based on primary diagnosis.
+
+        Ensures differential-driven questioning works even when specific patterns aren't matched.
+        """
+        if not primary:
+            return []
+
+        # For each primary diagnosis, suggest clinically relevant alternatives
+        defaults = {
+            'uip': ['fibrotic_nsip', 'fibrotic_hp'],
+            'probable_uip_pattern': ['fibrotic_nsip', 'fibrotic_hp'],
+            'indeterminate_uip_pattern': ['fibrotic_nsip', 'fibrotic_hp'],
+            'fibrotic_nsip': ['uip', 'fibrotic_hp'],
+            'fibrotic_hp': ['uip', 'fibrotic_nsip'],
+            'organizing_pneumonia': ['acute_infection', 'community_acquired_pneumonia'],
+            'acute_infection': ['organizing_pneumonia', 'necrotizing_infection'],
+            'localized_scarring': ['post_inflammatory_fibrosis', 'residual_fibrotic_changes'],
+            'post_inflammatory_fibrosis': ['localized_scarring', 'residual_fibrotic_changes']
+        }
+
+        return defaults.get(primary, [])
 
     def _generate_recommended_checks(self, current_findings: Set[str],
                                     candidates: List[str]) -> List[str]:

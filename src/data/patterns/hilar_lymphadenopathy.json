@@ -1,0 +1,45 @@
+{
+  "id": "hilar_lymphadenopathy",
+  "name": "Hilar Lymphadenopathy",
+  "russian_name": "Гилярная лимфаденопатия",
+  "core_questions": [
+    "unilateral_vs_bilateral",
+    "size_of_nodes",
+    "necrosis_present",
+    "associated_consolidation",
+    "pleural_involvement"
+  ],
+  "related_findings": [
+    "mediastinal_lymphadenopathy",
+    "consolidation",
+    "pleural_effusion",
+    "tree_in_bud"
+  ],
+  "supports": [
+    "tuberculosis",
+    "sarcoidosis",
+    "lymphoma",
+    "fungal_infection",
+    "silicosis",
+    "metastatic_disease"
+  ],
+  "negative_findings": [
+    "no_necrosis",
+    "no_calcification",
+    "no_confluence"
+  ],
+  "report_phrases": {
+    "simple": "Определяется увеличение гилярных лимфоузлов без признаков центрального некроза.",
+    "bilateral_symmetric": "Выявляется симметричное двустороннее увеличение гилярных лимфоузлов, характерное для системного заболевания.",
+    "with_necrosis": "Определяются увеличенные гилярные лимфоузлы с признаками центрального некроза, свидетельствующие об активном туберкулёзном процессе.",
+    "with_consolidation": "Гилярная лимфаденопатия в сочетании с очаговой консолидацией паренхимы, что соответствует активному инфекционному процессу.",
+    "massive": "Выраженное массивное увеличение гилярных лимфоузлов с признаками компрессии бронхов и сосудов."
+  },
+  "characteristic_labels": {
+    "simple": "Простая",
+    "bilateral_symmetric": "Bilateral Symmetric",
+    "with_necrosis": "With Necrosis",
+    "with_consolidation": "With Consolidation",
+    "massive": "Massive"
+  }
+}

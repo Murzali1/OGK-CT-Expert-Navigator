@@ -1,0 +1,189 @@
+{
+  "engine": "PuralDisease",
+  "version": "1.0",
+  "description": "Pleural disease diagnostic engine supporting multiple pleural presentations",
+
+  "required_features": [
+    "pleural_effusion",
+    "pleural_thickening"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "loculated_pleural_fluid",
+      "weight": 15
+    },
+    {
+      "feature": "pleural_enhancement",
+      "weight": 12
+    },
+    {
+      "feature": "consolidation",
+      "weight": 10
+    },
+    {
+      "feature": "pleural_thickening",
+      "weight": 8
+    },
+    {
+      "feature": "pleural_nodules",
+      "weight": 14
+    },
+    {
+      "feature": "rib_involvement",
+      "weight": 12
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "pleural_plaques",
+      "weight": 6
+    },
+    {
+      "feature": "calcification",
+      "weight": 5
+    },
+    {
+      "feature": "mediastinal_shift",
+      "weight": 4
+    },
+    {
+      "feature": "bilateral_effusion",
+      "weight": 3
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "small_effusion_only",
+      "weight": -5
+    },
+    {
+      "feature": "normal_pleural_surface",
+      "weight": -8
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "simple_pleural_effusion",
+      "required": [
+        "pleural_effusion"
+      ],
+      "forbidden": [
+        "loculated_pleural_fluid",
+        "pleural_nodules",
+        "rib_involvement"
+      ],
+      "clinical_context": "benign_etiology",
+      "severity": "low"
+    },
+    {
+      "name": "loculated_pleural_effusion",
+      "required": [
+        "pleural_effusion",
+        "loculated_pleural_fluid"
+      ],
+      "major": [
+        "pleural_thickening"
+      ],
+      "forbidden": [
+        "pleural_nodules",
+        "rib_involvement"
+      ],
+      "clinical_context": "chronic_or_infectious",
+      "severity": "moderate"
+    },
+    {
+      "name": "parapneumonic_effusion",
+      "required": [
+        "pleural_effusion",
+        "consolidation"
+      ],
+      "forbidden": [
+        "loculated_pleural_fluid",
+        "pleural_nodules"
+      ],
+      "clinical_context": "acute_infection_risk",
+      "severity": "moderate_high"
+    },
+    {
+      "name": "empyema",
+      "required": [
+        "pleural_effusion",
+        "consolidation"
+      ],
+      "major": [
+        "loculated_pleural_fluid",
+        "pleural_enhancement",
+        "pleural_thickening"
+      ],
+      "forbidden": [
+        "pleural_nodules"
+      ],
+      "clinical_context": "proven_infection",
+      "severity": "critical"
+    },
+    {
+      "name": "pleural_thickening_benign",
+      "required": [
+        "pleural_thickening"
+      ],
+      "forbidden": [
+        "pleural_nodules",
+        "rib_involvement",
+        "active_consolidation"
+      ],
+      "clinical_context": "chronic_sequelae",
+      "severity": "low"
+    },
+    {
+      "name": "malignant_pleural_disease",
+      "required": [
+        "pleural_effusion",
+        "pleural_thickening"
+      ],
+      "major": [
+        "pleural_nodules",
+        "rib_involvement",
+        "pleural_enhancement"
+      ],
+      "forbidden": [
+        "none"
+      ],
+      "clinical_context": "malignancy_suspected",
+      "severity": "high"
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 85,
+    "good_confidence": 70,
+    "acceptable_confidence": 50,
+    "needs_work": 0
+  },
+
+  "emergency_triggers": [
+    {
+      "feature": "massive_effusion",
+      "severity": "high",
+      "action": "urgent_evaluation"
+    },
+    {
+      "feature": "tension_pneumothorax",
+      "severity": "critical",
+      "action": "emergency_intervention"
+    },
+    {
+      "feature": "empyema_with_sepsis",
+      "severity": "critical",
+      "action": "emergency_drainage"
+    },
+    {
+      "feature": "pericardial_involvement",
+      "severity": "high",
+      "action": "urgent_echocardiogram"
+    }
+  ]
+}

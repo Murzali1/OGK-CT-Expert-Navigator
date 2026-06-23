@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "OP-EXP-001",
+    "findings": ["consolidation", "air_bronchogram"],
+    "expected_primary": "organizing_pneumonia",
+    "expected_alternatives": ["community_acquired_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Classic OP presentation: consolidation with air bronchogram, no cavitation"
+  },
+  {
+    "case_id": "OP-EXP-002",
+    "findings": ["consolidation", "air_bronchogram", "ground_glass"],
+    "expected_primary": "organizing_pneumonia",
+    "expected_alternatives": ["viral_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "OP with ground glass halo sign"
+  },
+  {
+    "case_id": "OP-EXP-003",
+    "findings": ["consolidation", "consolidation", "air_bronchogram"],
+    "expected_primary": "organizing_pneumonia",
+    "expected_alternatives": [],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Bilateral consolidation with air bronchogram - characteristic OP distribution"
+  },
+  {
+    "case_id": "OP-EXP-004",
+    "findings": ["consolidation", "pleural_effusion", "air_bronchogram"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Consolidation + pleural effusion - suggests acute infection more than OP"
+  },
+  {
+    "case_id": "OP-EXP-005",
+    "findings": ["consolidation", "ground_glass"],
+    "expected_primary": "organizing_pneumonia",
+    "expected_alternatives": ["viral_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "OP with prominent ground glass but no air bronchogram mentioned"
+  },
+  {
+    "case_id": "OP-EXP-006",
+    "findings": ["consolidation", "air_bronchogram", "cavitation"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["necrotizing_infection"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Cavitation excludes OP - suggests bacterial infection complication"
+  },
+  {
+    "case_id": "OP-EXP-007",
+    "findings": ["consolidation"],
+    "expected_primary": "organizing_pneumonia",
+    "expected_alternatives": ["community_acquired_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "easy",
+    "rationale": "Minimal findings but consolidation present - could be OP"
+  },
+  {
+    "case_id": "OP-EXP-008",
+    "findings": ["consolidation", "air_bronchogram", "pleural_effusion", "ground_glass"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "hard",
+    "rationale": "Complex presentation with multiple features - overlaps CAP and OP"
+  },
+  {
+    "case_id": "OP-EXP-009",
+    "findings": ["consolidation", "ground_glass", "consolidation"],
+    "expected_primary": "organizing_pneumonia",
+    "expected_alternatives": ["viral_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "Bilateral pattern with ground glass - OP with organizing pneumonia features"
+  },
+  {
+    "case_id": "OP-EXP-010",
+    "findings": ["consolidation", "air_bronchogram", "pleural_effusion"],
+    "expected_primary": "community_acquired_pneumonia",
+    "expected_alternatives": ["organizing_pneumonia"],
+    "expected_syndrome": null,
+    "difficulty": "moderate",
+    "rationale": "CAP features dominate but OP possible - needs clinical context"
+  }
+]

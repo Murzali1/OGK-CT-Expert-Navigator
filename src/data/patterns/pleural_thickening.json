@@ -1,0 +1,45 @@
+{
+  "id": "pleural_thickening",
+  "name": "Pleural Thickening",
+  "russian_name": "Утолщение плевры",
+  "core_questions": [
+    "thickness_measurement",
+    "diffuse_vs_localized",
+    "unilateral_vs_bilateral",
+    "calcification_present",
+    "nodular_surface",
+    "associated_rib_involvement"
+  ],
+  "related_findings": [
+    "pleural_effusion",
+    "pleural_plaques",
+    "calcification",
+    "rib_changes"
+  ],
+  "supports": [
+    "pleural_thickening_benign",
+    "pleural_thickening_asbestos",
+    "pleural_thickening_post_infection",
+    "pleural_thickening_post_tuberculosis",
+    "pleural_thickening_malignant",
+    "mesothelioma"
+  ],
+  "negative_findings": [
+    "no_acute_inflammation",
+    "no_active_effusion"
+  ],
+  "report_phrases": {
+    "mild": "Определяется умеренное утолщение висцеральной и париетальной плевры, без выраженных изменений.",
+    "diffuse": "Выявляется диффузное утолщение плевры по всем полям легкого, что соответствует хроническому процессу.",
+    "with_calcification": "Определяется утолщение плевры с признаками кальцификации, что свидетельствует о длительности процесса.",
+    "nodular_irreular": "Утолщение плевры с неровным, волнистым контуром и наличием узловых образований, что повышает вероятность злокачественного поражения.",
+    "with_rib_involvement": "Утолщение плевры в сочетании с деструкцией рёбер, что указывает на инвазивный процесс."
+  },
+  "characteristic_labels": {
+    "mild": "Лёгкие",
+    "diffuse": "Diffuse",
+    "with_calcification": "With Calcification",
+    "nodular_irreular": "Nodular Irreular",
+    "with_rib_involvement": "With Rib Involvement"
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "case_id": "LUCA-E-001",
+    "findings": [
+      "mass",
+      "spiculation"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_peripheral",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Classic peripheral lung cancer - spiculated nodule with desmoplastic reaction is highly specific for malignancy"
+  },
+  {
+    "case_id": "LUCA-E-002",
+    "findings": [
+      "mass",
+      "spiculation",
+      "pleural_thickening"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_peripheral",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Peripheral cancer with pleural contact - spiculation + pleural involvement indicates abutment or early invasion"
+  },
+  {
+    "case_id": "LUCA-E-003",
+    "findings": [
+      "mass",
+      "spiculation",
+      "hilar_lymphadenopathy"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_nodal_spread",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Peripheral cancer with hilar involvement - classic N1 nodal metastases pattern"
+  },
+  {
+    "case_id": "LUCA-M-001",
+    "findings": [
+      "mass",
+      "hilar_lymphadenopathy",
+      "atelectasis"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_central",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Central obstruction pattern - mass location + adenopathy + atelectasis indicates endobronchial involvement"
+  },
+  {
+    "case_id": "LUCA-M-002",
+    "findings": [
+      "mass",
+      "cavitation",
+      "mediastinal_lymphadenopathy"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_cavitating",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Cavitating lung cancer - cavity within mass with adenopathy indicates tumor necrosis and nodal disease"
+  },
+  {
+    "case_id": "LUCA-M-003",
+    "findings": [
+      "mass",
+      "pleural_thickening",
+      "pleural_effusion"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_pleural_invasion",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Pleural invasion pattern - mass with pleural thickening + effusion indicates T4 disease"
+  },
+  {
+    "case_id": "LUCA-M-004",
+    "findings": [
+      "mass",
+      "mediastinal_lymphadenopathy",
+      "hilar_lymphadenopathy"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_nodal_spread",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Advanced nodal involvement - N2/N3 disease with bilateral lymphadenopathy"
+  },
+  {
+    "case_id": "LUCA-H-001",
+    "findings": [
+      "mass",
+      "cavity",
+      "hilar_lymphadenopathy"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_cavitating",
+    "expected_alternatives": [
+        "tuberculosis",
+        "fungal_infection"
+      ],
+    "difficulty": "hard",
+    "rationale": "Cavitation vs infection differentiation - thick-walled cavity in lung cancer vs thin-walled in TB requires clinical history"
+  },
+  {
+    "case_id": "LUCA-H-002",
+    "findings": [
+      "mass",
+      "mediastinal_lymphadenopathy",
+      "pleural_thickening",
+      "pleural_effusion"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_pleural_invasion",
+    "expected_alternatives": [],
+    "difficulty": "hard",
+    "rationale": "Advanced disease with multiple involvement sites - pleural invasion + nodal disease + effusion = stage IV"
+  },
+  {
+    "case_id": "LUCA-H-003",
+    "findings": [
+      "mass",
+      "ground_glass",
+      "consolidation"
+    ],
+    "expected_primary": "malignancy",
+    "expected_syndrome": "lung_cancer_peripheral",
+    "expected_alternatives": [
+        "organizing_pneumonia",
+        "acute_pneumonia"
+      ],
+    "difficulty": "hard",
+    "rationale": "Atypical presentation - malignancy with inflammatory features mimics pneumonia, requires follow-up imaging and clinical context"
+  }
+]

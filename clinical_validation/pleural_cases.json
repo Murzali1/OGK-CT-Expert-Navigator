@@ -1,0 +1,132 @@
+[
+  {
+    "case_id": "PLEURAL-E-001",
+    "findings": [
+      "pleural_effusion"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "simple_pleural_effusion",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Simple unilateral pleural effusion without loculation or associated findings - classic presentation of straightforward fluid accumulation"
+  },
+  {
+    "case_id": "PLEURAL-E-002",
+    "findings": [
+      "pleural_effusion",
+      "pleural_thickening"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "pleural_thickening_benign",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Mild pleural thickening without active inflammation or nodularity - chronic benign process, likely post-infection or occupational"
+  },
+  {
+    "case_id": "PLEURAL-E-003",
+    "findings": [
+      "pleural_effusion",
+      "consolidation"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "parapneumonic_effusion",
+    "expected_alternatives": [],
+    "difficulty": "easy",
+    "rationale": "Effusion with adjacent consolidation indicating pneumonia with reactive pleural fluid - parapneumonic pattern without evidence of loculation yet"
+  },
+  {
+    "case_id": "PLEURAL-M-001",
+    "findings": [
+      "pleural_effusion",
+      "loculated_pleural_fluid"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "loculated_pleural_effusion",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Compartmentalized effusion indicating chronic inflammation or early infection - loculation changes management approach from observation to possible drainage"
+  },
+  {
+    "case_id": "PLEURAL-M-002",
+    "findings": [
+      "pleural_effusion",
+      "consolidation",
+      "loculated_pleural_fluid"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "empyema",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Loculated effusion with consolidation indicating transition from simple parapneumonic to infected - empyema requiring urgent drainage"
+  },
+  {
+    "case_id": "PLEURAL-M-003",
+    "findings": [
+      "pleural_thickening",
+      "pleural_effusion",
+      "pleural_nodules"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "malignant_pleural_disease",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Nodular pleura with effusion indicating malignancy - different from benign thickening, requires oncology assessment"
+  },
+  {
+    "case_id": "PLEURAL-M-004",
+    "findings": [
+      "pleural_thickening",
+      "calcification"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "pleural_thickening_benign",
+    "expected_alternatives": [],
+    "difficulty": "moderate",
+    "rationale": "Calcified pleural thickening indicating remote past infection or occupational exposure (TB, asbestos) - chronic inactive process"
+  },
+  {
+    "case_id": "PLEURAL-H-001",
+    "findings": [
+      "pleural_effusion",
+      "ground_glass"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "simple_pleural_effusion",
+    "expected_alternatives": [
+        "pulmonary_edema"
+      ],
+    "difficulty": "hard",
+    "rationale": "Effusion with ground glass suggesting cardiac or inflammatory origin - differential from other causes requires clinical context"
+  },
+  {
+    "case_id": "PLEURAL-H-002",
+    "findings": [
+      "pleural_thickening",
+      "pleural_nodules",
+      "rib_involvement"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "malignant_pleural_disease",
+    "expected_alternatives": [
+        "mesothelioma"
+      ],
+    "difficulty": "hard",
+    "rationale": "Nodular thickening with rib destruction - malignancy vs mesothelioma difficult to distinguish on imaging alone, clinical context critical"
+  },
+  {
+    "case_id": "PLEURAL-H-003",
+    "findings": [
+      "pleural_effusion",
+      "loculated_pleural_fluid",
+      "pleural_thickening",
+      "consolidation"
+    ],
+    "expected_primary": "pleural_disease",
+    "expected_syndrome": "empyema",
+    "expected_alternatives": [
+        "lung_abscess"
+      ],
+    "difficulty": "hard",
+    "rationale": "Complex presentation with multiple inflammatory markers - empyema vs lung abscess challenging without clinical/laboratory correlation, requires imaging guidance for drainage"
+  }
+]

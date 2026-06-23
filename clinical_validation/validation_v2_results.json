@@ -1,0 +1,2437 @@
+{
+  "cases": [
+    {
+      "case_id": "INF-CH-001",
+      "category": "Infection",
+      "difficulty": "easy",
+      "rationale": "Cavitation is hallmark of infection - clear non-interstitial disease",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "necrotizing_infection",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-CH-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-002",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Single consolidation - could be infection or organizing pneumonia",
+      "findings_count": 1,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection",
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "INF-CH-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-003",
+      "category": "Infection",
+      "difficulty": "easy",
+      "rationale": "Cavitation with ground glass suggests infection with surrounding inflammation",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "necrotizing_infection",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-CH-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-004",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Consolidation with nodules suggests infection (viral or atypical)",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-CH-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-005",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Bilateral consolidation pattern typical of viral or bacterial pneumonia",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection",
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "INF-CH-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-006",
+      "category": "Infection",
+      "difficulty": "easy",
+      "rationale": "Multiple cavities hallmark of tuberculosis or fungal infection",
+      "findings_count": 1,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "INF-CH-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-007",
+      "category": "Infection",
+      "difficulty": "hard",
+      "rationale": "Infection with superimposed fibrotic reaction - mimics fibrotic disease",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-CH-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-008",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Centrilobular distribution typical of viral or endobronchial infection",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-CH-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-009",
+      "category": "Infection",
+      "difficulty": "hard",
+      "rationale": "Infection with bronchial involvement causing air trapping",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "INF-CH-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-CH-010",
+      "category": "Infection",
+      "difficulty": "expert",
+      "rationale": "Chronic infection with secondary fibrotic changes - difficult to distinguish from UIP",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-CH-010",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-001",
+      "category": "Organizing Pneumonia",
+      "difficulty": "easy",
+      "rationale": "Classic OP presentation: consolidation with air bronchogram, no cavitation",
+      "findings_count": 2,
+      "expected_primary": "organizing_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": true,
+      "mismatches": 0
+    },
+    {
+      "case_id": "OP-EXP-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-002",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "OP with ground glass halo sign",
+      "findings_count": 3,
+      "expected_primary": "organizing_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "viral_pneumonia"
+      ],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-EXP-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-003",
+      "category": "Organizing Pneumonia",
+      "difficulty": "easy",
+      "rationale": "Bilateral consolidation with air bronchogram - characteristic OP distribution",
+      "findings_count": 2,
+      "expected_primary": "organizing_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": true,
+      "mismatches": 0
+    },
+    {
+      "case_id": "OP-EXP-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-004",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Consolidation + pleural effusion - suggests acute infection more than OP",
+      "findings_count": 3,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-EXP-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-005",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "OP with prominent ground glass but no air bronchogram mentioned",
+      "findings_count": 2,
+      "expected_primary": "organizing_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "viral_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-EXP-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-006",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Cavitation excludes OP - suggests bacterial infection complication",
+      "findings_count": 3,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": "necrotizing_infection",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "necrotizing_infection"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-EXP-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-007",
+      "category": "Organizing Pneumonia",
+      "difficulty": "easy",
+      "rationale": "Minimal findings but consolidation present - could be OP",
+      "findings_count": 1,
+      "expected_primary": "organizing_pneumonia",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-EXP-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-008",
+      "category": "Organizing Pneumonia",
+      "difficulty": "hard",
+      "rationale": "Complex presentation with multiple features - overlaps CAP and OP",
+      "findings_count": 4,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-EXP-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-009",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Bilateral pattern with ground glass - OP with organizing pneumonia features",
+      "findings_count": 2,
+      "expected_primary": "organizing_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "viral_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-EXP-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-EXP-010",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "CAP features dominate but OP possible - needs clinical context",
+      "findings_count": 3,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-EXP-010",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-001",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "NSIP features (mild traction, no consolidation) masked by honeycombing",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-002",
+      "category": "NSIP",
+      "difficulty": "moderate",
+      "rationale": "Pure ground glass and consolidation - typical organizing pneumonia masquerading as NSIP",
+      "findings_count": 2,
+      "expected_primary": "fibrotic_nsip",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-003",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "Cavitation suggests infection over NSIP",
+      "findings_count": 4,
+      "expected_primary": null,
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection",
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "fibrotic_nsip",
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "NSIP-CH-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-004",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "Air trapping and nodules suggest HP despite ground glass from NSIP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-005",
+      "category": "NSIP",
+      "difficulty": "easy",
+      "rationale": "Minimal findings - could be early NSIP or other diseases",
+      "findings_count": 1,
+      "expected_primary": "indeterminate_uip_pattern",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "NSIP-CH-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-006",
+      "category": "NSIP",
+      "difficulty": "moderate",
+      "rationale": "Extensive consolidation could be NSIP or organizing pneumonia",
+      "findings_count": 2,
+      "expected_primary": "fibrotic_nsip",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-007",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "Mixed pattern: ground glass suggests NSIP but mosaic and nodules suggest HP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-008",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "NSIP typically lacks honeycombing but can have traction - confused with UIP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_nsip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-009",
+      "category": "NSIP",
+      "difficulty": "expert",
+      "rationale": "NSIP can have honeycombing rarely - conflicting with UIP diagnosis",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "NSIP-CH-010",
+      "category": "NSIP",
+      "difficulty": "expert",
+      "rationale": "Complex overlap: air trapping suggests HP, ground glass suggests NSIP, reticulation suggests UIP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia",
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "NSIP-CH-010",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-001",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Classic organizing pneumonia but system may default to NSIP",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "OP-CH-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-002",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Consolidation with reticulation - organizing pneumonia with fibrotic component",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-CH-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-003",
+      "category": "Organizing Pneumonia",
+      "difficulty": "easy",
+      "rationale": "Diffuse consolidation typical of organizing pneumonia",
+      "findings_count": 1,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": true,
+      "mismatches": 0
+    },
+    {
+      "case_id": "OP-CH-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-004",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Cavitation suggests infection rather than simple organizing pneumonia",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "necrotizing_infection",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-CH-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-005",
+      "category": "Organizing Pneumonia",
+      "difficulty": "hard",
+      "rationale": "Organizing pneumonia with developing traction - difficult to distinguish from NSIP",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-CH-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-006",
+      "category": "Organizing Pneumonia",
+      "difficulty": "expert",
+      "rationale": "Honeycombing with consolidation - rare combination suggesting mixed pathology",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "uip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": true,
+      "mismatches": 0
+    },
+    {
+      "case_id": "OP-CH-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-007",
+      "category": "Organizing Pneumonia",
+      "difficulty": "hard",
+      "rationale": "Consolidation and air trapping suggest organizing pneumonia with HP features",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "fibrotic_hp"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "OP-CH-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-008",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Pure ground glass - minimal findings for organizing pneumonia diagnosis",
+      "findings_count": 1,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "OP-CH-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-009",
+      "category": "Organizing Pneumonia",
+      "difficulty": "hard",
+      "rationale": "Complex pattern with air trapping and nodules - mixed airway disease",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-CH-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "OP-CH-010",
+      "category": "Organizing Pneumonia",
+      "difficulty": "expert",
+      "rationale": "Complex organizing pneumonia with evolving traction - difficult from NSIP",
+      "findings_count": 4,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "OP-CH-010",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-001",
+      "category": "Infection",
+      "difficulty": "easy",
+      "rationale": "Classic CAP: consolidation + air bronchogram + pleural effusion",
+      "findings_count": 3,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "INF-EXP-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-002",
+      "category": "Infection",
+      "difficulty": "easy",
+      "rationale": "Cavitation is critical marker of necrotizing infection - urgent finding",
+      "findings_count": 2,
+      "expected_primary": "necrotizing_infection",
+      "actual_primary": "necrotizing_infection",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": true,
+      "mismatches": 0
+    },
+    {
+      "case_id": "INF-EXP-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-003",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Viral pneumonia typical with ground glass and minimal consolidation",
+      "findings_count": 2,
+      "expected_primary": "viral_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "INF-EXP-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-004",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Consolidation + effusion - acute infection pattern",
+      "findings_count": 2,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "aspiration_pneumonia"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-EXP-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-005",
+      "category": "Infection",
+      "difficulty": "easy",
+      "rationale": "Multiple cavitations - severe necrotizing infection",
+      "findings_count": 1,
+      "expected_primary": "necrotizing_infection",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [],
+      "actual_alternatives": [],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "INF-EXP-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-006",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "CAP with complication - cavitation suggests necrotizing phase",
+      "findings_count": 3,
+      "expected_primary": "necrotizing_infection",
+      "actual_primary": "necrotizing_infection",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": true,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "INF-EXP-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-007",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Mixed pattern with bilateral consolidation - viral or atypical CAP",
+      "findings_count": 2,
+      "expected_primary": "viral_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-EXP-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-008",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "CAP or OP - both present with consolidation + air bronchogram",
+      "findings_count": 2,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "community_acquired_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-EXP-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-009",
+      "category": "Infection",
+      "difficulty": "hard",
+      "rationale": "Complex pattern with cavitation - dictates necrotizing diagnosis",
+      "findings_count": 3,
+      "expected_primary": "necrotizing_infection",
+      "actual_primary": "necrotizing_infection",
+      "primary_match": true,
+      "expected_syndrome": null,
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": true,
+      "strict_all_match": true,
+      "mismatches": 0
+    },
+    {
+      "case_id": "INF-EXP-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "INF-EXP-010",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Extensive effusion suggests acute bacterial infection",
+      "findings_count": 2,
+      "expected_primary": "community_acquired_pneumonia",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": null,
+      "actual_syndromes": [],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "aspiration_pneumonia"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "INF-EXP-010",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-001",
+      "category": "UIP",
+      "difficulty": "moderate",
+      "rationale": "Mixed ground glass and consolidation makes UIP diagnosis uncertain without traction or honeycombing",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia",
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "UIP-CH-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-002",
+      "category": "UIP",
+      "difficulty": "hard",
+      "rationale": "Cavitation is unusual in UIP; suggests infection or malignancy instead",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "necrotizing_infection",
+        "acute_infection",
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "fibrotic_uip",
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "UIP-CH-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-003",
+      "category": "UIP",
+      "difficulty": "hard",
+      "rationale": "Air trapping dominates despite honeycombing - suggests HP rather than pure UIP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "fibrotic_hp"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "UIP-CH-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-004",
+      "category": "UIP",
+      "difficulty": "moderate",
+      "rationale": "Incomplete UIP pattern - missing distribution information",
+      "findings_count": 2,
+      "expected_primary": "probable_uip_pattern",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [],
+      "actual_alternatives": [],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "UIP-CH-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-005",
+      "category": "UIP",
+      "difficulty": "hard",
+      "rationale": "Centrilobular distribution and air trapping typical of HP, not UIP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia",
+        "fibrotic_hp"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "UIP-CH-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-006",
+      "category": "UIP",
+      "difficulty": "moderate",
+      "rationale": "Honeycombing alone without traction - requires other findings",
+      "findings_count": 1,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [],
+      "actual_alternatives": [],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "UIP-CH-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-007",
+      "category": "UIP",
+      "difficulty": "hard",
+      "rationale": "Mosaic pattern suggests HP physiology despite honeycombing presence",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "UIP-CH-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-008",
+      "category": "UIP",
+      "difficulty": "moderate",
+      "rationale": "Extensive consolidation unusual for UIP - suggests organizing pneumonia",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia",
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "uip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "UIP-CH-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-009",
+      "category": "UIP",
+      "difficulty": "expert",
+      "rationale": "Conflicting findings: honeycombing suggests UIP but centrilobular nodules suggest HP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "definite_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia",
+        "fibrotic_hp"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "UIP-CH-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "UIP-CH-010",
+      "category": "UIP",
+      "difficulty": "expert",
+      "rationale": "Multiple air trapping indicators override mild reticulation suggesting HP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "fibrotic_hp",
+        "fibrotic_nsip"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "UIP-CH-010",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-001",
+      "category": "HP",
+      "difficulty": "hard",
+      "rationale": "Honeycombing + traction bronchiectasis mimics UIP but could be fibrotic HP",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_hp"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "HP-CH-001",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-002",
+      "category": "HP",
+      "difficulty": "moderate",
+      "rationale": "Air trapping and ground glass without reticulation - atypical HP presentation",
+      "findings_count": 2,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [],
+      "actual_alternatives": [],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "HP-CH-002",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-003",
+      "category": "HP",
+      "difficulty": "hard",
+      "rationale": "Consolidation unusual in HP - suggests infection or organizing pneumonia",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_hp",
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "HP-CH-003",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-004",
+      "category": "HP",
+      "difficulty": "expert",
+      "rationale": "Conflicting: honeycombing suggests UIP but centrilobular pattern suggests HP",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "definite_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_hp"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia",
+        "fibrotic_hp"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "HP-CH-004",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-005",
+      "category": "HP",
+      "difficulty": "hard",
+      "rationale": "Air trapping with consolidation - mixed infection and HP features",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": null,
+      "primary_match": true,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_hp",
+        "infection"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "HP-CH-005",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-006",
+      "category": "HP",
+      "difficulty": "moderate",
+      "rationale": "Mosaic pattern alone without other findings - incomplete presentation",
+      "findings_count": 1,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [],
+      "actual_alternatives": [],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 2
+    },
+    {
+      "case_id": "HP-CH-006",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-007",
+      "category": "HP",
+      "difficulty": "hard",
+      "rationale": "Ground glass and consolidation mixture - HP with organizing features",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "HP-CH-007",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-008",
+      "category": "HP",
+      "difficulty": "expert",
+      "rationale": "Cavitation rare in HP - suggests infection despite air trapping",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "indeterminate_uip_pattern",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "indeterminate_uip"
+      ],
+      "syndrome_match": true,
+      "expected_alternatives": [
+        "fibrotic_hp",
+        "infection"
+      ],
+      "actual_alternatives": [
+        "fibrotic_hp"
+      ],
+      "alternatives_match": true,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 1
+    },
+    {
+      "case_id": "HP-CH-008",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-009",
+      "category": "HP",
+      "difficulty": "expert",
+      "rationale": "Mixed HP (nodules, mosaic) and UIP (traction) features - overlapping",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "HP-CH-009",
+      "error": "'all_match'"
+    },
+    {
+      "case_id": "HP-CH-010",
+      "category": "HP",
+      "difficulty": "expert",
+      "rationale": "Complex pattern: honeycombing suggests UIP but air trapping dominates suggesting HP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "definite_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "HP-CH-010",
+      "error": "'all_match'"
+    }
+  ],
+  "statistics": {
+    "total_cases": 140,
+    "error_cases": 70,
+    "valid_cases": 70,
+    "primary_accuracy": "31.4%",
+    "primary_matches": "22/70",
+    "syndrome_accuracy": "52.9%",
+    "syndrome_matches": "37/70",
+    "alternative_accuracy": "30.0%",
+    "alternative_matches": "21/70",
+    "clinically_acceptable_accuracy": "22.9%",
+    "clinically_acceptable_matches": "16/70",
+    "strict_all_match_accuracy": "8.6%",
+    "strict_all_matches": "6/70"
+  },
+  "statistics_by_category": {
+    "UIP": {
+      "total": 10,
+      "primary_accuracy": "0.0%",
+      "primary_matches": "0/10",
+      "syndrome_accuracy": "50.0%",
+      "syndrome_matches": "5/10",
+      "alternative_accuracy": "30.0%",
+      "alternative_matches": "3/10",
+      "clinically_acceptable_accuracy": "0.0%",
+      "clinically_acceptable_matches": "0/10",
+      "strict_all_match_accuracy": "0.0%",
+      "strict_all_matches": "0/10"
+    },
+    "HP": {
+      "total": 10,
+      "primary_accuracy": "20.0%",
+      "primary_matches": "2/10",
+      "syndrome_accuracy": "10.0%",
+      "syndrome_matches": "1/10",
+      "alternative_accuracy": "40.0%",
+      "alternative_matches": "4/10",
+      "clinically_acceptable_accuracy": "0.0%",
+      "clinically_acceptable_matches": "0/10",
+      "strict_all_match_accuracy": "0.0%",
+      "strict_all_matches": "0/10"
+    },
+    "NSIP": {
+      "total": 10,
+      "primary_accuracy": "10.0%",
+      "primary_matches": "1/10",
+      "syndrome_accuracy": "30.0%",
+      "syndrome_matches": "3/10",
+      "alternative_accuracy": "0.0%",
+      "alternative_matches": "0/10",
+      "clinically_acceptable_accuracy": "10.0%",
+      "clinically_acceptable_matches": "1/10",
+      "strict_all_match_accuracy": "0.0%",
+      "strict_all_matches": "0/10"
+    },
+    "Organizing Pneumonia": {
+      "total": 20,
+      "primary_accuracy": "55.0%",
+      "primary_matches": "11/20",
+      "syndrome_accuracy": "70.0%",
+      "syndrome_matches": "14/20",
+      "alternative_accuracy": "40.0%",
+      "alternative_matches": "8/20",
+      "clinically_acceptable_accuracy": "50.0%",
+      "clinically_acceptable_matches": "10/20",
+      "strict_all_match_accuracy": "20.0%",
+      "strict_all_matches": "4/20"
+    },
+    "Infection": {
+      "total": 20,
+      "primary_accuracy": "40.0%",
+      "primary_matches": "8/20",
+      "syndrome_accuracy": "70.0%",
+      "syndrome_matches": "14/20",
+      "alternative_accuracy": "30.0%",
+      "alternative_matches": "6/20",
+      "clinically_acceptable_accuracy": "25.0%",
+      "clinically_acceptable_matches": "5/20",
+      "strict_all_match_accuracy": "10.0%",
+      "strict_all_matches": "2/20"
+    }
+  },
+  "statistics_by_difficulty": {
+    "easy": {
+      "total": 11,
+      "accuracy": "0.0%",
+      "matches": "0/11"
+    },
+    "moderate": {
+      "total": 28,
+      "accuracy": "0.0%",
+      "matches": "0/28"
+    },
+    "hard": {
+      "total": 20,
+      "accuracy": "0.0%",
+      "matches": "0/20"
+    },
+    "expert": {
+      "total": 11,
+      "accuracy": "0.0%",
+      "matches": "0/11"
+    }
+  },
+  "top_misclassified": [
+    {
+      "case_id": "INF-CH-005",
+      "category": "Infection",
+      "difficulty": "moderate",
+      "rationale": "Bilateral consolidation pattern typical of viral or bacterial pneumonia",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection",
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "INF-CH-009",
+      "category": "Infection",
+      "difficulty": "hard",
+      "rationale": "Infection with bronchial involvement causing air trapping",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "infection"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-001",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "NSIP features (mild traction, no consolidation) masked by honeycombing",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-002",
+      "category": "NSIP",
+      "difficulty": "moderate",
+      "rationale": "Pure ground glass and consolidation - typical organizing pneumonia masquerading as NSIP",
+      "findings_count": 2,
+      "expected_primary": "fibrotic_nsip",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-004",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "Air trapping and nodules suggest HP despite ground glass from NSIP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-006",
+      "category": "NSIP",
+      "difficulty": "moderate",
+      "rationale": "Extensive consolidation could be NSIP or organizing pneumonia",
+      "findings_count": 2,
+      "expected_primary": "fibrotic_nsip",
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-007",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "Mixed pattern: ground glass suggests NSIP but mosaic and nodules suggest HP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-008",
+      "category": "NSIP",
+      "difficulty": "hard",
+      "rationale": "NSIP typically lacks honeycombing but can have traction - confused with UIP",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_nsip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "organizing_pneumonia",
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "NSIP-CH-009",
+      "category": "NSIP",
+      "difficulty": "expert",
+      "rationale": "NSIP can have honeycombing rarely - conflicting with UIP diagnosis",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_nsip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "OP-CH-001",
+      "category": "Organizing Pneumonia",
+      "difficulty": "moderate",
+      "rationale": "Classic organizing pneumonia but system may default to NSIP",
+      "findings_count": 2,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "OP-CH-007",
+      "category": "Organizing Pneumonia",
+      "difficulty": "hard",
+      "rationale": "Consolidation and air trapping suggest organizing pneumonia with HP features",
+      "findings_count": 3,
+      "expected_primary": null,
+      "actual_primary": "organizing_pneumonia",
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [
+        "organizing_pneumonia"
+      ],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "organizing_pneumonia",
+        "fibrotic_hp"
+      ],
+      "actual_alternatives": [
+        "acute_infection"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "UIP-CH-003",
+      "category": "UIP",
+      "difficulty": "hard",
+      "rationale": "Air trapping dominates despite honeycombing - suggests HP rather than pure UIP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "fibrotic_hp"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "UIP-CH-007",
+      "category": "UIP",
+      "difficulty": "hard",
+      "rationale": "Mosaic pattern suggests HP physiology despite honeycombing presence",
+      "findings_count": 3,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "indeterminate_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "UIP-CH-009",
+      "category": "UIP",
+      "difficulty": "expert",
+      "rationale": "Conflicting findings: honeycombing suggests UIP but centrilobular nodules suggest HP",
+      "findings_count": 4,
+      "expected_primary": "fibrotic_hp",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "definite_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "uip"
+      ],
+      "actual_alternatives": [
+        "viral_pneumonia",
+        "fibrotic_hp"
+      ],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    },
+    {
+      "case_id": "HP-CH-001",
+      "category": "HP",
+      "difficulty": "hard",
+      "rationale": "Honeycombing + traction bronchiectasis mimics UIP but could be fibrotic HP",
+      "findings_count": 3,
+      "expected_primary": "uip",
+      "actual_primary": null,
+      "primary_match": false,
+      "expected_syndrome": "probable_uip",
+      "actual_syndromes": [],
+      "syndrome_match": false,
+      "expected_alternatives": [
+        "fibrotic_hp"
+      ],
+      "actual_alternatives": [],
+      "alternatives_match": false,
+      "clinically_acceptable_match": false,
+      "strict_all_match": false,
+      "mismatches": 3
+    }
+  ]
+}

@@ -2,39 +2,46 @@
   "id": "consolidation",
   "name": "Consolidation",
   "russian_name": "Консолидация",
-
   "core_questions": [
     "focal_vs_multifocal_vs_diffuse",
-    "subpleural_vs_central_vs_peribronchovascular",
-    "upper_vs_mid_vs_lower_predominance",
-    "cavity",
-    "ground_glass",
-    "acute_vs_chronic"
+    "air_bronchogram",
+    "cavitation",
+    "ground_glass_association",
+    "pleural_effusion_association"
   ],
-
   "related_findings": [
+    "air_bronchogram",
     "cavity",
     "ground_glass",
-    "tree_in_bud",
-    "pleural_effusion"
+    "pleural_effusion",
+    "pleural_thickening"
   ],
-
   "supports": [
     "community_acquired_pneumonia",
+    "viral_infection",
     "aspiration_pneumonia",
     "organizing_pneumonia",
-    "lung_cancer",
-    "tuberculosis"
+    "necrotizing_infection"
   ],
-
   "negative_findings": [
-    "no_cavity",
-    "no_pleural_effusion"
+    "no_cavitation",
+    "no_honeycombing",
+    "no_traction_bronchiectasis"
   ],
-
   "report_phrases": {
-    "focal": "Определяется фокальный очаг консолидации лёгочной паренхимы с сохранением воздушного бронхограммой.",
-    "multifocal": "Выявляются множественные очаги консолидации паренхимы обоих лёгких с воздушными бронхограммами.",
-    "lobar": "Определяется консолидация всей доли с сохранением воздушного бронхограммой и отсутствием выраженного плеврального выпота."
+    "basic": "Определяются очаги консолидации в легочной паренхиме.",
+    "with_air_bronchogram": "Определяются консолидативные изменения с воздушной бронхограммой.",
+    "with_cavitation": "Определяются консолидативные изменения с центральной полостью.",
+    "bilateral": "Определяются двусторонние консолидативные очаги.",
+    "organizing_pneumonia": "Консолидативные изменения, совместимые с организующейся пневмонией.",
+    "infectious": "Консолидативные изменения, характерные для инфекционного процесса."
+  },
+  "characteristic_labels": {
+    "basic": "Basic",
+    "with_air_bronchogram": "With Air Bronchogram",
+    "with_cavitation": "With Cavitation",
+    "bilateral": "Bilateral",
+    "organizing_pneumonia": "Organizing Pneumonia",
+    "infectious": "Infectious"
   }
 }

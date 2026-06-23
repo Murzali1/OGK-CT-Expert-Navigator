@@ -1,0 +1,49 @@
+{
+  "id": "mass",
+  "name": "Mass",
+  "russian_name": "Опухолевидное образование",
+  "core_questions": [
+    "size_greater_than_30mm",
+    "margins_smooth_vs_irregular",
+    "central_vs_peripheral_location",
+    "cavitation_present",
+    "associated_pleural_involvement",
+    "associated_lymphadenopathy"
+  ],
+  "related_findings": [
+    "spiculation",
+    "pleural_thickening",
+    "pleural_effusion",
+    "mediastinal_lymphadenopathy",
+    "hilar_lymphadenopathy",
+    "cavitation"
+  ],
+  "supports": [
+    "lung_cancer_peripheral",
+    "lung_cancer_central",
+    "lung_cancer_cavitating",
+    "lung_cancer_pleural_invasion",
+    "metastases_cavitating",
+    "pulmonary_abscess",
+    "inflammatory_pseudotumor"
+  ],
+  "negative_findings": [
+    "no_pleural_involvement",
+    "no_cavitation",
+    "smooth_margins_only"
+  ],
+  "report_phrases": {
+    "large_mass": "Выявляется крупное опухолевидное образование размером более 3 см в диаметре с нечеткими границами.",
+    "peripheral_mass": "Определяется периферическое образование с неровными контурами и признаками прорастания в плевру.",
+    "central_mass": "В области корня легкого визуализируется центральное образование с явлениями обтурации главного бронха.",
+    "mass_with_cavitation": "Опухолевидное образование с центральным полостным компонентом и толстостенной капсулой.",
+    "mass_with_pleural_thickening": "Крупное образование с утолщением висцеральной плевры и возможным прорастанием в грудную стенку."
+  },
+  "characteristic_labels": {
+    "large_mass": "Large Mass",
+    "peripheral_mass": "Peripheral Mass",
+    "central_mass": "Central Mass",
+    "mass_with_cavitation": "Mass With Cavitation",
+    "mass_with_pleural_thickening": "Mass With Pleural Thickening"
+  }
+}

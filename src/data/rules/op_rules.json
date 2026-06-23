@@ -1,0 +1,77 @@
+{
+  "engine": "OrganizingPneumonia",
+  "version": "1.0",
+
+  "required_features": [
+    "consolidation"
+  ],
+
+  "major_positive_features": [
+    {
+      "feature": "air_bronchogram",
+      "weight": 8
+    },
+    {
+      "feature": "peripheral_distribution",
+      "weight": 6
+    },
+    {
+      "feature": "bilateral_distribution",
+      "weight": 7
+    }
+  ],
+
+  "supporting_features": [
+    {
+      "feature": "ground_glass_association",
+      "weight": 4
+    },
+    {
+      "feature": "subpleural_distribution",
+      "weight": 5
+    },
+    {
+      "feature": "minimal_pleural_effusion",
+      "weight": 2
+    }
+  ],
+
+  "negative_features": [
+    {
+      "feature": "cavitation",
+      "weight": -8
+    },
+    {
+      "feature": "honeycombing",
+      "weight": -10
+    },
+    {
+      "feature": "traction_bronchiectasis",
+      "weight": -9
+    }
+  ],
+
+  "syndrome_triggers": [
+    {
+      "name": "organizing_pneumonia",
+      "required": [
+        "consolidation"
+      ],
+      "one_of": [
+        "air_bronchogram",
+        "ground_glass"
+      ],
+      "forbidden": [
+        "cavitation",
+        "honeycombing",
+        "traction_bronchiectasis"
+      ]
+    }
+  ],
+
+  "diagnostic_thresholds": {
+    "high_confidence": 75,
+    "moderate_confidence": 50,
+    "low_confidence": 25
+  }
+}
