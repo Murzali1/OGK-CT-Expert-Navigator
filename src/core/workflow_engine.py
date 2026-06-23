@@ -110,6 +110,41 @@ class WorkflowEngine:
                 for hyp in evidence_scores:
                     hyp.score = adjusted_scores.get(hyp.diagnosis, hyp.score)
 
+                # DEBUG: Log location evidence adapter results when location is complete
+                if location_state.is_location_complete() and len(location_state.answered_fields) == 5:
+                    logger.info("\n" + "="*70)
+                    logger.info("=== LOCATION EVIDENCE ADAPTER DEBUG ===")
+                    logger.info("="*70)
+
+                    logger.info("\n📍 RAW LOCATION CONTEXT:")
+                    for key, value in location_context_dict.items():
+                        logger.info(f"  {key}: {value}")
+
+                    logger.info("\n📌 DERIVED FINDINGS FROM LOCATION:")
+                    if derived_findings:
+                        for finding in sorted(derived_findings):
+                            logger.info(f"  ✓ {finding}")
+                    else:
+                        logger.info("  (none)")
+
+                    logger.info("\n📊 EVIDENCE SCORE ADJUSTMENTS:")
+                    logger.info(f"  Base scores (clinical findings only):")
+                    for diagnosis, score in sorted(scores_dict.items()):
+                        logger.info(f"    {diagnosis}: {score:.1f}")
+                    logger.info(f"  Adjusted scores (after location evidence):")
+                    for diagnosis, score in sorted(adjusted_scores.items()):
+                        original = scores_dict.get(diagnosis, 0)
+                        delta = score - original
+                        delta_sign = "+" if delta >= 0 else ""
+                        logger.info(f"    {diagnosis}: {score:.1f} ({delta_sign}{delta:.1f})")
+
+                    logger.info("\n🎯 DIFFERENTIAL RANKING (before question selection):")
+                    sorted_scores = sorted(adjusted_scores.items(), key=lambda x: x[1], reverse=True)
+                    for rank, (diagnosis, score) in enumerate(sorted_scores[:3], 1):
+                        logger.info(f"  #{rank}: {diagnosis} ({score:.1f})")
+
+                    logger.info("\n" + "="*70)
+
         differential_early = self._convert_evidence_to_differential(evidence_scores)
 
         # Step 1c: Question Engine - Determine next question (differential-driven + location-first)
@@ -121,6 +156,16 @@ class WorkflowEngine:
             location_state=location_state,
             evidence_scores=evidence_scores
         )
+
+        # DEBUG: Log question selection when location is complete
+        if location_state and location_state.is_location_complete() and len(location_state.answered_fields) == 5:
+            logger.info("\n❓ NEXT QUESTION SELECTED:")
+            logger.info(f"  Type: {next_question.get('type', 'unknown')}")
+            logger.info(f"  Target: {next_question.get('target_feature', 'N/A')}")
+            logger.info(f"  Question: {next_question.get('question', 'N/A')}")
+            if next_question.get('reason'):
+                logger.info(f"  Reason: {next_question.get('reason')}")
+            logger.info("="*70 + "\n")
 
         # Step 2: Syndrome Engine - Detect clinical syndromes
         syndrome_result = self.syndrome_engine.detect_syndromes(findings)
