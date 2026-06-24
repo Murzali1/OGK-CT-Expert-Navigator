@@ -157,7 +157,7 @@ test.describe('Clinical E2E: Multi-Track Diagnostic Flow', () => {
     console.log('[ISOLATION TEST] ✓ No Track 1 contamination detected');
 
     // These terms SHOULD appear (appropriate for ground glass)
-    const allowedTerms = [
+    const allowedTermsEnglish = [
       'consolidation',
       'nodule',
       'cavity',
@@ -167,11 +167,24 @@ test.describe('Clinical E2E: Multi-Track Diagnostic Flow', () => {
       'halo'
     ];
 
-    const foundAllowed = allowedTerms.filter(term => questionLower.includes(term));
+    const allowedTermsRussian = [
+      'консолидация',
+      'уплотнение',
+      'узел',
+      'узелок',
+      'полость',
+      'дерево в почке',
+      'древовидный рисунок',
+      'центрилобулярн'
+    ];
+
+    const allAllowedTerms = [...allowedTermsEnglish, ...allowedTermsRussian];
+    const foundAllowed = allAllowedTerms.filter(term => questionLower.includes(term));
+
     if (foundAllowed.length === 0) {
       throw new Error(
         `[CLINICAL FAILURE] Track 2 question should ask about ground glass characteristics.\n` +
-        `Expected one of: ${allowedTerms.join(', ')}\n` +
+        `Expected one of: ${allowedTermsEnglish.join(', ')} (or Russian equivalents)\n` +
         `Got: ${currentQuestionText}`
       );
     }

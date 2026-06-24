@@ -1217,8 +1217,67 @@ class QuestionEngine:
             return name.lower()
         return feature_id.replace('_', ' ')
 
+    def _is_location_distribution_feature(self, target_feature: str) -> bool:
+        """Check if target_feature is a location/distribution characteristic.
+
+        Location/distribution features are those where answer options like
+        'bilateral', 'diffuse', 'subpleural', etc. are appropriate.
+        """
+        location_features = {
+            'axial_distribution',
+            'cranio_caudal',
+            'extent',
+            'symmetry',
+            'bilateral_distribution',
+            'diffuse_distribution',
+            'subpleural_distribution',
+            'central_distribution',
+            'peribronchovascular_distribution',
+            'basal_predominance',
+            'upper_predominance',
+            'subpleural_sparing',
+        }
+        return target_feature in location_features
+
+    def _get_valid_characteristic_keys(self, target_feature: str) -> Set[str]:
+        """Determine which report_phrase keys are valid answer options.
+
+        For simple presence features (consolidation, cavity, etc.), only
+        yes/no/uncertain are valid. Characteristics like 'bilateral',
+        'with_air_bronchogram', etc. should NOT appear as direct answer options.
+
+        Args:
+            target_feature: Pattern ID being asked about
+
+        Returns:
+            Set of valid report_phrase keys for this feature
+        """
+        # Location/distribution features: allow location options
+        if self._is_location_distribution_feature(target_feature):
+            return {
+                'bilateral', 'diffuse', 'focal', 'subpleural', 'central',
+                'peribronchovascular', 'basal', 'upper', 'lower', 'symmetric',
+                'asymmetric'
+            }
+
+        # YES/NO presence features: characteristics should NOT be direct answers
+        # They should trigger follow-up questions instead
+        forbidden_characteristic_keys = {
+            'basic', 'bilateral', 'diffuse', 'focal',
+            'with_air_bronchogram', 'with_cavitation',
+            'organizing_pneumonia', 'infectious', 'necrotizing',
+            'subpleural', 'central', 'peribronchovascular', 'basal', 'upper', 'lower',
+            'symmetric', 'asymmetric',
+            'lobar', 'segmental', 'tree_in_bud'
+        }
+
+        # Return empty set for YES/NO questions (only yes/no/uncertain allowed)
+        return set()
+
     def _get_allowed_answers(self, target_feature: str) -> List[Dict[str, str]]:
         """Get allowed answer options from Knowledge Base for a given feature.
+
+        SPRINT 10: Strict answer option isolation based on feature type.
 
         Returns list of answer dictionaries with structure:
         {
@@ -1227,7 +1286,10 @@ class QuestionEngine:
             "type": "negative|positive|characteristic|uncertain"
         }
 
-        Answers come from the pattern's report_phrases and characteristic_labels.
+        For YES/NO features: Only Нет, Есть, Сомневаюсь
+        For location features: Only location options
+        For others: Filter characteristics appropriately
+
         If pattern not found, returns fallback answers.
 
         Args:
@@ -1257,17 +1319,22 @@ class QuestionEngine:
             "type": "positive"
         })
 
-        # Answers 3+: Characteristics from report_phrases + characteristic_labels
-        report_phrases = pattern.get("report_phrases", {})
-        characteristic_labels = pattern.get("characteristic_labels", {})
+        # Answers 3+: Characteristics - FILTERED by feature type
+        # Only include characteristics that are valid for this feature type
+        valid_keys = self._get_valid_characteristic_keys(target_feature)
 
-        for key in report_phrases.keys():
-            label = characteristic_labels.get(key, key.replace('_', ' ').title())
-            answers.append({
-                "label": label,
-                "value": f"{target_feature}_{key}",
-                "type": "characteristic"
-            })
+        if valid_keys:  # Only add characteristics if they're allowed for this feature
+            report_phrases = pattern.get("report_phrases", {})
+            characteristic_labels = pattern.get("characteristic_labels", {})
+
+            for key in report_phrases.keys():
+                if key in valid_keys:  # STRICT FILTER: Only include valid keys
+                    label = characteristic_labels.get(key, key.replace('_', ' ').title())
+                    answers.append({
+                        "label": label,
+                        "value": f"{target_feature}_{key}",
+                        "type": "characteristic"
+                    })
 
         # Last answer: Uncertain (Сомневаюсь)
         answers.append({
