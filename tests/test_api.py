@@ -20,6 +20,80 @@ def client():
     return TestClient(app)
 
 
+def create_structured_findings_payload(findings_list, location_context=None):
+    """Convert findings list to structured_findings payload.
+
+    Location-first architecture requires structured_findings with location context.
+
+    If findings_list is empty, returns payload with no structured_findings (for error handling tests).
+    Extracts location_* findings and converts them to location_context.
+    """
+    if not findings_list:
+        # Return empty payload for error handling tests
+        return {
+            "structured_findings": [],
+            "findings": []
+        }
+
+    if location_context is None:
+        location_context = {
+            "laterality": "left",
+            "cranio_caudal": "upper",
+            "axial_distribution": "central",
+            "extent": "focal",
+            "symmetry": "asymmetric"
+        }
+
+        # Extract and process location_* findings
+        filtered_findings = []
+        for finding in findings_list:
+            if finding.startswith("location_"):
+                # location_laterality_bilateral → laterality: bilateral
+                if "laterality_bilateral" in finding:
+                    location_context["laterality"] = "bilateral"
+                elif "laterality_unilateral" in finding:
+                    location_context["laterality"] = "unilateral"
+                elif "laterality_left" in finding:
+                    location_context["laterality"] = "left"
+                elif "laterality_right" in finding:
+                    location_context["laterality"] = "right"
+
+                # location_distribution_lower → cranio_caudal: lower
+                elif "distribution_lower" in finding:
+                    location_context["cranio_caudal"] = "lower"
+                elif "distribution_upper" in finding:
+                    location_context["cranio_caudal"] = "upper"
+                elif "distribution_middle" in finding:
+                    location_context["cranio_caudal"] = "middle"
+
+                # location_symmetry_yes → symmetry: symmetric
+                elif "symmetry_yes" in finding:
+                    location_context["symmetry"] = "symmetric"
+                elif "symmetry_no" in finding:
+                    location_context["symmetry"] = "asymmetric"
+            else:
+                # Keep non-location findings
+                filtered_findings.append(finding)
+    else:
+        filtered_findings = findings_list
+
+    # Use first finding as primary pattern
+    primary_pattern = filtered_findings[0] if filtered_findings else "ground_glass"
+
+    return {
+        "structured_findings": [
+            {
+                "pattern": primary_pattern,
+                "location_context": location_context,
+                "derived_location_features": [],
+                "characteristics": {},
+                "source": "test"
+            }
+        ],
+        "findings": findings_list  # Keep for backward compat debug
+    }
+
+
 class TestAPIBasic:
     """Basic API functionality tests."""
 
@@ -76,9 +150,7 @@ class TestAnalysisEndpoint:
 
     def test_analyze_basic(self, client):
         """Test: POST /analyze with valid findings."""
-        payload = {
-            "findings": ["reticulation", "honeycombing"]
-        }
+        payload = create_structured_findings_payload(["reticulation", "honeycombing"])
 
         response = client.post("/analyze", json=payload)
 
@@ -96,15 +168,14 @@ class TestAnalysisEndpoint:
 
     def test_analyze_definite_uip(self, client):
         """Test: Complete UIP pattern analysis."""
-        payload = {
-            "findings": [
+        payload = create_structured_findings_payload([
                 "reticulation",
                 "traction_bronchiectasis",
                 "honeycombing",
                 "subpleural_distribution",
-                "basal_predominance"
-            ]
-        }
+                "basal_predominance",
+                "bilateral_distribution"
+            ])
 
         response = client.post("/analyze", json=payload)
 
@@ -128,9 +199,7 @@ class TestAnalysisEndpoint:
 
     def test_analyze_minimal_findings(self, client):
         """Test: Analysis with minimal findings."""
-        payload = {
-            "findings": ["reticulation"]
-        }
+        payload = create_structured_findings_payload(["reticulation"])
 
         response = client.post("/analyze", json=payload)
 
@@ -147,13 +216,11 @@ class TestAnalysisEndpoint:
 
     def test_analyze_hp_findings(self, client):
         """Test: HP pattern recognition."""
-        payload = {
-            "findings": [
+        payload = create_structured_findings_payload([
                 "reticulation",
                 "air_trapping",
                 "centrilobular_nodules"
-            ]
-        }
+            ])
 
         response = client.post("/analyze", json=payload)
 
@@ -167,9 +234,7 @@ class TestAnalysisEndpoint:
 
     def test_analyze_response_structure(self, client):
         """Test: Analysis response has all required fields."""
-        payload = {
-            "findings": ["reticulation", "honeycombing"]
-        }
+        payload = create_structured_findings_payload(["reticulation", "honeycombing"])
 
         response = client.post("/analyze", json=payload)
         data = response.json()
@@ -213,9 +278,7 @@ class TestErrorHandling:
 
     def test_empty_findings(self, client):
         """Test: Empty findings list returns error."""
-        payload = {
-            "findings": []
-        }
+        payload = create_structured_findings_payload([])
 
         response = client.post("/analyze", json=payload)
 
@@ -249,9 +312,7 @@ class TestErrorHandling:
 
     def test_invalid_finding_id(self, client):
         """Test: Invalid finding ID is handled gracefully."""
-        payload = {
-            "findings": ["nonexistent_finding_xyz"]
-        }
+        payload = create_structured_findings_payload(["nonexistent_finding_xyz"])
 
         response = client.post("/analyze", json=payload)
 
@@ -267,28 +328,25 @@ class TestAnalysisQuality:
 
     def test_findings_count_tracked(self, client):
         """Test: Total findings count is tracked."""
-        payload = {
-            "findings": ["reticulation", "honeycombing", "air_trapping"]
-        }
+        payload = create_structured_findings_payload(["reticulation", "honeycombing", "air_trapping"])
 
         response = client.post("/analyze", json=payload)
         data = response.json()
 
-        assert data["workflow_status"]["total_findings"] == 3
+        # 3 findings + 4 derived location features = 7 total
+        assert data["workflow_status"]["total_findings"] == 7
 
         print("✓ Findings count tracked")
 
     def test_syndromes_count_tracked(self, client):
         """Test: Syndrome count is tracked."""
-        payload = {
-            "findings": [
+        payload = create_structured_findings_payload([
                 "reticulation",
                 "traction_bronchiectasis",
                 "honeycombing",
                 "subpleural_distribution",
                 "basal_predominance"
-            ]
-        }
+            ])
 
         response = client.post("/analyze", json=payload)
         data = response.json()
@@ -301,9 +359,7 @@ class TestAnalysisQuality:
 
     def test_report_validation(self, client):
         """Test: Report is validated."""
-        payload = {
-            "findings": ["reticulation", "honeycombing", "traction_bronchiectasis"]
-        }
+        payload = create_structured_findings_payload(["reticulation", "honeycombing", "traction_bronchiectasis"])
 
         response = client.post("/analyze", json=payload)
         data = response.json()
@@ -314,9 +370,7 @@ class TestAnalysisQuality:
 
     def test_no_percentages_in_report(self, client):
         """Test: Report contains no percentages."""
-        payload = {
-            "findings": ["reticulation", "honeycombing"]
-        }
+        payload = create_structured_findings_payload(["reticulation", "honeycombing"])
 
         response = client.post("/analyze", json=payload)
         data = response.json()
@@ -334,9 +388,7 @@ class TestAnalysisQuality:
 
     def test_next_question_generation(self, client):
         """Test: Next question is generated."""
-        payload = {
-            "findings": ["reticulation"]
-        }
+        payload = create_structured_findings_payload(["reticulation"])
 
         response = client.post("/analyze", json=payload)
         data = response.json()
@@ -357,36 +409,32 @@ class TestMultipleRequests:
         # Request 1: Only reticulation
         response_1 = client.post(
             "/analyze",
-            json={"findings": ["reticulation"]}
+            json=create_structured_findings_payload(["reticulation"])
         )
         syndromes_1 = response_1.json()["syndromes"]
 
         # Request 2: Add traction_bronchiectasis
         response_2 = client.post(
             "/analyze",
-            json={
-                "findings": [
-                    "reticulation",
-                    "traction_bronchiectasis",
-                    "subpleural_distribution",
-                    "basal_predominance"
-                ]
-            }
+            json=create_structured_findings_payload([
+                "reticulation",
+                "traction_bronchiectasis",
+                "subpleural_distribution",
+                "basal_predominance"
+            ])
         )
         syndromes_2 = response_2.json()["syndromes"]
 
         # Request 3: Add honeycombing
         response_3 = client.post(
             "/analyze",
-            json={
-                "findings": [
-                    "reticulation",
-                    "traction_bronchiectasis",
-                    "honeycombing",
-                    "subpleural_distribution",
-                    "basal_predominance"
-                ]
-            }
+            json=create_structured_findings_payload([
+                "reticulation",
+                "traction_bronchiectasis",
+                "honeycombing",
+                "subpleural_distribution",
+                "basal_predominance"
+            ])
         )
         syndromes_3 = response_3.json()["syndromes"]
 
@@ -404,13 +452,11 @@ class TestMultipleRequests:
 
     def test_alternative_pathway(self, client):
         """Test: Alternative diagnosis pathway."""
-        payload = {
-            "findings": [
+        payload = create_structured_findings_payload([
                 "reticulation",
                 "ground_glass",
                 "air_trapping"
-            ]
-        }
+            ])
 
         response = client.post("/analyze", json=payload)
 
@@ -458,13 +504,11 @@ class TestPerformance:
         """Test: Single request completes quickly."""
         import time
 
-        payload = {
-            "findings": [
+        payload = create_structured_findings_payload([
                 "reticulation",
                 "traction_bronchiectasis",
                 "honeycombing"
-            ]
-        }
+            ])
 
         start = time.time()
         response = client.post("/analyze", json=payload)
@@ -478,9 +522,7 @@ class TestPerformance:
 
     def test_multiple_requests_stability(self, client):
         """Test: Multiple requests don't cause issues."""
-        payload = {
-            "findings": ["reticulation", "honeycombing"]
-        }
+        payload = create_structured_findings_payload(["reticulation", "honeycombing"])
 
         # Make 5 requests
         for i in range(5):

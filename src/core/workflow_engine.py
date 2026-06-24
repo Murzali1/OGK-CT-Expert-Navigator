@@ -100,6 +100,11 @@ class WorkflowEngine:
                 location_context_dict
             )
 
+            # [NEW] Register derived findings in registry so they're tracked as "known facts"
+            # This prevents QuestionEngine from asking about features derived from location
+            if derived_findings:
+                registry.register_findings(derived_findings, source="location_context")
+
             # Convert scores to dict, apply location adjustments, update evidence_scores
             if evidence_scores:
                 scores_dict = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
@@ -148,16 +153,39 @@ class WorkflowEngine:
             print(f"Top diagnosis: {differential_early[0] if differential_early else None}")
         print("===========================================\n")
 
+        # NEW: Check diagnostic sufficiency EARLY
+        leading_diagnosis_early = differential_early.get("primary_candidate") if isinstance(differential_early, dict) else differential_early[0].diagnosis if differential_early else None
+        alternative_diagnoses_early = differential_early.get("alternative_candidates", []) if isinstance(differential_early, dict) else [s.diagnosis for s in differential_early[1:]] if differential_early else []
+
+        diagnostic_sufficiency_early = {}
+        if leading_diagnosis_early:
+            diagnostic_sufficiency_early = self.sufficiency_engine.evaluate_sufficiency(
+                findings,
+                leading_diagnosis_early,
+                alternative_diagnoses_early,
+                registry=registry  # Pass registry so UIP early sufficiency can check derived features
+            )
+
         # Step 1c: Question Engine - Determine next question (differential-driven + location-first + syndrome-constrained)
-        next_question = self.question_engine.select_next_question(
-            findings,
-            pattern_state,
-            clinical_facts_registry=registry,
-            differential=differential_early,
-            location_state=location_state,
-            evidence_scores=evidence_scores,
-            syndrome_result=syndrome_formation_result
-        )
+        # Only skip questioning for UIP early sufficiency (not other diagnoses)
+        if leading_diagnosis_early == "probable_uip" and diagnostic_sufficiency_early.get("sufficient"):
+            next_question = {
+                "type": "complete",
+                "question": "Analysis Complete",
+                "target_feature": None,
+                "reason": "UIP pattern mathematically secured"
+            }
+        else:
+            # Standard workflow: ask next diagnostic question
+            next_question = self.question_engine.select_next_question(
+                findings,
+                pattern_state,
+                clinical_facts_registry=registry,
+                differential=differential_early,
+                location_state=location_state,
+                evidence_scores=evidence_scores,
+                syndrome_result=syndrome_formation_result
+            )
 
         # DEBUG: Log question selection when location is complete
         if location_state and location_state.is_location_complete() and len(location_state.answered_fields) == 5:
@@ -192,16 +220,9 @@ class WorkflowEngine:
         report_valid = self.report_engine.validate_report(report_result)
 
         # Step 6: NEW Phase 4 - Evaluate diagnostic sufficiency
-        leading_diagnosis = differential_early.get("primary_candidate") if isinstance(differential_early, dict) else differential_early[0].diagnosis if differential_early else None
-        alternative_diagnoses = differential_early.get("alternative_candidates", []) if isinstance(differential_early, dict) else [s.diagnosis for s in differential_early[1:]] if differential_early else []
-
-        diagnostic_sufficiency = {}
-        if leading_diagnosis:
-            diagnostic_sufficiency = self.sufficiency_engine.evaluate_sufficiency(
-                findings,
-                leading_diagnosis,
-                alternative_diagnoses
-            )
+        # Note: We already computed this early to determine if we should ask questions
+        # Reuse the early computation for efficiency
+        diagnostic_sufficiency = diagnostic_sufficiency_early
 
         # Step 7: NEW Phase 5 - Evaluate diagnostic lock (early termination)
         diagnostic_lock = {}
@@ -235,6 +256,8 @@ class WorkflowEngine:
             "location_state": location_state,  # Pass location_state for session persistence
             "diagnostic_sufficiency": diagnostic_sufficiency,  # Phase 4: Sufficiency evaluation
             "diagnostic_lock": diagnostic_lock,  # Phase 5: Early termination lock
+            "findings_registered": registry.get_registered_findings(),  # GAP #4: All registered findings in registry
+            "evidence_findings": findings,  # GAP #4: All findings used for evidence calculation
             "syndrome_formation": {  # Phase 5.6: Syndrome Formation Layer
                 "primary_syndrome": syndrome_formation_result.primary_syndrome,
                 "secondary_syndromes": syndrome_formation_result.secondary_syndromes,

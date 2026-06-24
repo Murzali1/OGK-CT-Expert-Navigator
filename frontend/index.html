@@ -19,28 +19,73 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <!-- Left Column: Findings Log -->
-            <section class="findings-panel findings-log-panel">
-                <h3>Findings Log</h3>
-                <div id="findingsLog" class="findings-log">
-                    <p class="empty-state">Select a starting pattern to begin</p>
+            <!-- Left Column: Lung Map & Workflow -->
+            <section class="workflow-panel">
+                <!-- Findings Log (for displaying selected findings) -->
+                <div id="findingsLog" class="findings-log" style="display: none;">
+                    <p class="empty-state">Findings will appear here</p>
                 </div>
 
-                <!-- Debug: Starting Pattern Selector (can be hidden) -->
-                <div id="startingPatternSection" class="starting-pattern-section">
-                    <h4>Quick Start</h4>
+                <!-- Lung Map (Location Selection) -->
+                <div id="lungMapSection" class="lung-map-section">
+                    <h3>Select Location</h3>
+                    <div id="lungMapContainer" class="lung-map-container">
+                        <p class="empty-state">Click a lung zone to begin</p>
+                    </div>
+                </div>
+
+                <!-- Location Chip (After Selection) -->
+                <div id="locationChipSection" class="location-chip-section" style="display: none;">
+                    <div id="locationChip" class="location-chip">
+                        <span id="locationChipText">-</span>
+                        <button id="changeLocationBtn" class="change-location-btn" title="Select different location">✕</button>
+                    </div>
+                </div>
+
+                <!-- Pattern Selection Card -->
+                <div id="patternSelectionSection" class="pattern-selection-section" style="display: none;">
+                    <h3>What do you see here?</h3>
+                    <div id="patternSelectionGrid" class="pattern-selection-grid">
+                        <button class="pattern-option-btn" data-pattern="ground_glass">Ground Glass</button>
+                        <button class="pattern-option-btn" data-pattern="consolidation">Consolidation</button>
+                        <button class="pattern-option-btn" data-pattern="reticulation">Reticulation</button>
+                        <button class="pattern-option-btn" data-pattern="honeycombing">Honeycombing</button>
+                        <button class="pattern-option-btn" data-pattern="traction_bronchiectasis">Traction</button>
+                        <button class="pattern-option-btn" data-pattern="nodules">Nodules</button>
+                        <button class="pattern-option-btn" data-pattern="centrilobular_nodules">Centrilobular</button>
+                        <button class="pattern-option-btn" data-pattern="cavity">Cavity</button>
+                        <button class="pattern-option-btn" data-pattern="pleural_thickening">Pleural Thick</button>
+                        <button class="pattern-option-btn" data-pattern="pleural_effusion">Pleural Effusion</button>
+                    </div>
+                </div>
+
+                <!-- Distribution Selection Card (NEW - appears after pattern selection) -->
+                <div id="distributionSelectionSection" class="distribution-selection-section" style="display: none;">
+                    <h3>Как расположен этот паттерн в выбранной зоне?</h3>
+                    <p class="distribution-description">Выберите характер распределения паттерна</p>
+                    <div id="distributionSelectionGrid" class="distribution-selection-grid">
+                        <button class="distribution-option-btn" data-distribution="subpleural">Subpleural</button>
+                        <button class="distribution-option-btn" data-distribution="central">Central</button>
+                        <button class="distribution-option-btn" data-distribution="peribronchovascular">Peribronchovascular</button>
+                        <button class="distribution-option-btn" data-distribution="centrilobular">Centrilobular</button>
+                        <button class="distribution-option-btn" data-distribution="diffuse">Diffuse</button>
+                        <button class="distribution-option-btn" data-distribution="uncertain">Uncertain</button>
+                    </div>
+                </div>
+
+                <!-- Dev/Debug: Quick Start (Hidden by Default) -->
+                <div id="startingPatternSection" class="starting-pattern-section dev-only">
+                    <h4>🔧 Dev: Quick Start</h4>
                     <div class="quick-start-buttons">
                         <button class="quick-start-btn" data-finding="reticulation">Reticulation</button>
                         <button class="quick-start-btn" data-finding="ground_glass">Ground Glass</button>
                         <button class="quick-start-btn" data-finding="honeycombing">Honeycombing</button>
                         <button class="quick-start-btn" data-finding="consolidation">Consolidation</button>
-                        <button class="quick-start-btn" data-finding="cavity">Cavity</button>
-                        <button class="quick-start-btn" data-finding="pleural_effusion">Pleural Effusion</button>
                     </div>
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="findings-actions">
+                <div class="workflow-actions">
                     <button id="generateReportBtn" class="generate-report-btn" disabled title="Generate full CT report">📋 Generate Report</button>
                     <button id="resetBtn" class="reset-btn">Reset</button>
                     <button id="debugAnalyzeBtn" class="debug-btn" title="Debug: Manual analyze">Debug</button>
@@ -141,6 +186,7 @@
         </footer>
     </div>
 
+    <script src="lung-map.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

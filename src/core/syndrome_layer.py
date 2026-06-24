@@ -42,11 +42,16 @@ class SyndromeLayer:
         """
         # Check each syndrome in order of diagnostic specificity (most specific first)
 
-        # 1. DEFINITE UIP PATTERN (highest specificity)
+        # 1. LOCALIZED GROUND GLASS PATTERN (NEW - TASK 2)
+        # Ground glass with focal/patchy distribution and no diffuse findings
+        if self._matches_localized_ground_glass(findings):
+            return 'localized_ground_glass_pattern'
+
+        # 2. DEFINITE UIP PATTERN (highest specificity)
         if self._matches_definite_uip(findings):
             return 'definite_uip'
 
-        # 2. LOCALIZED FIBROTIC SCAR PATTERN (clinically distinct)
+        # 3. LOCALIZED FIBROTIC SCAR PATTERN (clinically distinct)
         if self._matches_localized_fibrotic_scar(findings):
             return 'localized_fibrotic_scar_pattern'
 
@@ -81,6 +86,41 @@ class SyndromeLayer:
         return None
 
     # ========== SYNDROME PATTERN MATCHERS ==========
+
+    def _matches_localized_ground_glass(self, findings: Set[str]) -> bool:
+        """TASK 2: Localized ground glass pattern.
+
+        Activation criteria:
+        Required:
+        - ground_glass
+
+        Supporting:
+        - focal_process OR patchy_process
+
+        Expected for:
+        left_upper + subpleural + focal + asymmetric + ground_glass
+        → syndrome activated
+        """
+        # Required: ground_glass
+        if 'ground_glass' not in findings:
+            return False
+
+        # Supporting: focal or patchy distribution
+        has_localized_distribution = (
+            'focal_process' in findings or
+            'patchy_process' in findings
+        )
+
+        # Localized ground glass should NOT have extensive bilateral findings
+        has_extensive_findings = (
+            'bilateral_distribution' in findings and
+            'reticulation' in findings
+        )
+
+        return (
+            has_localized_distribution and
+            not has_extensive_findings
+        )
 
     def _matches_definite_uip(self, findings: Set[str]) -> bool:
         """Definite UIP requires ALL: bilateral, basal, reticulation, honeycombing, traction."""

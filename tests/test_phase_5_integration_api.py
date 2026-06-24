@@ -22,8 +22,7 @@ class TestPhase5APIIntegration:
         # Typical UIP presentation: honeycombing + location context + severity findings
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     # Core UIP pattern
                     "honeycombing",
                     "traction_bronchiectasis",
@@ -40,8 +39,7 @@ class TestPhase5APIIntegration:
                     # Negative findings (prevent competitors)
                     "no_air_trapping",
                     "no_centrilobular_nodules",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -71,12 +69,10 @@ class TestPhase5APIIntegration:
         """Test: Minimal findings should NOT trigger lock (insufficient data)."""
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "ground_glass_predominance",
                     "reticulation",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -101,8 +97,7 @@ class TestPhase5APIIntegration:
         # Strong UIP case that should trigger lock
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "honeycombing",
                     "traction_bronchiectasis",
                     "basal_predominance",
@@ -115,8 +110,7 @@ class TestPhase5APIIntegration:
                     "location_laterality_bilateral",
                     "location_distribution_lower",
                     "location_symmetry_yes",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -132,16 +126,14 @@ class TestPhase5APIIntegration:
         """Test: Diagnostic lock reports closest competitor info."""
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "honeycombing",
                     "traction_bronchiectasis",
                     "basal_predominance",
                     "location_laterality_bilateral",
                     "location_distribution_lower",
                     "location_symmetry_yes",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -160,8 +152,7 @@ class TestPhase5APIIntegration:
         """Test: HP findings should produce different lock status than UIP."""
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     # HP pattern findings
                     "air_trapping",
                     "mosaic_attenuation",
@@ -169,8 +160,7 @@ class TestPhase5APIIntegration:
                     # Location
                     "location_laterality_bilateral",
                     "location_distribution_upper",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -189,13 +179,11 @@ class TestPhase5APIIntegration:
         """Test: Diagnostic lock is properly serialized in API response."""
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "honeycombing",
                     "traction_bronchiectasis",
                     "basal_predominance",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -216,12 +204,10 @@ class TestPhase5APIIntegration:
         # Start with minimal findings
         response1 = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "reticulation",
                     "ground_glass_predominance",
-                ]
-            }
+                ])
         )
 
         result1 = response1.json()
@@ -230,8 +216,7 @@ class TestPhase5APIIntegration:
         # Add more UIP-supporting findings
         response2 = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "honeycombing",
                     "traction_bronchiectasis",
                     "basal_predominance",
@@ -242,8 +227,7 @@ class TestPhase5APIIntegration:
                     "location_laterality_bilateral",
                     "location_distribution_lower",
                     "location_symmetry_yes",
-                ]
-            }
+                ])
         )
 
         result2 = response2.json()
@@ -269,16 +253,14 @@ class TestLockReasonMessages:
         """Test: Reason for lock/no-lock is clear."""
         response = self.client.post(
             "/analyze",
-            json={
-                "findings": [
+            json=create_structured_findings_payload([
                     "honeycombing",
                     "traction_bronchiectasis",
                     "basal_predominance",
                     "subpleural_distribution",
                     "bilateral_symmetric",
                     "location_laterality_bilateral",
-                ]
-            }
+                ])
         )
 
         assert response.status_code == 200
@@ -291,6 +273,72 @@ class TestLockReasonMessages:
         # Reason should mention the diagnosis or gap
         reason = diagnostic_lock["reason"].lower()
         assert "secure" in reason or "gap" in reason or "lock" in reason or "feature" in reason
+
+
+def create_structured_findings_payload(findings_list, location_context=None):
+    """Convert findings list to structured_findings payload.
+
+    Location-first architecture requires structured_findings with location context.
+
+    Extracts location_* findings and converts them to location_context.
+    """
+    if location_context is None:
+        location_context = {
+            "laterality": "left",
+            "cranio_caudal": "upper",
+            "axial_distribution": "central",
+            "extent": "focal",
+            "symmetry": "asymmetric"
+        }
+
+        # Extract and process location_* findings
+        filtered_findings = []
+        for finding in findings_list:
+            if finding.startswith("location_"):
+                # location_laterality_bilateral → laterality: bilateral
+                if "laterality_bilateral" in finding:
+                    location_context["laterality"] = "bilateral"
+                elif "laterality_unilateral" in finding:
+                    location_context["laterality"] = "unilateral"
+                elif "laterality_left" in finding:
+                    location_context["laterality"] = "left"
+                elif "laterality_right" in finding:
+                    location_context["laterality"] = "right"
+
+                # location_distribution_lower → cranio_caudal: lower
+                elif "distribution_lower" in finding:
+                    location_context["cranio_caudal"] = "lower"
+                elif "distribution_upper" in finding:
+                    location_context["cranio_caudal"] = "upper"
+                elif "distribution_middle" in finding:
+                    location_context["cranio_caudal"] = "middle"
+
+                # location_symmetry_yes → symmetry: symmetric
+                elif "symmetry_yes" in finding:
+                    location_context["symmetry"] = "symmetric"
+                elif "symmetry_no" in finding:
+                    location_context["symmetry"] = "asymmetric"
+            else:
+                # Keep non-location findings
+                filtered_findings.append(finding)
+    else:
+        filtered_findings = findings_list
+
+    # Use first finding as primary pattern
+    primary_pattern = filtered_findings[0] if filtered_findings else "ground_glass"
+
+    return {
+        "structured_findings": [
+            {
+                "pattern": primary_pattern,
+                "location_context": location_context,
+                "derived_location_features": [],
+                "characteristics": {},
+                "source": "test"
+            }
+        ],
+        "findings": findings_list  # Keep for backward compat debug
+    }
 
 
 if __name__ == "__main__":

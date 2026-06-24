@@ -1,4 +1,10 @@
 // ===================================
+// Configuration
+// ===================================
+
+const DEV_MODE = false;  // Set to true to enable old pattern-first workflow in debug mode
+
+// ===================================
 // Guided Workflow State
 // ===================================
 
@@ -11,7 +17,14 @@ const state = {
     currentQuestion: null,  // Track current question for characteristic handling
     registryState: null,    // Clinical Facts Registry from API
     locationState: null,    // Location Context state from API
-    locationResponse: null  // Current location answer being sent
+    locationResponse: null,  // Current location answer being sent
+
+    // Location-first workflow (MANDATORY)
+    selectedLocation: null,  // Selected lung zone
+    selectedPattern: null,   // Selected pattern/finding
+    locationContext: null,   // Derived location context
+    structuredFinding: null,  // Complete structured finding with location + pattern
+    structuredFindings: []   // Array of structured findings
 };
 
 const API_BASE_URL = 'http://localhost:8000';
@@ -30,8 +43,19 @@ const resetBtn = document.getElementById('resetBtn');
 const debugAnalyzeBtn = document.getElementById('debugAnalyzeBtn');
 const startingPatternSection = document.getElementById('startingPatternSection');
 
-// Quick start buttons
-const quickStartBtns = document.querySelectorAll('.quick-start-btn');
+// NEW: Location-first workflow elements
+const lungMapSection = document.getElementById('lungMapSection');
+const lungMapContainer = document.getElementById('lungMapContainer');
+const locationChipSection = document.getElementById('locationChipSection');
+const locationChip = document.getElementById('locationChip');
+const locationChipText = document.getElementById('locationChipText');
+const changeLocationBtn = document.getElementById('changeLocationBtn');
+const patternSelectionSection = document.getElementById('patternSelectionSection');
+const patternSelectionGrid = document.getElementById('patternSelectionGrid');
+
+// Quick start buttons and pattern option buttons will be queried in init()
+let quickStartBtns = null;
+let patternOptionBtns = null;
 
 // Result containers
 const resultsElements = {
@@ -55,7 +79,7 @@ const closeReportBtn = document.getElementById('closeReportBtn');
 
 console.log('=== DOM ELEMENTS INITIALIZED ===');
 console.log('Findings log:', findingsLog ? 'YES' : 'NO');
-console.log('Quick start buttons:', quickStartBtns.length);
+console.log('Quick start buttons: will be queried in init()');
 console.log('Results elements:', Object.keys(resultsElements).length);
 
 // ===================================
@@ -83,24 +107,268 @@ function updateThemeToggle() {
 themeToggle.addEventListener('click', toggleTheme);
 
 // ===================================
+// Location-First Workflow: Lung Map
+// ===================================
+
+let lungMap = null;
+
+function initializeLungMap() {
+    lungMap = new LungMapComponent('lungMapContainer', onLocationSelected);
+    console.log('Lung map initialized');
+}
+
+function onLocationSelected(selection) {
+    console.log('\n[ON LOCATION SELECTED] Called with:', selection);
+    const { zoneId, label, locationContext } = selection;
+
+    state.selectedLocation = zoneId;
+    state.locationContext = locationContext;
+
+    console.log('[ON LOCATION SELECTED] Updated state:');
+    console.log('  state.selectedLocation:', state.selectedLocation);
+    console.log('  state.locationContext:', state.locationContext);
+
+    // Show location chip
+    locationChipText.textContent = label;
+    locationChipSection.style.display = 'block';
+
+    // Show pattern selection
+    patternSelectionSection.style.display = 'block';
+
+    // HARD RESET: Enable pattern buttons now that location is selected
+    updatePatternButtonState();
+    console.log('[ON LOCATION SELECTED] Pattern buttons enabled');
+
+    updateStatus(`📍 Location selected: ${label} — Choose pattern`, 'success');
+    console.log('[LOCATION-FIRST] Location selected:', { zoneId, locationContext });
+}
+
+function onPatternSelected(patternId) {
+    // HARD RESET: Validate location exists before proceeding
+    if (!state.locationContext) {
+        console.error('[HARD RESET VIOLATION] Pattern selected without location_context');
+        updateStatus('❌ ERROR: Location context missing. This should not happen.', 'error');
+        return;
+    }
+
+    state.selectedPattern = patternId;
+
+    // HARD RESET: Create structured finding as primary source (WITHOUT axial_distribution yet)
+    // This replaces the old pattern-first workflow
+    state.structuredFinding = {
+        id: `finding_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        region_id: state.selectedLocation,
+        pattern: patternId,
+        location_context: { ...state.locationContext },  // Copy location context
+        derived_location_features: [],
+        characteristics: {},
+        source: "map_click"
+    };
+
+    // Push to structured findings array (new primary workflow)
+    state.structuredFindings = [state.structuredFinding];
+
+    // DEBUG: Log structured finding creation
+    console.log('\n========== LOCATION-FIRST: STRUCTURED FINDING CREATED ==========');
+    console.log('selected_pattern:', patternId);
+    console.log('selected_region:', state.selectedLocation);
+    console.log('selected_location_context:', state.locationContext);
+    console.log('structured_finding_created:', state.structuredFinding);
+    console.log('================================================================\n');
+
+    // Keep legacy findings array for debug purposes only
+    state.selectedFindings.clear();
+    state.selectedFindings.add(patternId);
+    state.workflowActive = true;
+
+    updateFindingsLog();
+
+    // NEW: Show distribution selection card instead of analyzing immediately
+    console.log('[LOCATION-FIRST] Pattern selected. Now showing distribution selection...');
+    showDistributionSelectionCard();
+    updateStatus('📍 Select pattern distribution', 'success');
+}
+
+// Distribution Selection (NEW)
+function showDistributionSelectionCard() {
+    const distributionSection = document.getElementById('distributionSelectionSection');
+    if (distributionSection) {
+        distributionSection.style.display = 'block';
+        console.log('[DISTRIBUTION] Card shown');
+    }
+}
+
+function hideDistributionSelectionCard() {
+    const distributionSection = document.getElementById('distributionSelectionSection');
+    if (distributionSection) {
+        distributionSection.style.display = 'none';
+    }
+}
+
+function setupDistributionButtonHandlers() {
+    const distributionBtns = document.querySelectorAll('.distribution-option-btn');
+    console.log(`[DISTRIBUTION] Setting up ${distributionBtns.length} distribution button handlers`);
+
+    distributionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const distribution = btn.dataset.distribution;
+            console.log(`[DISTRIBUTION] Selected: ${distribution}`);
+
+            // Update visual feedback
+            distributionBtns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            // Update structured finding with selected distribution
+            if (state.structuredFinding && state.structuredFinding.location_context) {
+                state.structuredFinding.location_context.axial_distribution = distribution === 'uncertain' ? null : distribution;
+                console.log(`[DISTRIBUTION] Updated location_context.axial_distribution: ${state.structuredFinding.location_context.axial_distribution}`);
+            }
+
+            // After short delay, analyze with the updated distribution
+            setTimeout(() => {
+                hideDistributionSelectionCard();
+                updateStatus('🔄 Analyzing with distribution context...', 'loading');
+                analyzeFindings();
+            }, 200);
+        });
+    });
+}
+
+// Pattern selection event handlers - will be set up in init()
+function setupPatternButtonHandlers() {
+    if (!patternOptionBtns || patternOptionBtns.length === 0) {
+        console.warn('[INITIALIZATION] No pattern option buttons found');
+        return;
+    }
+
+    console.log(`[INITIALIZATION] Setting up ${patternOptionBtns.length} pattern button handlers`);
+
+    // HARD RESET: Pattern selection now REQUIRES location to be selected first
+    patternOptionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            console.log(`[PATTERN BUTTON CLICKED] Button clicked: ${btn.dataset.pattern}`);
+            console.log(`[PATTERN BUTTON CLICKED] selectedLocation: ${state.selectedLocation}, locationContext: ${state.locationContext}`);
+
+            // MANDATORY: Must select location first
+            if (!state.selectedLocation || !state.locationContext) {
+                updateStatus('❌ Сначала выберите область на карте лёгких.', 'error');
+                console.warn('[LOCATION-FIRST ENFORCEMENT] Pattern selected without location context');
+                return;
+            }
+
+            const patternId = btn.dataset.pattern;
+            console.log(`[PATTERN BUTTON CLICKED] Pattern ID: ${patternId}`);
+
+            // Visual feedback
+            patternOptionBtns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            console.log('[PATTERN BUTTON CLICKED] Calling onPatternSelected()');
+            onPatternSelected(patternId);
+        });
+    });
+}
+
+// Initialize pattern buttons as disabled (will be enabled when location is selected)
+function updatePatternButtonState() {
+    const locationSelected = state.selectedLocation && state.locationContext;
+    console.log(`[UPDATE PATTERN BUTTON STATE] Location selected: ${locationSelected}`);
+    console.log(`[UPDATE PATTERN BUTTON STATE] Total buttons: ${patternOptionBtns ? patternOptionBtns.length : 0}`);
+
+    if (!patternOptionBtns || patternOptionBtns.length === 0) {
+        console.warn('[UPDATE PATTERN BUTTON STATE] No pattern buttons found!');
+        return;
+    }
+
+    patternOptionBtns.forEach(btn => {
+        btn.disabled = !locationSelected;
+        btn.style.opacity = locationSelected ? '1' : '0.5';
+        btn.style.cursor = locationSelected ? 'pointer' : 'not-allowed';
+    });
+
+    console.log(`[UPDATE PATTERN BUTTON STATE] Buttons ${locationSelected ? 'ENABLED' : 'DISABLED'}`);
+}
+
+// Change location button
+if (changeLocationBtn) {
+    changeLocationBtn.addEventListener('click', () => {
+        state.selectedLocation = null;
+        state.locationContext = null;
+        state.selectedPattern = null;
+        state.structuredFinding = null;
+
+        locationChipSection.style.display = 'none';
+        patternSelectionSection.style.display = 'none';
+
+        if (lungMap) {
+            lungMap.clearSelection();
+        }
+
+        patternOptionBtns.forEach(btn => btn.classList.remove('selected'));
+
+        updateStatus('Location cleared', 'success');
+        console.log('Location changed');
+    });
+}
+
+// Initialize workflow on page load
+if (lungMapContainer) {
+    initializeLungMap();
+
+    // HARD RESET: Initialize pattern buttons as disabled
+    updatePatternButtonState();
+
+    // Log mode
+    console.log(`[INITIALIZATION] Mode: ${DEV_MODE ? 'DEV_MODE' : 'PRODUCTION'}`);
+    console.log('[LOCATION-FIRST] Workflow initialized - location selection required to begin');
+}
+
+// ===================================
 // Guided Workflow: Starting Pattern
 // ===================================
 
-quickStartBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const finding = btn.dataset.finding;
-        console.log(`Starting workflow with: ${finding}`);
+function setupQuickStartButtonHandlers() {
+    if (!quickStartBtns || quickStartBtns.length === 0) {
+        console.log('[INITIALIZATION] No quick-start buttons found (expected in production)');
+        return;
+    }
 
-        state.selectedFindings.clear();
-        state.selectedFindings.add(finding);
-        state.workflowActive = true;
+    console.log(`[INITIALIZATION] Setting up ${quickStartBtns.length} quick-start button handlers`);
 
-        updateFindingsLog();
-        updateStatus('Analyzing...', 'loading');
+    quickStartBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // HARD RESET: Quick-start disabled in production
+            if (!DEV_MODE) {
+                updateStatus('❌ Quick Start disabled. Use location map to begin.', 'error');
+                console.warn('[HARD RESET] Quick-start attempted in production mode');
+                return;
+            }
 
-        analyzeFindings();
+            // DEV_MODE: Allow old pattern-first workflow for testing only
+            const finding = btn.dataset.finding;
+            console.warn(`[DEV_MODE] Starting pattern-first workflow with: ${finding}`);
+
+            state.selectedFindings.clear();
+            state.selectedFindings.add(finding);
+            state.workflowActive = true;
+
+            // DEV MODE: Create minimal structured finding for backward compat testing
+            state.structuredFindings = [];  // Empty - triggers location_context_required validation
+            state.structuredFinding = null;
+
+            updateFindingsLog();
+            updateStatus('⚠️ DEV MODE: Analyzing without location...', 'warning');
+
+            analyzeFindings();
+        });
     });
-});
+}
+
+// HARD RESET: Hide quick-start section in production
+if (!DEV_MODE && startingPatternSection) {
+    startingPatternSection.style.display = 'none';
+    console.log('[LOCATION-FIRST] Quick-start section hidden in production mode');
+}
 
 resetBtn.addEventListener('click', () => {
     state.selectedFindings.clear();
@@ -109,12 +377,37 @@ resetBtn.addEventListener('click', () => {
     state.registryState = null;
     state.locationState = null;
     state.locationResponse = null;
+
+    // HARD RESET: Clear location-first state
+    state.selectedLocation = null;
+    state.selectedPattern = null;
+    state.locationContext = null;
+    state.structuredFinding = null;
+    state.structuredFindings = [];
+
     updateFindingsLog();
     clearResults();
     hideAnalysisComplete();
-    updateStatus('Workflow reset', 'success');
+    hideDistributionSelectionCard();  // NEW: Hide distribution card on reset
+
+    // Hide location and pattern sections
+    locationChipSection.style.display = 'none';
+    patternSelectionSection.style.display = 'none';
+
+    // Clear pattern button selection
+    patternOptionBtns.forEach(btn => btn.classList.remove('selected'));
+
+    // HARD RESET: Disable pattern buttons until location is selected again
+    updatePatternButtonState();
+
+    // Reset lung map
+    if (lungMap) {
+        lungMap.clearSelection();
+    }
+
+    updateStatus('🔄 Reset complete. Select location to begin.', 'success');
     generateReportBtn.disabled = true;
-    console.log('Workflow reset');
+    console.log('[LOCATION-FIRST] Workflow reset');
 });
 
 debugAnalyzeBtn.addEventListener('click', () => {
@@ -192,7 +485,12 @@ function formatFindingName(finding) {
 // ===================================
 
 async function analyzeFindings() {
+    console.log('\n[ANALYZE FINDINGS] Function called');
+    console.log('[ANALYZE FINDINGS] state.selectedFindings.size:', state.selectedFindings.size);
+    console.log('[ANALYZE FINDINGS] state.isLoading:', state.isLoading);
+
     if (state.selectedFindings.size === 0 || state.isLoading) {
+        console.warn('[DEBUG] analyzeFindings blocked: findings empty or already loading');
         return;
     }
 
@@ -201,16 +499,50 @@ async function analyzeFindings() {
 
     try {
         const findings = Array.from(state.selectedFindings).sort();
+        console.log('[ANALYZE FINDINGS] Findings array:', findings);
 
-        // Log findings before sending to API
-        console.log('Selected findings sent to API:', findings);
+        // CRITICAL DEBUG: Log EXACT state at analysis time
+        console.log('\n' + '='*100);
+        console.log('CRITICAL: STATE AT ANALYSIS TIME');
+        console.log('='*100);
+        console.log('state.selectedLocation:', state.selectedLocation);
+        console.log('state.selectedPattern:', state.selectedPattern);
+        console.log('state.locationContext:', state.locationContext);
+        console.log('state.structuredFinding:', state.structuredFinding);
+        console.log('state.structuredFindings:', state.structuredFindings);
+        console.log('state.structuredFindings.length:', state.structuredFindings ? state.structuredFindings.length : 'UNDEFINED');
+        console.log('DEV_MODE:', DEV_MODE);
+        console.log('='*100 + '\n');
+
+        // DEBUG: Log findings and structured finding before sending to API
+        console.log('\n========== LOCATION-FIRST: PREPARING API REQUEST ==========');
+        console.log('Structured findings (PRIMARY):', state.structuredFindings);
+        console.log('Legacy findings (DEBUG ONLY):', findings);
         console.log('Location state:', state.locationState);
-        console.log('Location response:', state.locationResponse);
+        console.log('============================================================\n');
 
-        // Build request payload
+        // HARD RESET: structured_findings is now the PRIMARY source
+        // Legacy findings array is only for debug/backward compatibility
         const requestPayload = {
-            findings: findings
+            structured_findings: state.structuredFindings && state.structuredFindings.length > 0 ? state.structuredFindings : null,
+            findings: findings  // Legacy, only for debug
         };
+
+        // HARD RESET: Validate structured_findings in production - DO NOT SILENTLY FAIL
+        if (!DEV_MODE && (!requestPayload.structured_findings || requestPayload.structured_findings.length === 0)) {
+            const errorMsg = 'location_context_required: Structured findings not available. Please select location first, then pattern.';
+            console.error('[HARD RESET VIOLATION]', errorMsg);
+            console.error('[HARD RESET DEBUG] Full state:', {
+                selectedLocation: state.selectedLocation,
+                selectedPattern: state.selectedPattern,
+                locationContext: state.locationContext,
+                structuredFinding: state.structuredFinding,
+                structuredFindings: state.structuredFindings
+            });
+            throw new Error(errorMsg);
+        }
+
+        console.log('[LOCATION-FIRST] Request payload:', JSON.stringify(requestPayload, null, 2));
 
         // Add registry state if available
         if (state.registryState) {
@@ -227,6 +559,21 @@ async function analyzeFindings() {
             requestPayload.location_response = state.locationResponse;
             // Clear location response after sending
             state.locationResponse = null;
+        }
+
+        // CRITICAL: Log REQUEST BODY before sending to API
+        console.log('\n' + '='*100);
+        console.log('REQUEST BODY SENT TO API:');
+        console.log('='*100);
+        console.log(JSON.stringify(requestPayload, null, 2));
+        console.log('='*100 + '\n');
+
+        // Check what we're actually sending
+        if (!requestPayload.structured_findings || requestPayload.structured_findings.length === 0) {
+            console.error('[CRITICAL] structured_findings is MISSING or EMPTY in request body!');
+            console.error('This will cause API to reject the request with 400 error');
+        } else {
+            console.log(`[SUCCESS] structured_findings present: ${requestPayload.structured_findings.length} finding(s)`);
         }
 
         const response = await fetch(`${API_BASE_URL}/analyze`, {
@@ -251,6 +598,16 @@ async function analyzeFindings() {
         if (data.location_state) {
             state.locationState = data.location_state;
         }
+
+        // DEBUG: Log structured finding from response
+        console.log('\n========== BACKEND RESPONSE: DEBUG INFO ==========');
+        if (data.debug_structured_finding) {
+            console.log('✓ Structured findings received by backend:');
+            console.log(JSON.stringify(data.debug_structured_finding, null, 2));
+        } else {
+            console.log('⚠ No debug_structured_finding in response');
+        }
+        console.log('==================================================\n');
 
         console.log('=== API RESPONSE ===');
         console.log('Full Response:', data);
@@ -659,13 +1016,54 @@ function attachAnswerButtonListeners() {
                 return;
             }
 
-            // Handle non-location answers (original logic)
+            // DEBUG: Log state before answer
+            console.log('\n[ANSWER HANDLER] ========== BEFORE ANSWER ==========');
+            console.log(`selectedFindings (${state.selectedFindings.size}):`, Array.from(state.selectedFindings).sort());
+            console.log(`Answer: ${answerValue} (type: ${answerType})`);
+
+            // Handle non-location answers
             if (answerType === 'positive') {
                 state.selectedFindings.add(answerValue);
+                console.log(`  Added positive: ${answerValue}`);
             } else if (answerType === 'negative') {
+                // CRITICAL FIX: When negative answer, remove positive feature and characteristics
+                // Example: "no_reticulation" means remove "reticulation" and all "reticulation_*"
+
+                // Extract parent feature name from negative value
+                // "no_reticulation" → "reticulation"
+                const parentFeature = answerValue.startsWith('no_')
+                    ? answerValue.substring(3)  // Remove "no_" prefix
+                    : answerValue;
+
+                console.log(`  Negative answer detected. Parent feature: ${parentFeature}`);
+
+                // Remove positive feature
+                if (state.selectedFindings.has(parentFeature)) {
+                    state.selectedFindings.delete(parentFeature);
+                    console.log(`    Removed positive: ${parentFeature}`);
+                }
+
+                // Remove all characteristics of this feature
+                // e.g., if parent is "reticulation", remove:
+                // "reticulation_mild", "reticulation_moderate", "reticulation_severe", etc.
+                const findingsToRemove = [];
+                for (const finding of state.selectedFindings) {
+                    if (finding.startsWith(parentFeature + '_')) {
+                        findingsToRemove.push(finding);
+                    }
+                }
+                findingsToRemove.forEach(f => {
+                    state.selectedFindings.delete(f);
+                    console.log(`    Removed characteristic: ${f}`);
+                });
+
+                // Add the negative finding
                 state.selectedFindings.add(answerValue);
+                console.log(`  Added negative: ${answerValue}`);
+
             } else if (answerType === 'uncertain') {
                 state.selectedFindings.add(answerValue);
+                console.log(`  Added uncertain: ${answerValue}`);
             } else if (answerType === 'characteristic') {
                 // For characteristic answers, only add the answer value (characteristic feature)
                 // Do NOT add target_feature - those are internal question IDs only
@@ -681,6 +1079,11 @@ function attachAnswerButtonListeners() {
                 console.warn(`Unknown answer type: ${answerType}`);
                 return;
             }
+
+            // DEBUG: Log state after answer
+            console.log('[ANSWER HANDLER] ========== AFTER ANSWER ==========');
+            console.log(`selectedFindings (${state.selectedFindings.size}):`, Array.from(state.selectedFindings).sort());
+            console.log('=============================================\n');
 
             updateFindingsLog();
 
@@ -761,6 +1164,20 @@ function escapeHtml(text) {
 // ===================================
 
 function init() {
+    console.log('[INITIALIZATION] Starting app initialization...');
+
+    // Query buttons NOW that DOM is ready
+    quickStartBtns = document.querySelectorAll('.quick-start-btn');
+    patternOptionBtns = document.querySelectorAll('.pattern-option-btn');
+
+    console.log(`[INITIALIZATION] Found ${quickStartBtns.length} quick-start buttons`);
+    console.log(`[INITIALIZATION] Found ${patternOptionBtns.length} pattern option buttons`);
+
+    // Set up button handlers
+    setupQuickStartButtonHandlers();
+    setupPatternButtonHandlers();
+    setupDistributionButtonHandlers();  // NEW: Setup distribution selection handlers
+
     initializeTheme();
     updateFindingsLog();
     clearResults();

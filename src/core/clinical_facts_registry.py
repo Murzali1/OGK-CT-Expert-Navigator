@@ -64,8 +64,12 @@ class ClinicalFactsRegistry:
         'architectural_distortion': 'architectural_distortion',
         'emphysema': 'emphysema',
         'nodules': 'nodules',
+        'cavity': 'cavitation',  # Variant name for cavitation
         'cavitation': 'cavitation',
+        'halo_sign': 'halo_sign',
         'pleural_effusion': 'pleural_effusion',
+        'air_bronchogram': 'air_bronchogram',
+        'tree_in_bud': 'tree_in_bud',
 
         # Characteristic findings (from reticulation workflow)
         'reticulation_with_traction': 'traction_bronchiectasis',
@@ -98,7 +102,28 @@ class ClinicalFactsRegistry:
         'no_consolidation': 'consolidation',
         'no_emphysema': 'emphysema',
         'no_cavitation': 'cavitation',
+        'no_cavity': 'cavitation',
+        'no_halo_sign': 'halo_sign',
         'no_pleural_effusion': 'pleural_effusion',
+        'no_air_bronchogram': 'air_bronchogram',
+        'no_tree_in_bud': 'tree_in_bud',
+        'no_nodules': 'nodules',
+
+        # Derived location features (from LocationEvidenceAdapter)
+        'bilateral_process': 'bilateral_process',
+        'unilateral_process': 'unilateral_process',
+        'focal_process': 'focal_process',
+        'patchy_process': 'patchy_process',
+        'diffuse_process': 'diffuse_process',
+        'symmetric_distribution': 'symmetric_distribution',
+        'asymmetric_distribution': 'asymmetric_distribution',
+        'basal_predominance': 'basal_predominance',
+        'upper_predominance': 'upper_predominance',
+        'diffuse_distribution': 'diffuse_distribution',
+        'subpleural_distribution': 'subpleural_distribution',
+        'central_distribution': 'central_distribution',
+        'peribronchovascular_distribution': 'peribronchovascular_distribution',
+        'centrilobular_distribution': 'centrilobular_distribution',
     }
 
     def __init__(self):
@@ -190,6 +215,19 @@ class ClinicalFactsRegistry:
     def __repr__(self) -> str:
         """Debug representation."""
         return f"ClinicalFactsRegistry({len(self.facts)} facts)"
+
+    def get_registered_findings(self) -> Set[str]:
+        """Return set of all registered findings (concept names).
+
+        Includes:
+        - User-provided findings (ground_glass, reticulation, etc.)
+        - Derived location findings (upper_predominance, etc.)
+        - Characteristics (consolidated_severity, etc.)
+
+        Returns:
+            Set of all concept names in registry
+        """
+        return set(self.facts.keys())
 
     def debug_print(self) -> str:
         """Return detailed debug info."""

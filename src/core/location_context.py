@@ -84,6 +84,31 @@ class LocationState:
 
     answered_fields: Set[str] = field(default_factory=set)
     location_context: LocationContext = field(default_factory=LocationContext)
+    _is_complete_override: Optional[bool] = field(default=None, init=False)  # For testing override
+
+    @property
+    def is_complete(self) -> bool:
+        """Return True only when all required location fields answered.
+
+        Supports both:
+        - Computed: Checks if all required fields are answered
+        - Override: For testing, can be set directly
+        """
+        # If explicitly set (for testing), use that value
+        if self._is_complete_override is not None:
+            return self._is_complete_override
+
+        # Otherwise compute from answered fields
+        if not self.location_context:
+            return False
+
+        required = {"laterality", "cranio_caudal", "axial_distribution", "extent", "symmetry"}
+        return required.issubset(self.answered_fields)
+
+    @is_complete.setter
+    def is_complete(self, value: bool) -> None:
+        """Allow tests to set is_complete directly."""
+        self._is_complete_override = value
 
     def get_next_question_field(self) -> Optional[str]:
         """Get the next unanswered location field in priority order."""

@@ -151,15 +151,21 @@ class DiagnosticSufficiencyEngine:
     Использует профили sufficiency для каждого диагноза и текущие находки.
     """
 
-    def __init__(self):
-        """Инициализация с профилями достаточности."""
+    def __init__(self, registry=None):
+        """Инициализация с профилями достаточности.
+
+        Args:
+            registry: Optional ClinicalFactsRegistry for checking derived features
+        """
         self.profiles = SUFFICIENCY_PROFILES
+        self.registry = registry
 
     def evaluate_sufficiency(
         self,
         findings: Set[str],
         leading_diagnosis: str,
         alternatives: List[str],
+        registry=None,
     ) -> Dict:
         """
         Оценить достаточность диагностических данных.
@@ -168,6 +174,7 @@ class DiagnosticSufficiencyEngine:
             findings: Set of all findings gathered
             leading_diagnosis: Primary diagnosis candidate
             alternatives: Alternative diagnoses
+            registry: Optional ClinicalFactsRegistry for checking registered facts (including derived features)
 
         Returns:
         {
@@ -182,6 +189,12 @@ class DiagnosticSufficiencyEngine:
             'reason': str
         }
         """
+
+        # Early sufficiency rule for UIP pattern (only if UIP is the leading diagnosis)
+        if leading_diagnosis == "probable_uip":
+            uip_early = self._check_uip_early_sufficiency(findings, registry)
+            if uip_early:
+                return uip_early
 
         if leading_diagnosis not in self.profiles:
             return {
@@ -238,6 +251,68 @@ class DiagnosticSufficiencyEngine:
             "confidence_score": round(confidence, 2),
             "reason": reason,
         }
+
+    def _check_uip_early_sufficiency(self, findings: Set[str], registry=None) -> Optional[Dict]:
+        """
+        Check if UIP minimum sufficient set is present (early termination rule).
+
+        UIP pattern is mathematically secured when:
+        - honeycombing (pathognomonic for UIP) in findings
+        - traction_bronchiectasis (pathognomonic for UIP) in findings
+        - basal_predominance (location-derived from location context) in registry
+        - subpleural_distribution (location-derived from location context) in registry
+        - bilateral_distribution OR symmetric_distribution (location-derived from location context) in registry
+
+        This is NOT a partial diagnosis — with these findings, UIP is the only viable diagnosis.
+
+        Args:
+            findings: Raw findings from user
+            registry: ClinicalFactsRegistry containing registered facts (including derived location features)
+
+        Returns:
+            Dict with sufficiency result if UIP minimum set detected, None otherwise
+        """
+        # Check architectural findings (must be explicitly stated)
+        architectural_findings = {"honeycombing", "traction_bronchiectasis"}
+        if not architectural_findings.issubset(findings):
+            return None
+
+        # Check location-derived features in registry (if registry provided)
+        if registry:
+            location_features_required = {
+                "basal_predominance",
+                "subpleural_distribution",
+            }
+            location_discriminators = {"bilateral_distribution", "symmetric_distribution"}
+
+            # Get all known facts from registry
+            known_facts = registry.get_known_facts()
+            known_concepts = set(known_facts.keys())
+
+            # Check if all required location features are registered
+            if not location_features_required.issubset(known_concepts):
+                return None
+
+            # Check if at least one location discriminator is registered
+            if not any(disc in known_concepts for disc in location_discriminators):
+                return None
+
+            # UIP early sufficiency detected
+            return {
+                "sufficient": True,
+                "leading_diagnosis": "probable_uip",
+                "confidence_level": "high",
+                "required_features_met": list(architectural_findings),
+                "required_features_missing": [],
+                "strong_support_count": 0,
+                "critical_exclusions_violated": [],
+                "missing_high_value_features": [],
+                "confidence_score": 0.95,
+                "reason": "✓ UIP pattern mathematically secured: honeycombing + traction + basal + subpleural + (bilateral|symmetric)",
+            }
+
+        # If no registry provided, can't check derived features
+        return None
 
     def _check_required_features(
         self, findings: Set[str], profile: DiagnosticSufficiencyProfile

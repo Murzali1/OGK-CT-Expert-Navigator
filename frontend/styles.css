@@ -987,3 +987,250 @@ body {
         font-size: 12px;
     }
 }
+
+/* ===================================
+   Location-First Workflow
+   =================================== */
+
+.workflow-panel {
+    width: 28%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+}
+
+.workflow-panel > h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.lung-map-section {
+    margin-bottom: 16px;
+}
+
+.lung-map-container {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lung-map-svg {
+    width: 100% !important;
+    height: auto !important;
+}
+
+.lung-zone {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+/* Location Chip */
+.location-chip-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.location-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 8px;
+}
+
+#locationChipText {
+    flex: 1;
+}
+
+.change-location-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    transition: opacity 0.2s ease;
+}
+
+.change-location-btn:hover {
+    opacity: 0.8;
+}
+
+/* Pattern Selection */
+.pattern-selection-section {
+    margin-bottom: 16px;
+}
+
+.pattern-selection-section > h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.pattern-selection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.pattern-option-btn {
+    padding: 8px 10px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pattern-option-btn:hover {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.pattern-option-btn.selected {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+}
+
+/* Distribution Selection Section (NEW) */
+.distribution-selection-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.distribution-selection-section > h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.distribution-description {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.distribution-selection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.distribution-option-btn {
+    padding: 8px 10px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.distribution-option-btn:hover {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.distribution-option-btn.selected {
+    background-color: var(--success);
+    color: #ffffff;
+    border-color: var(--success);
+}
+
+/* Dev/Debug Mode */
+.dev-only {
+    opacity: 0.6;
+    border: 1px dashed var(--border-color);
+}
+
+/* Workflow Actions */
+.workflow-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.workflow-actions button {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--error);
+    color: #ffffff;
+    border-color: var(--error);
+}
+
+.debug-btn:hover {
+    background-color: var(--warning);
+    color: #ffffff;
+    border-color: var(--warning);
+}
+
+.generate-report-btn {
+    flex: 0;
+    padding: 8px 12px;
+}
+
+.generate-report-btn:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+}
+
+/* Results Panel Adjustment */
+.results-panel {
+    flex: 1;
+    gap: 12px;
+}

@@ -78,9 +78,21 @@ class LocationStateModel(BaseModel):
     location_context: LocationContextModel = Field(default_factory=LocationContextModel)
 
 
+class StructuredFinding(BaseModel):
+    """Structured finding with embedded location context (new workflow)."""
+    id: Optional[str] = Field(None, description="Unique ID for this finding (from frontend)")
+    region_id: Optional[str] = Field(None, description="Lung region ID selected on map (e.g., 'left_upper')")
+    pattern: str = Field(..., description="Pattern/finding ID (e.g., 'ground_glass')")
+    location_context: LocationContextModel = Field(..., description="Location context for this finding")
+    derived_location_features: List[str] = Field(default_factory=list, description="Features derived from location")
+    characteristics: Dict[str, Any] = Field(default_factory=dict, description="Pattern characteristics")
+    source: Optional[str] = Field("map_click", description="Source of finding (map_click, user_input, etc)")
+
+
 class AnalysisRequest(BaseModel):
     """Request for diagnostic analysis."""
-    findings: List[str] = Field(..., description="List of confirmed finding IDs")
+    findings: List[str] = Field(..., description="List of confirmed finding IDs (legacy)")
+    structured_findings: Optional[List[StructuredFinding]] = Field(None, description="Structured findings with location context (new)")
     registry_state: Optional[Dict[str, Dict]] = Field(None, description="Serialized Clinical Facts Registry for multi-step analysis")
     location_state: Optional[LocationStateModel] = Field(None, description="Serialized Location State for multi-step analysis")
     location_response: Optional[Dict[str, Any]] = Field(None, description="User's response to location question")
@@ -92,6 +104,7 @@ class AnalysisRequest(BaseModel):
                 "traction_bronchiectasis",
                 "honeycombing"
             ],
+            "structured_findings": None,
             "registry_state": None,
             "location_state": None,
             "location_response": None
@@ -156,6 +169,27 @@ class DiagnosticLock(BaseModel):
     closest_competitor: Optional[str] = Field(None, description="Diagnosis closest to leader")
 
 
+class DebugState(BaseModel):
+    """Temporary debug state for tracing location-derived features."""
+    raw_findings: List[str] = Field(default_factory=list, description="Current confirmed findings")
+    location_context: Dict[str, Any] = Field(default_factory=dict, description="Answered location context")
+    derived_location_features: List[str] = Field(default_factory=list, description="Features derived from location by LocationEvidenceAdapter")
+    known_facts: Dict[str, str] = Field(default_factory=dict, description="Clinical facts registered in ClinicalFactsRegistry")
+    evidence_scores: Dict[str, float] = Field(default_factory=dict, description="Current evidence scores from DiagnosticEvidenceEngine")
+    primary_candidate: Optional[str] = Field(None, description="Leading diagnosis after evidence scoring")
+    next_question_target: Optional[str] = Field(None, description="Next question's target feature")
+
+
+class DebugStructuredFinding(BaseModel):
+    """Debug info for structured findings received from frontend."""
+    selected_pattern: Optional[str] = Field(None, description="Pattern selected by user")
+    selected_region: Optional[str] = Field(None, description="Lung region selected on map")
+    selected_location_context: Optional[Dict[str, Any]] = Field(None, description="Location context derived from region")
+    structured_finding_created: Optional[Dict[str, Any]] = Field(None, description="Structured finding object created on frontend")
+    derived_location_features: List[str] = Field(default_factory=list, description="Location-derived features (14 total)")
+    backend_received_structured_findings: List[Dict[str, Any]] = Field(default_factory=list, description="Structured findings received by backend")
+
+
 class AnalysisResponse(BaseModel):
     """Complete diagnostic analysis response."""
     next_question: NextQuestion
@@ -166,6 +200,8 @@ class AnalysisResponse(BaseModel):
     registry_state: Optional[RegistryState] = Field(None, description="Current registry state for session persistence")
     location_state: Optional[LocationStateModel] = Field(None, description="Current location state for session persistence")
     diagnostic_lock: Optional[DiagnosticLock] = Field(None, description="Early termination lock status")
+    debug_state: Optional[DebugState] = Field(None, description="[TEMPORARY] Debug trace of location-derived features")
+    debug_structured_finding: Optional[DebugStructuredFinding] = Field(None, description="[TEMPORARY] Debug trace of location-first structured finding workflow")
 
 
 # ============================================================================
@@ -225,17 +261,61 @@ async def analyze(request: AnalysisRequest):
 
     Maintains Clinical Facts Registry across requests to prevent duplicate questions.
     """
-    # Validate input before try block
-    if not request.findings:
+    # CRITICAL DEBUG: Request parsing check
+    print("\n" + "="*100)
+    print("BACKEND: REQUEST PARSING DEBUG")
+    print("="*100)
+    print(f"request type: {type(request)}")
+    print(f"request.dict() keys: {list(request.dict().keys())}")
+    print(f"request.structured_findings: {request.structured_findings}")
+    print(f"request.structured_findings type: {type(request.structured_findings)}")
+    print(f"request.structured_findings length: {len(request.structured_findings) if request.structured_findings else 0}")
+    if request.structured_findings and len(request.structured_findings) > 0:
+        sf = request.structured_findings[0]
+        print(f"First structured_finding: {sf}")
+        print(f"  - pattern: {sf.pattern}")
+        print(f"  - region_id: {getattr(sf, 'region_id', 'MISSING')}")
+        print(f"  - location_context: {sf.location_context}")
+    print("="*100 + "\n")
+
+    # HARD RESET: MANDATORY structured_findings validation
+    print("\n" + "="*100)
+    print("BACKEND: LOCATION-FIRST WORKFLOW STRICT VALIDATION")
+    print("="*100)
+    print(f"Structured findings present: {request.structured_findings is not None and len(request.structured_findings) > 0}")
+    print(f"Structured findings value: {request.structured_findings}")
+    print(f"Legacy findings present: {request.findings is not None and len(request.findings) > 0}")
+    print(f"Legacy findings value: {request.findings}")
+    print("="*100 + "\n")
+
+    # HARD RESET: NO FALLBACK - structured_findings is REQUIRED
+    # Do NOT silently convert legacy findings
+    if not request.structured_findings or len(request.structured_findings) == 0:
+        print("[HARD RESET FAILURE] No structured_findings provided - REJECTING REQUEST")
         raise HTTPException(
             status_code=400,
-            detail="findings list cannot be empty"
+            detail="location_context_required: Structured findings with location context are mandatory. Frontend must send location-first request."
         )
 
     try:
+        # DEBUG: Log incoming request
+        print("\n" + "="*100)
+        print("BACKEND: LOCATION-FIRST REQUEST PROCESSING")
+        print("="*100)
+        print(f"Structured findings count: {len(request.structured_findings)}")
+        for i, sf in enumerate(request.structured_findings):
+            print(f"\nStructured Finding {i}:")
+            print(f"  pattern: {sf.pattern}")
+            print(f"  location_context: {sf.location_context}")
+            print(f"  source: {getattr(sf, 'source', 'unknown')}")
+            print(f"  derived_location_features: {len(sf.derived_location_features) if sf.derived_location_features else 0} features")
+        print("="*100 + "\n")
 
-        # Convert list to set
-        findings_set = set(request.findings)
+        # HARD RESET: Use structured_findings as PRIMARY source of truth
+        # Legacy findings array is IGNORED when structured_findings exists
+        findings_set = set()
+        for sf in request.structured_findings:
+            findings_set.add(sf.pattern)
 
         # Initialize or restore Clinical Facts Registry
         registry = ClinicalFactsRegistry()
@@ -253,7 +333,89 @@ async def analyze(request: AnalysisRequest):
 
         # Initialize or restore Location State
         location_state = LocationState()
-        if request.location_state:
+
+        # NEW: Process structured findings (location-first workflow)
+        # If structured findings provided, extract findings and populate location context
+        if request.structured_findings:
+            print("[STRUCTURED FINDINGS PROCESSING] Processing structured findings as PRIMARY source")
+
+            try:
+                # CRITICAL: Import LocationEvidenceAdapter to derive location features
+                print("[STRUCTURED FINDINGS PROCESSING] Importing LocationEvidenceAdapter...")
+                from src.core.location_evidence_adapter import LocationEvidenceAdapter
+                adapter = LocationEvidenceAdapter()
+                print("[STRUCTURED FINDINGS PROCESSING] LocationEvidenceAdapter imported successfully")
+
+                for i, struct_finding in enumerate(request.structured_findings):
+                    print(f"[STRUCTURED FINDINGS PROCESSING] Processing finding {i}...")
+
+                    # Add pattern to findings
+                    findings_set.add(struct_finding.pattern)
+                    print(f"  Finding {i}: pattern={struct_finding.pattern}")
+
+                    # Pre-populate location_state from structured finding
+                    location_ctx = struct_finding.location_context
+                    print(f"  Creating LocationContext from location_ctx...")
+                    location_state.location_context = LocationContext(
+                        laterality=location_ctx.laterality,
+                        cranio_caudal=location_ctx.cranio_caudal,
+                        axial_distribution=location_ctx.axial_distribution,
+                        extent=location_ctx.extent,
+                        symmetry=location_ctx.symmetry,
+                        source="structured_finding"
+                    )
+                    print(f"  LocationContext created")
+
+                    # Mark all location fields as answered
+                    location_state.answered_fields = {
+                        "laterality", "cranio_caudal", "axial_distribution", "extent", "symmetry"
+                    }
+                    print(f"    Location context populated: laterality={location_ctx.laterality}, cranio_caudal={location_ctx.cranio_caudal}")
+
+                    # CRITICAL: Derive location features from location context
+                    print(f"  Deriving location features...")
+                    derived_features = adapter.convert_to_evidence_findings(location_ctx.dict() if hasattr(location_ctx, 'dict') else location_ctx)
+                    print(f"    Derived location features: {derived_features}")
+
+                    # Add derived features to findings_set (PRIMARY PIPELINE)
+                    if derived_features:
+                        for feature in derived_features:
+                            findings_set.add(feature)
+                            print(f"      Added to findings_set: {feature}")
+
+                            # Also register in ClinicalFactsRegistry so they're marked as known facts
+                            from src.core.clinical_facts_registry import ClinicalFact, FactStatus
+                            fact = ClinicalFact(
+                                concept_name=feature,
+                                status=FactStatus.PRESENT,
+                                severity=None,
+                                source="location_evidence"
+                            )
+                            registry.facts[feature] = fact
+
+                print(f"[STRUCTURED FINDINGS PROCESSING] ✓ Final findings_set ({len(findings_set)} items): {findings_set}")
+
+                # Import legacy findings array (for backward compatibility and multi-finding support)
+                if request.findings:
+                    print(f"[STRUCTURED FINDINGS PROCESSING] Importing legacy findings array ({len(request.findings)} items)")
+                    for legacy_finding in request.findings:
+                        if not legacy_finding.startswith("location_"):
+                            findings_set.add(legacy_finding)
+                            print(f"  Added legacy finding: {legacy_finding}")
+
+            except Exception as e:
+                import traceback
+                print("\n" + "="*100)
+                print("STRUCTURED FINDINGS PROCESSING ERROR")
+                print("="*100)
+                print(f"Exception: {repr(e)}")
+                print(f"Exception type: {type(e)}")
+                traceback.print_exc()
+                print("="*100 + "\n")
+                raise
+
+        # Otherwise, restore from request.location_state if provided
+        elif request.location_state:
             # Restore location state from previous request
             location_context_data = request.location_state.location_context
             location_state.location_context = LocationContext(
@@ -292,6 +454,14 @@ async def analyze(request: AnalysisRequest):
                 location_state.answered_fields.add(location_field)
 
         # Execute workflow with registry and location_state
+        print("\n" + "="*100)
+        print("BACKEND: EXECUTING WORKFLOW WITH COMBINED FINDINGS")
+        print("="*100)
+        print(f"findings_set ({len(findings_set)} items): {sorted(findings_set)}")
+        print(f"registry facts ({len(registry.facts)} items): {sorted(registry.facts.keys())[:10]}...")
+        print(f"location_state complete: {location_state.is_location_complete()}")
+        print("="*100 + "\n")
+
         workflow_result = workflow_engine.execute_workflow(findings_set, registry=registry, location_state=location_state)
 
         # Validate output
@@ -344,6 +514,195 @@ async def analyze(request: AnalysisRequest):
         # Build response
         allowed_answers = next_question_dict.get("allowed_answers", [])
 
+        # [TEMPORARY DEBUG] Build debug_state showing location-derived features
+        debug_state_dict = None
+        try:
+            # Extract evidence scores
+            evidence_scores = {}
+            evidence_list = differential_dict.get("evidence_scores_list", [])
+            for score_obj in evidence_list:
+                if hasattr(score_obj, "diagnosis") and hasattr(score_obj, "score"):
+                    evidence_scores[score_obj.diagnosis] = score_obj.score
+                elif isinstance(score_obj, dict):
+                    evidence_scores[score_obj.get("diagnosis")] = score_obj.get("score", 0.0)
+
+            # Extract location context (only answered fields)
+            location_context_debug = {}
+            if location_state and location_state.location_context:
+                ctx = location_state.location_context
+                if ctx.laterality:
+                    location_context_debug["laterality"] = ctx.laterality
+                if ctx.cranio_caudal:
+                    location_context_debug["cranio_caudal"] = ctx.cranio_caudal
+                if ctx.axial_distribution:
+                    location_context_debug["axial_distribution"] = ctx.axial_distribution
+                if ctx.extent:
+                    location_context_debug["extent"] = ctx.extent
+                if ctx.symmetry:
+                    location_context_debug["symmetry"] = ctx.symmetry
+
+            # Extract known facts from registry
+            known_facts_debug = {}
+            if registry and registry.facts:
+                for concept_name, fact in registry.facts.items():
+                    known_facts_debug[concept_name] = fact.status.value if hasattr(fact.status, "value") else str(fact.status)
+
+            debug_state_dict = {
+                "raw_findings": sorted(list(findings_set)),
+                "location_context": location_context_debug,
+                "derived_location_features": list(known_facts_debug.keys())[:20],  # Top 20 derived features
+                "known_facts": known_facts_debug,
+                "evidence_scores": evidence_scores,
+                "primary_candidate": differential_dict.get("primary_candidate"),
+                "next_question_target": next_question_dict.get("target_feature")
+            }
+        except Exception as e:
+            # Debug state is optional, don't fail if it can't be built
+            import traceback
+            print(f"[DEBUG] Error building debug_state: {e}")
+            traceback.print_exc()
+            debug_state_dict = None
+
+        # DEBUG: Build structured finding debug info
+        debug_structured_finding_dict = {}
+
+        # CRITICAL: Store reference to structured findings IMMEDIATELY
+        structured_findings_list = request.structured_findings or []
+        print(f"[DEBUG_SECTION] Captured structured_findings_list: {len(structured_findings_list)} findings")
+
+        try:
+            # Extract active structured finding (last one in the list)
+            active_structured_finding = None
+            if structured_findings_list and len(structured_findings_list) > 0:
+                active_structured_finding = structured_findings_list[-1]
+                print(f"[DEBUG_SECTION] Active finding: {active_structured_finding.pattern}")
+
+            # FIRST: Derive location features from location context
+            # This will be used to populate all three places in the debug output
+            derived_features_dict = {}  # Map structured finding to its derived features
+
+            if structured_findings_list:
+                print(f"[DEBUG_SECTION] Processing {len(structured_findings_list)} structured findings for derivation")
+                try:
+                    from src.core.location_evidence_adapter import LocationEvidenceAdapter
+                    adapter = LocationEvidenceAdapter()
+                    print(f"[DEBUG_SECTION] LocationEvidenceAdapter imported successfully")
+                except Exception as import_err:
+                    print(f"[DEBUG_SECTION] ERROR importing LocationEvidenceAdapter: {import_err}")
+                    adapter = None
+
+                for i, sf in enumerate(structured_findings_list):
+                    try:
+                        # Derive features from location context if not provided
+                        if sf.derived_location_features and len(sf.derived_location_features) > 0:
+                            # Frontend provided derived features
+                            derived_features_dict[i] = list(sf.derived_location_features)
+                        else:
+                            # Backend derives from location context
+                            try:
+                                if adapter:
+                                    derived_features = adapter.convert_to_evidence_findings(sf.location_context.dict() if hasattr(sf.location_context, 'dict') else sf.location_context)
+                                    derived_features_dict[i] = list(derived_features) if derived_features else []
+                                    print(f"[DEBUG_SECTION] Finding {i}: derived {len(derived_features_dict[i])} features")
+                                else:
+                                    print(f"[DEBUG_SECTION] Finding {i}: adapter not available, using empty list")
+                                    derived_features_dict[i] = []
+                            except Exception as derive_err:
+                                print(f"[DEBUG_SECTION] Error deriving features for finding {i}: {derive_err}")
+                                import traceback
+                                traceback.print_exc()
+                                derived_features_dict[i] = []
+                    except Exception as e:
+                        print(f"[DEBUG_SECTION] Error processing structured finding {i}: {e}")
+                        import traceback
+                        traceback.print_exc()
+                        derived_features_dict[i] = []
+
+            # SECOND: Build backend_received_structured_findings array with derived features
+            debug_structured_finding_dict["backend_received_structured_findings"] = []
+            print(f"[DEBUG_SECTION] Building backend_received array from {len(structured_findings_list)} findings")
+            if structured_findings_list:
+                for i, sf in enumerate(structured_findings_list):
+                    try:
+                        location_ctx_dict = sf.location_context.dict() if sf.location_context else None
+                        # Use derived features if available
+                        features_for_this_finding = derived_features_dict.get(i, [])
+                        found_dict = {
+                            "pattern": sf.pattern,
+                            "location_context": location_ctx_dict,
+                            "derived_location_features": features_for_this_finding
+                        }
+                        debug_structured_finding_dict["backend_received_structured_findings"].append(found_dict)
+                        print(f"[DEBUG_SECTION] Added finding {i} to backend_received: pattern={sf.pattern}")
+                    except Exception as e:
+                        print(f"[DEBUG_SECTION] Error serializing structured finding {i}: {e}")
+                        import traceback
+                        traceback.print_exc()
+
+            # THIRD: If active finding exists, populate all debug fields with derived features
+            if active_structured_finding:
+                try:
+                    # Get derived features for the active finding
+                    active_index = len(structured_findings_list) - 1 if structured_findings_list else 0
+                    derived_features = derived_features_dict.get(active_index, [])
+                    print(f"[DEBUG_SECTION] Active finding index: {active_index}, derived features count: {len(derived_features)}")
+
+                    # selected_pattern
+                    debug_structured_finding_dict["selected_pattern"] = active_structured_finding.pattern
+
+                    # selected_region - Extract region_id from structured finding
+                    debug_structured_finding_dict["selected_region"] = getattr(active_structured_finding, "region_id", None)
+
+                    # selected_location_context
+                    if active_structured_finding.location_context:
+                        debug_structured_finding_dict["selected_location_context"] = active_structured_finding.location_context.dict()
+                    else:
+                        debug_structured_finding_dict["selected_location_context"] = None
+
+                    # structured_finding_created - Include all metadata WITH derived features
+                    structured_finding_dict = {
+                        "id": getattr(active_structured_finding, "id", None),
+                        "region_id": getattr(active_structured_finding, "region_id", None),
+                        "pattern": active_structured_finding.pattern,
+                        "derived_location_features": derived_features,  # Use derived features!
+                    }
+                    if active_structured_finding.location_context:
+                        structured_finding_dict["location_context"] = active_structured_finding.location_context.dict()
+                    if active_structured_finding.characteristics:
+                        structured_finding_dict["characteristics"] = active_structured_finding.characteristics
+                    structured_finding_dict["source"] = getattr(active_structured_finding, "source", "map_click")
+                    debug_structured_finding_dict["structured_finding_created"] = structured_finding_dict
+
+                    # derived_location_features - Final list for debug
+                    debug_structured_finding_dict["derived_location_features"] = derived_features
+                    print(f"[DEBUG_SECTION] Populated all debug fields. selected_pattern={debug_structured_finding_dict.get('selected_pattern')}")
+
+                except Exception as e:
+                    print(f"[DEBUG_SECTION] Error populating debug fields from active finding: {e}")
+                    import traceback
+                    traceback.print_exc()
+
+            print("\n" + "="*100)
+            print("BACKEND: DEBUG STRUCTURED FINDING INFO")
+            print("="*100)
+            print(f"selected_pattern: {debug_structured_finding_dict.get('selected_pattern')}")
+            print(f"selected_region: {debug_structured_finding_dict.get('selected_region')}")
+            print(f"selected_location_context: {debug_structured_finding_dict.get('selected_location_context') is not None}")
+            print(f"structured_finding_created: {debug_structured_finding_dict.get('structured_finding_created') is not None}")
+            derived_count = len(debug_structured_finding_dict.get('derived_location_features', []))
+            print(f"derived_location_features count: {derived_count}")
+            if derived_count > 0:
+                print(f"  Features: {debug_structured_finding_dict.get('derived_location_features')}")
+            print(f"backend_received_structured_findings count: {len(debug_structured_finding_dict.get('backend_received_structured_findings', []))}")
+            print("="*100 + "\n")
+
+        except Exception as e:
+            import traceback
+            print(f"[DEBUG] Unexpected error in debug_structured_finding: {e}")
+            traceback.print_exc()
+            # Ensure debug_structured_finding_dict is at least an empty dict, not None
+            debug_structured_finding_dict = {}
+
         return {
             "next_question": {
                 "question": next_question_dict.get("question"),
@@ -392,7 +751,9 @@ async def analyze(request: AnalysisRequest):
                 "gap_to_leader": diagnostic_lock_dict.get("gap_to_leader"),
                 "reason": diagnostic_lock_dict.get("reason"),
                 "closest_competitor": diagnostic_lock_dict.get("closest_competitor")
-            } if diagnostic_lock_dict else None
+            } if diagnostic_lock_dict else None,
+            "debug_state": debug_state_dict,  # [TEMPORARY] Location-derived features trace
+            "debug_structured_finding": debug_structured_finding_dict  # [TEMPORARY] Location-first structured finding trace
         }
 
     except ValueError as e:

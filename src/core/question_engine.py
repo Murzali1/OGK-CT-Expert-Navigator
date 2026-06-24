@@ -93,15 +93,39 @@ class QuestionEngine:
         if not self.patterns:
             raise ValueError(f"No patterns loaded from {self.patterns_dir}")
 
+    def _is_question_already_answered_as_negative(
+        self,
+        target_feature: str,
+        current_findings: Set[str]
+    ) -> bool:
+        """Check if a question has already been answered as negative.
+
+        TASK 1: Universal rule to prevent re-asking answered questions.
+
+        Args:
+            target_feature: The feature to check (e.g., 'reticulation')
+            current_findings: Set of confirmed findings
+
+        Returns:
+            True if "no_<target_feature>" exists in findings, False otherwise
+        """
+        negative_finding = f"no_{target_feature}"
+        if negative_finding in current_findings:
+            return True
+        return False
+
     def select_next_question(
         self,
-        current_findings: Set[str],
+        current_findings: Set[str] = None,
         pattern_state: Dict = None,
         clinical_facts_registry: ClinicalFactsRegistry = None,
         differential: Dict = None,
         location_state: LocationState = None,
         evidence_scores: List = None,
-        syndrome_result: "SyndromeDetectionResult" = None
+        syndrome_result: "SyndromeDetectionResult" = None,
+        findings: Set[str] = None,  # Alternative parameter name for backward compatibility
+        findings_set: Set[str] = None,  # Original parameter name
+        answered_questions: Set[str] = None  # For test compatibility
     ) -> Dict[str, any]:
         """Select next question using NEW PRIORITY HIERARCHY.
 
@@ -118,10 +142,24 @@ class QuestionEngine:
             differential: Current differential diagnosis dict with candidates
             location_state: LocationState tracking location context answers
             evidence_scores: DiagnosticScore objects for lock evaluation
+            findings: Alternative parameter name for current_findings (keyword)
+            findings_set: Original parameter name for current_findings (positional)
 
         Returns:
             Dictionary with question details
         """
+        # Handle backward compatibility - accept multiple parameter names
+        if findings is not None:
+            current_findings = findings
+        elif findings_set is not None:
+            current_findings = findings_set
+        elif current_findings is None:
+            current_findings = set()
+
+        # Merge answered_questions into current_findings if provided (for test compatibility)
+        if answered_questions:
+            current_findings = current_findings.union(answered_questions)
+
         # Initialize pattern_state if needed
         if pattern_state is None:
             pattern_state = self._initialize_pattern_state(current_findings)
@@ -164,13 +202,24 @@ class QuestionEngine:
                 }
 
         # ========== TIER 1 (CRITICAL): LOCATION CONTEXT ==========
-        # MUST collect location information for any finding before asking about characteristics
-        # Only ask location questions if there are current findings
-        if current_findings:
-            if not location_state.is_location_complete():
-                location_q = self._select_location_question(location_state)
-                if location_q:
-                    return location_q
+        # HARD RESET: SKIP location questions if location came from structured_finding (map_click)
+        # Location questions are ONLY asked if location context was NOT pre-populated
+        skip_location_due_to_structured_finding = (
+            location_state and
+            location_state.location_context and
+            location_state.location_context.source == "structured_finding"
+        )
+
+        if skip_location_due_to_structured_finding:
+            print("[HARD RESET] Location questions skipped - structured finding source detected")
+        else:
+            # MUST collect location information for any finding before asking about characteristics
+            # Only ask location questions if there are current findings
+            if current_findings:
+                if not location_state.is_location_complete():
+                    location_q = self._select_location_question(location_state)
+                    if location_q:
+                        return location_q
 
         # ========== TIER 2: PATTERN CHARACTERISTICS ==========
         # Only after location is known, ask about pattern-specific characteristics
@@ -179,34 +228,45 @@ class QuestionEngine:
         if incomplete_patterns:
             # Focus on first incomplete pattern
             pattern_id = incomplete_patterns[0]
-            next_char = self._get_next_characteristic_question(
-                pattern_id,
-                pattern_state[pattern_id]
-            )
+            state = pattern_state[pattern_id]
 
-            if next_char:
-                # NEW Phase 5.6: Check if this question is allowed by active syndrome
-                target_feature = next_char["id"]
+            # Get next characteristic question using existing logic
+            char_question = self._get_next_characteristic_question(pattern_id, state)
+
+            if char_question:
+                # Extract question fields
+                q_id = char_question.get("id")
+                options = char_question.get("options", [])
+                question_text = char_question.get("question_ru", char_question.get("question", ""))
+                priority_val = char_question.get("priority", "high")
+
+                # Convert numeric priority to string if needed
+                if isinstance(priority_val, int):
+                    priority_val = ["low", "medium", "high", "critical"][min(priority_val - 1, 3)]
+
+                # Target feature is the pattern being characterized (not the question ID)
+                # This allows tracking which pattern's characteristics are being asked about
+                target_feature = pattern_id
+
+                # Check if allowed by syndrome
                 if not self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
-                    # Skip this question, not allowed by syndrome
                     print(f"[SYNDROME FILTER] Skipping characteristic question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
-                    # Mark as complete so we move to next
-                    pattern_state[pattern_id]["is_complete"] = True
+                    # Fall through to next section to continue searching
                 else:
-                    priority_val = next_char.get("priority", "high")
-                    # Ensure priority is a string (may be int from JSON)
-                    if isinstance(priority_val, int):
-                        priority_val = ["low", "medium", "high", "critical"][min(priority_val - 1, 3)]
-
                     return {
-                        "question": next_char.get("question_ru", next_char.get("question", "")),
-                        "target_feature": next_char["id"],
+                        "question": question_text,
+                        "target_feature": target_feature,
                         "type": "characteristic",
+                        "characteristic_question_id": q_id,  # Store the specific question ID for reference
                         "parent_pattern": pattern_id,
                         "reason": f"Characterizing {self._humanize_feature(pattern_id)}",
                         "priority": str(priority_val),
-                        "allowed_answers": self._format_characteristic_answers(next_char.get("options", []))
+                        "allowed_answers": self._format_characteristic_answers(options)
                     }
+
+            # If we get here: no more characteristics for this pattern
+            # (either all answered or pattern has no characteristics)
+            # Pattern is already marked complete by _get_next_characteristic_question
 
         # ========== TIER 2: HIGH-VALUE DISCRIMINATORS (NEW Phase 3) ==========
         # PRIORITY 2: Evidence-based discriminator selection
@@ -217,9 +277,15 @@ class QuestionEngine:
                 clinical_facts_registry
             )
             if high_value_q:
-                # NEW Phase 5.6: Check if allowed by syndrome
                 target_feature = high_value_q.get("target_feature")
-                if self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+
+                # TASK 1: Check if already answered as negative
+                if self._is_question_already_answered_as_negative(target_feature, current_findings):
+                    print(f"[SKIPPING QUESTION] target_feature = {target_feature}, reason = already answered as no_{target_feature}")
+                    # Skip this question, continue searching
+                    pass
+                # NEW Phase 5.6: Check if allowed by syndrome
+                elif self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
                     logger.info(f"Selected high-value discriminator: {target_feature} (DV={high_value_q.get('diagnostic_value', 0)})")
                     return high_value_q
                 else:
@@ -235,15 +301,48 @@ class QuestionEngine:
                 clinical_facts_registry
             )
             if discriminating_q:
-                # NEW Phase 5.6: Check if allowed by syndrome
                 target_feature = discriminating_q.get("target_feature")
-                if self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+
+                # TASK 1: Check if already answered as negative
+                if self._is_question_already_answered_as_negative(target_feature, current_findings):
+                    print(f"[SKIPPING QUESTION] target_feature = {target_feature}, reason = already answered as no_{target_feature}")
+                    # Skip this question, continue searching
+                    pass
+                # [CRITICAL DEBUG] Show why we ask or skip this question
+                elif self._should_ask_question(target_feature, clinical_facts_registry):
+                    self._print_known_findings_debug(current_findings, location_state, clinical_facts_registry, target_feature)
+
+                    if self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
+                        return discriminating_q
+                    else:
+                        print(f"[SYNDROME FILTER] Blocking discriminating question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
+                elif self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
                     return discriminating_q
                 else:
                     print(f"[SYNDROME FILTER] Blocking discriminating question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
 
         # PRIORITY 3b: Ask about new/related findings (pattern-based)
         unknown_findings = self._get_unknown_related_findings(current_findings)
+
+        if not unknown_findings:
+            return {
+                "question": "All patterns have been evaluated.",
+                "target_feature": None,
+                "type": "complete",
+                "reason": "Diagnostic evaluation complete",
+                "priority": "low",
+                "allowed_answers": []
+            }
+
+        # NEW: Location-based pre-filtering - before scoring, suppress incompatible patterns
+        # This ensures focal patterns prioritize appropriate questions early
+        if location_state and location_state.location_context:
+            if location_state.location_context.extent == "focal":
+                # Filter out diffuse patterns early
+                unknown_findings = self._pre_filter_by_focal_extent(unknown_findings)
+            elif location_state.location_context.extent == "diffuse":
+                # Filter out focal patterns early
+                unknown_findings = self._pre_filter_by_diffuse_extent(unknown_findings)
 
         if not unknown_findings:
             return {
@@ -265,6 +364,13 @@ class QuestionEngine:
 
         if valid_scored_findings:
             target_feature, score, reason = valid_scored_findings[0]
+
+            # [CRITICAL DEBUG] Show why we ask or skip this question
+            self._print_known_findings_debug(
+                current_findings, location_state, clinical_facts_registry,
+                target_feature,
+                skip_reason="Candidate from related findings"
+            )
 
             # NEW Phase 5.6: Check if allowed by syndrome
             if not self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
@@ -589,8 +695,17 @@ class QuestionEngine:
                             answered_findings.add(f'no_{base}')
 
         for finding_id in current_findings:
+            # Extract base pattern from finding (e.g., 'ground_glass_predominance' → 'ground_glass')
+            base_pattern = self._extract_base_pattern(finding_id)
+
+            # Check both the original finding_id and the extracted base pattern
+            pattern = None
             if finding_id in self.patterns:
                 pattern = self.patterns[finding_id]
+            elif base_pattern and base_pattern in self.patterns:
+                pattern = self.patterns[base_pattern]
+
+            if pattern:
                 related = set(pattern.get('related_findings', []))
 
                 # Filter by answered findings (base logic)
@@ -644,13 +759,23 @@ class QuestionEngine:
 
         Earlier position in related_findings = higher priority.
         Returns highest position score across all current patterns.
+        Handles both positive and negative findings (e.g., 'consolidation' and 'no_consolidation').
         """
         best_position_score = 0.0
 
         for current_id in current_findings:
+            # Extract base pattern name (handles no_X, uncertain_X formats)
+            base_pattern = self._extract_base_pattern(current_id)
+
+            # Check both the original ID and the extracted base pattern
+            pattern = None
             if current_id in self.patterns:
-                current_pattern = self.patterns[current_id]
-                related = current_pattern.get('related_findings', [])
+                pattern = self.patterns[current_id]
+            elif base_pattern and base_pattern in self.patterns:
+                pattern = self.patterns[base_pattern]
+
+            if pattern:
+                related = pattern.get('related_findings', [])
                 if finding_id in related:
                     position = related.index(finding_id)
                     # Convert position to score: first position = 10.0, second = 9.0, etc
@@ -1045,6 +1170,98 @@ class QuestionEngine:
 
         return answers
 
+    def _pre_filter_by_focal_extent(self, unknown_findings: Set[str]) -> Set[str]:
+        """Pre-filter unknown findings to suppress diffuse patterns when extent="focal".
+
+        This is applied BEFORE scoring to ensure focal patterns prioritize appropriately.
+
+        Suppressed patterns (clearly diffuse, not compatible with focal findings):
+          - Diffuse: reticulation, honeycombing, traction_bronchiectasis, air_trapping, mosaic_attenuation
+          - Small-airway: tree_in_bud, centrilobular_nodules
+        """
+        # Suppress only clearly diffuse/non-focal patterns
+        diffuse_patterns = {
+            "reticulation", "honeycombing", "traction_bronchiectasis", "air_trapping",
+            "mosaic_attenuation", "tree_in_bud", "centrilobular_nodules"
+        }
+
+        # Return all findings except the clearly diffuse ones
+        return unknown_findings - diffuse_patterns
+
+    def _pre_filter_by_diffuse_extent(self, unknown_findings: Set[str]) -> Set[str]:
+        """Pre-filter unknown findings to suppress focal patterns when extent="diffuse".
+
+        This is applied BEFORE scoring to ensure diffuse patterns take priority.
+        Suppressed patterns: consolidation, cavity, air_bronchogram, nodule, halo, reverse_halo, mass, spiculation
+        """
+        focal_patterns = {
+            "consolidation", "cavity", "air_bronchogram", "nodule", "halo", "reverse_halo",
+            "mass", "spiculation"
+        }
+        return unknown_findings - focal_patterns
+
+    def _filter_by_focal_extent(self, scored_findings: List[tuple]) -> List[tuple]:
+        """Filter findings to prioritize focal-specific patterns when extent="focal".
+
+        Core focal patterns: consolidation, cavity, air_bronchogram, nodule, halo, reverse_halo, mass, spiculation
+        Secondary (complication patterns): pleural_effusion, pleural_thickening
+        Diffuse patterns: reticulation, honeycombing, traction_bronchiectasis, air_trapping, mosaic_attenuation
+
+        Strategy: When extent="focal", prioritize focal patterns first, suppress diffuse.
+        """
+        core_focal_patterns = {
+            "consolidation", "cavity", "air_bronchogram", "nodule", "halo", "reverse_halo",
+            "mass", "spiculation"
+        }
+        diffuse_patterns = {
+            "reticulation", "honeycombing", "traction_bronchiectasis", "air_trapping",
+            "mosaic_attenuation", "tree_in_bud", "centrilobular_nodules"
+        }
+
+        focal_findings = []
+        secondary_findings = []
+
+        for feature, score, reason in scored_findings:
+            if feature in core_focal_patterns:
+                focal_findings.append((feature, score, reason))
+            elif feature not in diffuse_patterns:
+                # These are secondary patterns (pleural_effusion, etc.) - ask after core focal
+                secondary_findings.append((feature, score, reason))
+            # else: suppress diffuse patterns when extent=focal
+
+        # Return core focal findings first, then secondary patterns
+        return focal_findings + secondary_findings
+
+    def _filter_by_diffuse_extent(self, scored_findings: List[tuple]) -> List[tuple]:
+        """Filter findings to prioritize diffuse patterns when extent="diffuse".
+
+        Focal patterns: consolidation, cavity, air_bronchogram, nodule, halo, reverse_halo, mass, spiculation
+        Diffuse patterns: reticulation, honeycombing, traction_bronchiectasis, air_trapping, mosaic_attenuation
+
+        Strategy: When extent="diffuse", suppress focal findings, prioritize diffuse patterns.
+        """
+        focal_patterns = {
+            "consolidation", "cavity", "air_bronchogram", "nodule", "halo", "reverse_halo",
+            "mass", "spiculation"
+        }
+        diffuse_patterns = {
+            "reticulation", "honeycombing", "traction_bronchiectasis", "air_trapping",
+            "mosaic_attenuation", "tree_in_bud", "centrilobular_nodules"
+        }
+
+        diffuse_findings = []
+        other_findings = []
+
+        for feature, score, reason in scored_findings:
+            if feature in diffuse_patterns:
+                diffuse_findings.append((feature, score, reason))
+            elif feature not in focal_patterns:
+                other_findings.append((feature, score, reason))
+            # else: suppress focal patterns when extent=diffuse
+
+        # Return diffuse findings first, then others
+        return diffuse_findings + other_findings
+
     def _is_question_allowed_by_syndrome(
         self,
         target_feature: str,
@@ -1072,3 +1289,65 @@ class QuestionEngine:
 
         # No restrictions
         return True
+
+    def _print_known_findings_debug(
+        self,
+        current_findings: Set[str],
+        location_state: "LocationState",
+        clinical_facts_registry: "ClinicalFactsRegistry",
+        candidate_target: str,
+        skip_reason: str = None
+    ) -> None:
+        """Print debug info about what findings are already known.
+
+        [CRITICAL DEBUG] Shows why QuestionEngine asks or skips questions.
+        """
+        from src.core.location_evidence_adapter import LocationEvidenceAdapter
+
+        # Get derived location features
+        derived_features = set()
+        if location_state and location_state.location_context:
+            adapter = LocationEvidenceAdapter()
+            location_dict = location_state.location_context.__dict__
+            derived_features = adapter.convert_to_evidence_findings(location_dict)
+
+        # Get already-known findings from registry
+        already_known = set()
+        if clinical_facts_registry and hasattr(clinical_facts_registry, 'facts'):
+            already_known = set(clinical_facts_registry.facts.keys())
+
+        # Determine if we're asking or skipping
+        is_known = candidate_target in already_known
+        skip_decision = "SKIP" if is_known else "ASK"
+
+        print("\n" + "="*80)
+        print("KNOWN FINDINGS DEBUG")
+        print("="*80)
+        print(f"\nraw_findings:\n  {sorted(list(current_findings))}")
+
+        if derived_features:
+            print(f"\nderived_location_features:\n  {sorted(list(derived_features))}")
+        else:
+            print(f"\nderived_location_features:\n  (none)")
+
+        if already_known:
+            print(f"\nalready_known_findings ({len(already_known)} total):")
+            for concept in sorted(list(already_known))[:15]:
+                print(f"  - {concept}")
+            if len(already_known) > 15:
+                print(f"  ... and {len(already_known) - 15} more")
+        else:
+            print(f"\nalready_known_findings:\n  (none)")
+
+        print(f"\ncandidate_question:\n  {candidate_target}")
+
+        print(f"\nskip_decision:\n  {skip_decision}")
+
+        if is_known:
+            print(f"\nreason:\n  ALREADY IN REGISTRY: {candidate_target} was registered as known fact")
+        elif skip_reason:
+            print(f"\nreason:\n  {skip_reason}")
+        else:
+            print(f"\nreason:\n  Will ask this question")
+
+        print("="*80 + "\n")
