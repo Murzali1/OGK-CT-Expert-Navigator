@@ -505,12 +505,43 @@ async def analyze(request: AnalysisRequest):
                 detail="Workflow validation failed"
             )
 
-        # Extract components
-        next_question_dict = workflow_result.get("next_question", {})
-        syndromes = workflow_result.get("syndromes", [])
-        differential_dict = workflow_result.get("differential", {})
-        report_dict = workflow_result.get("report", {})
-        workflow_status_dict = workflow_result.get("workflow_status", {})
+        # SPRINT 6: Multi-track diagnostics for multiple findings
+        if request.structured_findings and len(request.structured_findings) > 1:
+            print("\n" + "="*100)
+            print("[SPRINT 6] MULTI-TRACK REPORT AGGREGATION")
+            print("="*100)
+            print(f"Structured findings count: {len(request.structured_findings)}")
+
+            # Run per-track diagnostics
+            per_track_results = workflow_engine._run_per_finding_diagnostics(
+                request.structured_findings,
+                registry,
+                location_state
+            )
+
+            # Aggregate into multi-track report
+            aggregated_report = workflow_engine._aggregate_multi_track_report(
+                per_track_results,
+                request.structured_findings
+            )
+
+            # Extract components with multi-track report
+            next_question_dict = workflow_result.get("next_question", {})
+            syndromes = []  # Multi-track doesn't use global syndromes
+            differential_dict = {}  # Multi-track doesn't use global differential
+            report_dict = aggregated_report  # Use aggregated report
+            workflow_status_dict = workflow_result.get("workflow_status", {})
+
+            print("[SPRINT 6] Report aggregated with per-track impressions")
+            print("="*100 + "\n")
+
+        else:
+            # Single finding or no findings: use original global diagnostics
+            next_question_dict = workflow_result.get("next_question", {})
+            syndromes = workflow_result.get("syndromes", [])
+            differential_dict = workflow_result.get("differential", {})
+            report_dict = workflow_result.get("report", {})
+            workflow_status_dict = workflow_result.get("workflow_status", {})
         registry = workflow_result.get("registry")
         location_state = workflow_result.get("location_state")
         diagnostic_lock_dict = workflow_result.get("diagnostic_lock", {})

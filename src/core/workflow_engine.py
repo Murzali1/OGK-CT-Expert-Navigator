@@ -50,6 +50,212 @@ class WorkflowEngine:
         self.question_budget_tracker = QuestionBudgetTracker()  # MULTI-TRACK: Per-finding question budgets
         self.active_finding_manager = ActiveFindingManager()  # SPRINT 4: Multi-finding navigation
 
+    def _run_per_finding_diagnostics(self, structured_findings: Optional[List] = None, registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, Dict]:
+        """SPRINT 6: Run diagnostic pipeline per finding (not globally merged).
+
+        For each structured finding, generate independent syndrome/differential/report.
+        This prevents characteristics from one finding from contaminating another's diagnosis.
+
+        Args:
+            structured_findings: List of StructuredFinding objects
+            registry: Clinical Facts Registry
+            location_state: Location State
+
+        Returns:
+            Dict mapping finding_id to per-track diagnostic results
+        """
+        if not structured_findings:
+            return {}
+
+        per_track_results = {}
+
+        for finding in structured_findings:
+            finding_id = getattr(finding, 'id', None)
+            if not finding_id:
+                continue
+
+            # Extract local findings for this finding ONLY
+            local_findings = set()
+            if hasattr(finding, 'pattern') and finding.pattern:
+                local_findings.add(finding.pattern)
+
+            # Add characteristics from this finding
+            if hasattr(finding, 'characteristics') and finding.characteristics:
+                for feature, char_data in finding.characteristics.items():
+                    if isinstance(char_data, dict):
+                        status = char_data.get('status')
+                    else:
+                        status = char_data
+
+                    if status == 'present':
+                        local_findings.add(feature)
+                    elif status == 'absent':
+                        local_findings.add(f'no_{feature}')
+
+            logger.info(f'[SPRINT 6] Per-track diagnostics for {finding_id}:')
+            logger.info(f'  Local findings: {local_findings}')
+
+            # Run diagnostic pipeline per finding
+            try:
+                # Syndrome detection for this finding
+                local_syndrome_result = self.syndrome_engine.detect_syndromes(local_findings)
+                local_syndromes = local_syndrome_result.get('detected_syndromes', [])
+
+                # Differential diagnosis for this finding
+                local_differential = self.differential_engine.generate_differential(local_findings, local_syndromes)
+
+                # Report generation for this finding
+                local_report = self.report_engine.generate_report(local_findings, local_syndromes, local_differential)
+
+                # Store per-track result
+                per_track_results[finding_id] = {
+                    'finding_id': finding_id,
+                    'pattern': getattr(finding, 'pattern', None),
+                    'location_context': getattr(finding, 'location_context', None),
+                    'local_findings': local_findings,
+                    'local_syndromes': local_syndromes,
+                    'local_differential': local_differential,
+                    'local_report': local_report,
+                    'local_description': local_report.get('description', ''),
+                    'local_impression': local_report.get('impression', '')
+                }
+
+                logger.info(f'[SPRINT 6] {finding_id}: diagnosis={local_differential.get("primary_candidate")}')
+
+            except Exception as e:
+                logger.error(f'[SPRINT 6] Error processing {finding_id}: {e}')
+                per_track_results[finding_id] = {
+                    'finding_id': finding_id,
+                    'error': str(e),
+                    'local_findings': local_findings
+                }
+
+        return per_track_results
+
+    def _aggregate_multi_track_report(self, per_track_results: Dict[str, Dict], structured_findings: Optional[List] = None) -> Dict:
+        """SPRINT 6: Aggregate per-track results into hierarchical multi-track report.
+
+        Combines individual track diagnoses into a single report with:
+        - Separate impressions per track
+        - Hierarchical conclusion
+        - Clinical aggregation
+
+        Args:
+            per_track_results: Dict from _run_per_finding_diagnostics()
+            structured_findings: Original structured findings for location/pattern context
+
+        Returns:
+            Aggregated multi-track report dict
+        """
+        if not per_track_results:
+            return {
+                'description': 'No findings analyzed',
+                'impression': 'Insufficient data',
+                'tracks': {}
+            }
+
+        # Build per-track impressions with location context
+        track_impressions = []
+        track_summaries = []
+
+        for finding_id, track_result in per_track_results.items():
+            if 'error' in track_result:
+                continue
+
+            # Format location context for impression
+            location_ctx = track_result.get('location_context', {})
+            location_str = self._format_location_impression(location_ctx)
+
+            pattern = track_result.get('pattern', 'unknown')
+            local_impression = track_result.get('local_impression', '')
+            local_differential = track_result.get('local_differential', {})
+            primary_dx = local_differential.get('primary_candidate', 'unknown')
+
+            # Build impression for this track
+            track_impression = f"{location_str}: {local_impression or primary_dx}"
+            track_impressions.append(track_impression)
+            track_summaries.append({
+                'finding_id': finding_id,
+                'pattern': pattern,
+                'location': location_str,
+                'diagnosis': primary_dx,
+                'impression': local_impression
+            })
+
+        # Aggregate description
+        descriptions = []
+        for track_result in per_track_results.values():
+            if 'error' not in track_result:
+                desc = track_result.get('local_description', '')
+                if desc:
+                    descriptions.append(desc)
+
+        aggregated_description = ' '.join(descriptions) if descriptions else 'Multiple findings analyzed'
+
+        # Build hierarchical conclusion
+        if len(track_impressions) > 1:
+            conclusion = 'Выявлены множественные патологические изменения:\n'
+            for idx, impression in enumerate(track_impressions, 1):
+                conclusion += f"{idx}. {impression}\n"
+            conclusion += '\nДанные изменения расположены в разных зонах лёгких и должны рассматриваться как отдельные патологические процессы.'
+        else:
+            conclusion = track_impressions[0] if track_impressions else 'No diagnosis'
+
+        aggregated_report = {
+            'description': aggregated_description,
+            'impression': conclusion,
+            'multi_track': True,
+            'track_count': len(per_track_results),
+            'tracks': track_summaries
+        }
+
+        logger.info(f'[SPRINT 6] Aggregated report: {len(track_summaries)} tracks')
+
+        return aggregated_report
+
+    def _format_location_impression(self, location_ctx: Dict) -> str:
+        """Format location context as clinical impression string in Russian.
+
+        Args:
+            location_ctx: Location context dict
+
+        Returns:
+            Formatted location string for impression
+        """
+        if not location_ctx:
+            return 'В лёгких'
+
+        parts = []
+
+        # Laterality
+        laterality = location_ctx.get('laterality')
+        if laterality == 'right':
+            parts.append('В правом лёгком')
+        elif laterality == 'left':
+            parts.append('В левом лёгком')
+        elif laterality == 'bilateral':
+            parts.append('Билатерально')
+
+        # Cranio-caudal
+        cranio = location_ctx.get('cranio_caudal')
+        if cranio == 'upper':
+            parts.append('верхняя доля')
+        elif cranio == 'middle':
+            parts.append('средняя доля')
+        elif cranio == 'lower':
+            parts.append('нижняя доля')
+
+        # Distribution
+        dist = location_ctx.get('axial_distribution')
+        if dist == 'central':
+            parts.append('центральные отделы')
+        elif dist == 'peripheral':
+            parts.append('периферические отделы')
+        elif dist == 'subpleural':
+            parts.append('субплевральные отделы')
+
+        return ', '.join(parts) if parts else 'В лёгких'
+
     def _extract_active_finding_findings(self, structured_findings: Optional[List] = None, active_finding_id: Optional[str] = None) -> Set[str]:
         """SPRINT 5: Extract findings from ONLY the active finding (not all findings).
 
