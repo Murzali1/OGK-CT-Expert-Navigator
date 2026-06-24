@@ -532,10 +532,22 @@ async function analyzeFindings() {
         // HARD RESET: structured_findings is now the PRIMARY source
         // Legacy findings array is only for debug/backward compatibility
         // CRITICAL: ALWAYS include findings field (even if empty) - API requires it
+        // SPRINT 5: Include active_finding_id for per-finding question isolation
         const requestPayload = {
             findings: findings,  // REQUIRED by API (even if empty array)
-            structured_findings: state.structuredFindings && state.structuredFindings.length > 0 ? state.structuredFindings : null
+            structured_findings: state.structuredFindings && state.structuredFindings.length > 0 ? state.structuredFindings : null,
+            active_finding_id: state.activeFindingId  // SPRINT 5: Active finding for question isolation
         };
+
+        // SPRINT 5: Log multi-finding state
+        console.log('[SPRINT 5] REQUEST PAYLOAD:');
+        console.log('  structuredFindings.length:', state.structuredFindings?.length || 0);
+        console.log('  activeFindingId:', state.activeFindingId);
+        if (state.structuredFindings && state.structuredFindings.length > 0) {
+            state.structuredFindings.forEach((sf, idx) => {
+                console.log(`  Finding ${idx}: id=${sf.id}, pattern=${sf.pattern}, characteristics=${Object.keys(sf.characteristics || {}).length}`);
+            });
+        }
 
         // HARD RESET: Validate structured_findings in production - DO NOT SILENTLY FAIL
         if (!DEV_MODE && (!requestPayload.structured_findings || requestPayload.structured_findings.length === 0)) {
@@ -1074,6 +1086,71 @@ function showReportModal(data) {
 // Answer Button Handler
 // ===================================
 
+// SPRINT 5: Get active finding from structured findings
+function getActiveFinding() {
+    if (!state.activeFindingId || !state.structuredFindings || state.structuredFindings.length === 0) {
+        console.warn('[SPRINT 5] No active finding available');
+        return null;
+    }
+
+    const activeFinding = state.structuredFindings.find(f => f.id === state.activeFindingId);
+    if (!activeFinding) {
+        console.warn('[SPRINT 5] Active finding ID not found in structuredFindings:', state.activeFindingId);
+    }
+    return activeFinding;
+}
+
+// SPRINT 5: Store answer in active finding's characteristics
+function storeAnswerInActiveFinding(targetFeature, answerValue, answerType) {
+    const activeFinding = getActiveFinding();
+    if (!activeFinding) {
+        console.warn('[SPRINT 5] Cannot store answer: no active finding');
+        return false;
+    }
+
+    // Initialize characteristics if missing
+    if (!activeFinding.characteristics) {
+        activeFinding.characteristics = {};
+    }
+
+    // Initialize questions_answered array if missing
+    if (!activeFinding.questions_answered) {
+        activeFinding.questions_answered = [];
+    }
+
+    // Determine presence/absence based on answerType
+    let presence = 'unknown';
+    if (answerType === 'positive' || answerValue === 'yes') {
+        presence = 'present';
+    } else if (answerType === 'negative' || answerValue === 'no') {
+        presence = 'absent';
+    } else if (answerType === 'uncertain') {
+        presence = 'uncertain';
+    }
+
+    // Store in characteristics
+    activeFinding.characteristics[targetFeature] = {
+        status: presence,
+        value: answerValue,
+        source: 'user_input'
+    };
+
+    // Track answered questions
+    if (!activeFinding.questions_answered.includes(targetFeature)) {
+        activeFinding.questions_answered.push(targetFeature);
+    }
+
+    console.log('[SPRINT 5] Answer stored in active finding:');
+    console.log('  findingId:', activeFinding.id);
+    console.log('  pattern:', activeFinding.pattern);
+    console.log('  feature:', targetFeature);
+    console.log('  value:', answerValue);
+    console.log('  presence:', presence);
+    console.log('  characteristics:', activeFinding.characteristics);
+
+    return true;
+}
+
 function attachAnswerButtonListeners() {
     const answerButtons = document.querySelectorAll('.answer-btn');
     answerButtons.forEach(btn => {
@@ -1115,73 +1192,59 @@ function attachAnswerButtonListeners() {
                 return;
             }
 
-            // DEBUG: Log state before answer
-            console.log('\n[ANSWER HANDLER] ========== BEFORE ANSWER ==========');
-            console.log(`selectedFindings (${state.selectedFindings.size}):`, Array.from(state.selectedFindings).sort());
-            console.log(`Answer: ${answerValue} (type: ${answerType})`);
+            // SPRINT 5: Get target feature from current question
+            const currentQuestion = state.currentQuestion;
+            const targetFeature = currentQuestion?.target_feature || answerValue;
 
-            // Handle non-location answers
+            // SPRINT 5: DEBUG - Log active finding isolation
+            const activeFinding = getActiveFinding();
+            console.log('\n[SPRINT 5] ANSWER HANDLER ========== ACTIVE FINDING ISOLATION ==========');
+            console.log(`activeF indingId: ${state.activeFindingId}`);
+            console.log(`activeFinding.pattern: ${activeFinding?.pattern}`);
+            console.log(`targetFeature: ${targetFeature}`);
+            console.log(`answerValue: ${answerValue}`);
+            console.log(`answerType: ${answerType}`);
+
+            // SPRINT 5: Store answer in ACTIVE FINDING ONLY (not global)
+            // This prevents cross-track contamination
+            const stored = storeAnswerInActiveFinding(targetFeature, answerValue, answerType);
+
+            if (!stored) {
+                console.error('[SPRINT 5] Failed to store answer in active finding');
+                return;
+            }
+
+            // BACKWARD COMPATIBILITY: Also update global selectedFindings for API payload
+            // (This is only for payload structure, clinical logic uses active finding)
             if (answerType === 'positive') {
                 state.selectedFindings.add(answerValue);
-                console.log(`  Added positive: ${answerValue}`);
             } else if (answerType === 'negative') {
-                // CRITICAL FIX: When negative answer, remove positive feature and characteristics
-                // Example: "no_reticulation" means remove "reticulation" and all "reticulation_*"
-
-                // Extract parent feature name from negative value
-                // "no_reticulation" → "reticulation"
                 const parentFeature = answerValue.startsWith('no_')
-                    ? answerValue.substring(3)  // Remove "no_" prefix
+                    ? answerValue.substring(3)
                     : answerValue;
 
-                console.log(`  Negative answer detected. Parent feature: ${parentFeature}`);
-
-                // Remove positive feature
                 if (state.selectedFindings.has(parentFeature)) {
                     state.selectedFindings.delete(parentFeature);
-                    console.log(`    Removed positive: ${parentFeature}`);
                 }
 
-                // Remove all characteristics of this feature
-                // e.g., if parent is "reticulation", remove:
-                // "reticulation_mild", "reticulation_moderate", "reticulation_severe", etc.
                 const findingsToRemove = [];
                 for (const finding of state.selectedFindings) {
                     if (finding.startsWith(parentFeature + '_')) {
                         findingsToRemove.push(finding);
                     }
                 }
-                findingsToRemove.forEach(f => {
-                    state.selectedFindings.delete(f);
-                    console.log(`    Removed characteristic: ${f}`);
-                });
-
-                // Add the negative finding
+                findingsToRemove.forEach(f => state.selectedFindings.delete(f));
                 state.selectedFindings.add(answerValue);
-                console.log(`  Added negative: ${answerValue}`);
 
             } else if (answerType === 'uncertain') {
                 state.selectedFindings.add(answerValue);
-                console.log(`  Added uncertain: ${answerValue}`);
             } else if (answerType === 'characteristic') {
-                // For characteristic answers, only add the answer value (characteristic feature)
-                // Do NOT add target_feature - those are internal question IDs only
-                // The backend handles pattern state tracking
                 state.selectedFindings.add(answerValue);
-                console.log(`  Added characteristic finding: ${answerValue}`);
             } else if (answerType === 'discriminating') {
-                // Discriminating findings are answers to differential diagnosis questions
-                // Add to findings so they're tracked and won't be asked again
                 state.selectedFindings.add(answerValue);
-                console.log(`  Added discriminating finding: ${answerValue}`);
-            } else {
-                console.warn(`Unknown answer type: ${answerType}`);
-                return;
             }
 
-            // DEBUG: Log state after answer
-            console.log('[ANSWER HANDLER] ========== AFTER ANSWER ==========');
-            console.log(`selectedFindings (${state.selectedFindings.size}):`, Array.from(state.selectedFindings).sort());
+            console.log('[SPRINT 5] ANSWER HANDLER ========== COMPLETE ==========\n');
             console.log('=============================================\n');
 
             updateFindingsLog();

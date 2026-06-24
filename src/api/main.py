@@ -101,6 +101,7 @@ class AnalysisRequest(BaseModel):
     registry_state: Optional[Dict[str, Dict]] = Field(None, description="Serialized Clinical Facts Registry for multi-step analysis")
     location_state: Optional[LocationStateModel] = Field(None, description="Serialized Location State for multi-step analysis")
     location_response: Optional[Dict[str, Any]] = Field(None, description="User's response to location question")
+    active_finding_id: Optional[str] = Field(None, description="SPRINT 5: ID of currently active finding for per-finding question isolation")
 
     class Config:
         example = {
@@ -472,7 +473,30 @@ async def analyze(request: AnalysisRequest):
         print(f"location_state complete: {location_state.is_location_complete()}")
         print("="*100 + "\n")
 
-        workflow_result = workflow_engine.execute_workflow(findings_set, registry=registry, location_state=location_state)
+        # SPRINT 5: Extract per-finding findings if active_finding_id provided
+        per_finding_findings = findings_set  # Default to global
+        if request.active_finding_id and request.structured_findings:
+            print("\n" + "="*100)
+            print("[SPRINT 5] ACTIVE FINDING ISOLATION")
+            print("="*100)
+            print(f"active_finding_id: {request.active_finding_id}")
+            per_finding_findings = workflow_engine._extract_active_finding_findings(
+                request.structured_findings,
+                request.active_finding_id
+            )
+            print(f"Global findings ({len(findings_set)}): {sorted(findings_set)}")
+            print(f"Per-finding findings ({len(per_finding_findings)}): {sorted(per_finding_findings)}")
+            print("="*100 + "\n")
+        else:
+            print("\n[SPRINT 5] No active_finding_id - using global findings\n")
+
+        workflow_result = workflow_engine.execute_workflow(
+            per_finding_findings,  # Use per-finding findings if available
+            registry=registry,
+            location_state=location_state,
+            structured_findings=request.structured_findings,
+            active_finding_id=request.active_finding_id
+        )
 
         # Validate output
         if not workflow_engine.validate_workflow_output(workflow_result):

@@ -50,7 +50,64 @@ class WorkflowEngine:
         self.question_budget_tracker = QuestionBudgetTracker()  # MULTI-TRACK: Per-finding question budgets
         self.active_finding_manager = ActiveFindingManager()  # SPRINT 4: Multi-finding navigation
 
-    def execute_workflow(self, findings: Set[str], registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, any]:
+    def _extract_active_finding_findings(self, structured_findings: Optional[List] = None, active_finding_id: Optional[str] = None) -> Set[str]:
+        """SPRINT 5: Extract findings from ONLY the active finding (not all findings).
+
+        This prevents cross-track question contamination by isolating question selection
+        to only the features/answers from the currently active finding.
+
+        Args:
+            structured_findings: List of StructuredFinding objects from frontend
+            active_finding_id: ID of currently active finding
+
+        Returns:
+            Set of findings for ONLY the active finding
+        """
+        if not structured_findings or not active_finding_id:
+            return set()
+
+        # Find the active finding
+        active_finding = None
+        for sf in structured_findings:
+            if hasattr(sf, 'id') and sf.id == active_finding_id:
+                active_finding = sf
+                break
+
+        if not active_finding:
+            logger.warning(f'[SPRINT 5] Active finding not found: {active_finding_id}')
+            return set()
+
+        local_findings = set()
+
+        # Add primary pattern
+        if hasattr(active_finding, 'pattern') and active_finding.pattern:
+            local_findings.add(active_finding.pattern)
+            logger.info(f'[SPRINT 5] Added pattern: {active_finding.pattern}')
+
+        # Add characteristics (features answered for this finding)
+        if hasattr(active_finding, 'characteristics') and active_finding.characteristics:
+            for feature, char_data in active_finding.characteristics.items():
+                if isinstance(char_data, dict):
+                    status = char_data.get('status')
+                else:
+                    status = char_data
+
+                if status == 'present':
+                    local_findings.add(feature)
+                    logger.info(f'[SPRINT 5] Added characteristic (present): {feature}')
+                elif status == 'absent':
+                    local_findings.add(f'no_{feature}')
+                    logger.info(f'[SPRINT 5] Added characteristic (absent): no_{feature}')
+                elif status == 'uncertain':
+                    local_findings.add(f'uncertain_{feature}')
+
+        logger.info(f'[SPRINT 5] Active finding {active_finding_id}: {len(local_findings)} local findings')
+        logger.debug(f'[SPRINT 5] Local findings: {local_findings}')
+
+        return local_findings
+
+    def execute_workflow(self, findings: Set[str], registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None,
+                        structured_findings: Optional[List] = None, active_finding_id: Optional[str] = None) -> Dict[str, any]:
         """Execute complete diagnostic workflow.
 
         Pipeline:
