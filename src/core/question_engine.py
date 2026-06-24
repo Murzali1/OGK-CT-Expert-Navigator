@@ -354,23 +354,48 @@ class QuestionEngine:
             print(f"Allowed domains: {syndrome_result.allowed_question_domains}")
         print("===========================================\n")
 
+        # ========== CRITICAL SAFETY CHECK (Session 19): FOCAL HONEYCOMBING ==========
+        # If focal honeycombing detected WITHOUT bilateral/diffuse evidence, MUST continue asking
+        # Focal honeycombing alone is NOT sufficient for UIP diagnosis - requires clarification
+        is_focal_hc = self._is_focal_honeycombing_without_bilateral(
+            current_findings,
+            location_state
+        )
+
+        if is_focal_hc:
+            print("[SAFETY OVERRIDE] Focal honeycombing detected - forcing clarification questions")
+            # Ask about bilateral/diffuse nature before allowing workflow to complete
+            focal_hc_q = self._select_focal_honeycombing_clarification(
+                current_findings,
+                clinical_facts_registry
+            )
+            if focal_hc_q:
+                return focal_hc_q
+            # If no clarification question available, continue to normal flow
+
         # ========== EARLY EXIT: DIAGNOSTIC LOCK CHECK (Phase 5) ==========
         # If leading diagnosis is mathematically secured, complete workflow early
+        # BUT: Safety override takes precedence - focal honeycombing bypasses lock
         if evidence_scores and len(evidence_scores) > 1:
-            scores = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
-            can_change, reason = self.diagnostic_lock_engine.can_any_remaining_question_change_leader(
-                scores, current_findings, current_findings
-            )
-            if not can_change:
-                # Lock activated - return complete
-                return {
-                    "question": "Diagnostic evaluation complete.",
-                    "target_feature": None,
-                    "type": "complete",
-                    "reason": f"Diagnostic lock: {reason}",
-                    "priority": "low",
-                    "allowed_answers": []
-                }
+            # CRITICAL: If focal honeycombing, do NOT apply lock
+            if is_focal_hc:
+                print("[SAFETY OVERRIDE] Focal honeycombing prevents diagnostic lock")
+                pass  # Skip lock check, continue to normal question selection
+            else:
+                scores = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
+                can_change, reason = self.diagnostic_lock_engine.can_any_remaining_question_change_leader(
+                    scores, current_findings, current_findings
+                )
+                if not can_change:
+                    # Lock activated - return complete
+                    return {
+                        "question": "Diagnostic evaluation complete.",
+                        "target_feature": None,
+                        "type": "complete",
+                        "reason": f"Diagnostic lock: {reason}",
+                        "priority": "low",
+                        "allowed_answers": []
+                    }
 
         # ========== TIER 1 (CRITICAL): LOCATION CONTEXT ==========
         # HARD RESET: SKIP location questions if location came from structured_finding (map_click)
@@ -1548,3 +1573,99 @@ class QuestionEngine:
             print(f"\nreason:\n  Will ask this question")
 
         print("="*80 + "\n")
+
+    def _is_focal_honeycombing_without_bilateral(
+        self,
+        findings_set: Set[str],
+        location_state: Optional[LocationState]
+    ) -> bool:
+        """
+        CRITICAL SAFETY CHECK (Session 19):
+        Detect focal honeycombing without bilateral/diffuse indicators.
+
+        Focal honeycombing in one region is NOT UIP.
+        UIP requires bilateral or diffuse involvement.
+
+        Args:
+            findings_set: Current set of findings
+            location_state: Current location context
+
+        Returns:
+            True if pattern is focal honeycombing without bilateral evidence
+        """
+        if "honeycombing" not in findings_set:
+            return False
+
+        if not location_state or not location_state.location_context:
+            return False
+
+        location = location_state.location_context
+
+        # Check if pattern is focal or asymmetric
+        is_focal = location.extent == "focal"
+        is_asymmetric = location.symmetry == "asymmetric"
+
+        # Check if bilateral or diffuse indicators present in findings
+        has_bilateral_in_findings = "bilateral_distribution" in findings_set
+        has_diffuse_in_findings = "diffuse_distribution" in findings_set
+
+        # Check if location indicates diffuse
+        is_diffuse_location = location.extent == "diffuse"
+
+        # If focal/asymmetric without bilateral/diffuse, this is a safety concern
+        if (is_focal or is_asymmetric) and not (has_bilateral_in_findings or has_diffuse_in_findings or is_diffuse_location):
+            return True
+
+        return False
+
+    def _select_focal_honeycombing_clarification(
+        self,
+        findings_set: Set[str],
+        registry: ClinicalFactsRegistry
+    ) -> Optional[Dict]:
+        """
+        When focal honeycombing detected without bilateral evidence,
+        ask clarification questions before allowing workflow completion.
+
+        Priority sequence:
+        1. bilateral_distribution - Does pattern involve both lungs?
+        2. diffuse_distribution - Is pattern widespread, not localized?
+        3. traction_bronchiectasis - Supporting UIP finding
+        4. reticulation - Supporting UIP finding
+
+        Args:
+            findings_set: Current findings
+            registry: Clinical facts registry
+
+        Returns:
+            Next question dict or None if all clarifications answered
+        """
+        # Sequence of clarification questions for focal honeycombing
+        clarification_sequence = [
+            "bilateral_distribution",
+            "diffuse_distribution",
+            "multifocal_process",
+            "traction_bronchiectasis",
+            "reticulation"
+        ]
+
+        for q_id in clarification_sequence:
+            # Skip if already answered
+            if q_id in findings_set or f"no_{q_id}" in findings_set:
+                continue
+
+            # Skip if already in registry
+            if not self._should_ask_question(q_id, registry):
+                continue
+
+            return {
+                "question": f"Is {self._humanize_feature(q_id)} present?",
+                "target_feature": q_id,
+                "type": "clarification",
+                "reason": "Focal honeycombing requires clarification - verifying bilateral/diffuse nature",
+                "priority": "critical",
+                "allowed_answers": self._get_allowed_answers(q_id)
+            }
+
+        # All clarification questions answered
+        return None

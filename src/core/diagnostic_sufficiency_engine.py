@@ -263,6 +263,10 @@ class DiagnosticSufficiencyEngine:
         - subpleural_distribution (location-derived from location context) in registry
         - bilateral_distribution OR symmetric_distribution (location-derived from location context) in registry
 
+        CRITICAL SAFETY RULE (Session 19 fix):
+        - Honeycombing ONLY in focal regions is NOT UIP (requires clarification)
+        - UIP requires bilateral/diffuse involvement
+
         This is NOT a partial diagnosis — with these findings, UIP is the only viable diagnosis.
 
         Args:
@@ -276,6 +280,15 @@ class DiagnosticSufficiencyEngine:
         architectural_findings = {"honeycombing", "traction_bronchiectasis"}
         if not architectural_findings.issubset(findings):
             return None
+
+        # CRITICAL SAFETY CHECK (Session 19): Reject focal honeycombing without bilateral evidence
+        # Focal honeycombing alone is NOT sufficient for UIP diagnosis
+        if "focal_process" in findings or "asymmetric_distribution" in findings:
+            # Focal/asymmetric pattern present - must have bilateral indicator to qualify
+            has_bilateral = "bilateral_distribution" in findings or "symmetric_distribution" in findings
+            if not has_bilateral:
+                # Focal honeycombing without bilateral evidence - INSUFFICIENT
+                return None
 
         # Check location-derived features in registry (if registry provided)
         if registry:
@@ -296,6 +309,12 @@ class DiagnosticSufficiencyEngine:
             # Check if at least one location discriminator is registered
             if not any(disc in known_concepts for disc in location_discriminators):
                 return None
+
+            # CRITICAL SAFETY CHECK (Session 19): Check registry for focal constraint
+            # If registry indicates focal extent without bilateral, reject
+            if "focal_process" in known_concepts and "focal_extent" in known_concepts:
+                if not any(disc in known_concepts for disc in location_discriminators):
+                    return None
 
             # UIP early sufficiency detected
             return {

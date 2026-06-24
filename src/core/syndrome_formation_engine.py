@@ -457,11 +457,21 @@ class SyndromeFormationEngine:
                 score, reasoning = self._score_syndrome(findings_set, location_dict, profile)
                 focal_scores[syndrome_name] = (score, reasoning)
 
+        # CRITICAL SAFETY CHECK (Session 19):
+        # If focal honeycombing detected without bilateral/diffuse, suppress diffuse fibrotic syndromes
+        is_focal_hc = self._is_focal_honeycombing_without_bilateral(findings_set, location_dict)
+
         # PHASE 2: Check DIFFUSE SYNDROMES second (lower priority)
         diffuse_scores: Dict[str, Tuple[float, str]] = {}
         for syndrome_name in diffuse_syndromes:
             if syndrome_name in self.syndromes:
                 profile = self.syndromes[syndrome_name]
+
+                # SAFETY: Suppress diffuse_fibrotic_syndrome if focal honeycombing detected
+                if is_focal_hc and syndrome_name == "diffuse_fibrotic_syndrome":
+                    diffuse_scores[syndrome_name] = (0.0, "Suppressed: focal honeycombing without bilateral is not diffuse fibrotic pattern")
+                    continue
+
                 score, reasoning = self._score_syndrome(findings_set, location_dict, profile)
                 diffuse_scores[syndrome_name] = (score, reasoning)
 
@@ -591,3 +601,35 @@ class SyndromeFormationEngine:
                 matches += 1
 
         return matches / total if total > 0 else 1.0
+
+    def _is_focal_honeycombing_without_bilateral(
+        self,
+        findings: Set[str],
+        location: Dict
+    ) -> bool:
+        """
+        CRITICAL SAFETY CHECK (Session 19):
+        Detect focal honeycombing without bilateral/diffuse indicators.
+
+        Focal honeycombing in one region is NOT UIP.
+        UIP requires bilateral or diffuse involvement.
+
+        Returns:
+            True if pattern is focal honeycombing without bilateral evidence
+        """
+        if "honeycombing" not in findings:
+            return False
+
+        # Check if pattern is focal or asymmetric
+        is_focal = location.get("extent") == "focal"
+        is_asymmetric = location.get("symmetry") == "asymmetric"
+
+        # Check if bilateral or diffuse indicators present
+        has_bilateral = "bilateral_distribution" in findings
+        has_diffuse = location.get("extent") == "diffuse"
+
+        # If focal/asymmetric without bilateral/diffuse, this is a safety concern
+        if (is_focal or is_asymmetric) and not (has_bilateral or has_diffuse):
+            return True
+
+        return False

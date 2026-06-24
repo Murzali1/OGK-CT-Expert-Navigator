@@ -1,22 +1,327 @@
-2026-06-24 07:58:39 [   DEBUG] selector_events.py:54 - Using selector: KqueueSelector
-2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=41.0, breakdown={'basal_predominance': 8, 'reticulation': 7, 'honeycombing': 10, 'traction_bronchiectasis': 8, 'subpleural_distribution': 8}
-2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-12.0, breakdown={'basal_predominance': -8, 'honeycombing': -4}
-2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-9.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7, 'focal_process': 3, 'subpleural_distribution': 3}
-2026-06-24 07:58:39 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 41.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
 fibrotic_nsip = 0.0
 localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = -9.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=10.0, breakdown={'honeycombing': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 10.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -8.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=10.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8, 'air_trapping': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=6.0, breakdown={'honeycombing': -4, 'air_trapping': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 10.0
+fibrotic_hp = 6.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_nsip = -6.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=2.0, breakdown={'honeycombing': 10, 'mosaic_attenuation': -8, 'traction_bronchiectasis': 8, 'air_trapping': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=16.0, breakdown={'honeycombing': -4, 'mosaic_attenuation': 10, 'air_trapping': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_hp = 16.0
+probable_uip = 2.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_nsip = -6.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=10.0, breakdown={'honeycombing': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 10.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -8.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6, 'honeycombing': 10, 'subpleural_sparing': -10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=5.0, breakdown={'honeycombing': -4, 'subpleural_sparing': 9}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=18.0, breakdown={'ground_glass_predominance': 8, 'subpleural_sparing': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-4.0, breakdown={'ground_glass_predominance': 4, 'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_nsip = 18.0
+fibrotic_hp = 5.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = -4.0
+probable_uip = -6.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'basal_predominance': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-12.0, breakdown={'honeycombing': -4, 'basal_predominance': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = -8.0
 fibrotic_hp = -12.0
-2026-06-24 07:58:39 [    INFO] question_engine.py:289 - Selected high-value discriminator: bilateral_symmetric (DV=18)
-2026-06-24 07:58:39 [    INFO] workflow_engine.py:192 - 
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'basal_predominance': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-19.0, breakdown={'honeycombing': -4, 'lower_lobe_predominance': -7, 'basal_predominance': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=-8.0, breakdown={'lower_lobe_predominance': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = -8.0
+organizing_pneumonia = -8.0
+fibrotic_hp = -19.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=2.0, breakdown={'honeycombing': 10, 'mosaic_attenuation': -8, 'traction_bronchiectasis': 8, 'air_trapping': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=16.0, breakdown={'honeycombing': -4, 'mosaic_attenuation': 10, 'air_trapping': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_hp = 16.0
+probable_uip = 2.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_nsip = -6.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-16.0, breakdown={'mosaic_attenuation': -8, 'air_trapping': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=20.0, breakdown={'mosaic_attenuation': 10, 'air_trapping': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_hp = 20.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = 0.0
+fibrotic_nsip = -6.0
+probable_uip = -16.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'honeycombing': 10, 'mosaic_attenuation': -8, 'air_trapping': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=16.0, breakdown={'honeycombing': -4, 'mosaic_attenuation': 10, 'air_trapping': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_hp = 16.0
+localized_fibrotic_scar_pattern = 0.0
+probable_uip = -6.0
+fibrotic_nsip = -6.0
+organizing_pneumonia = -8.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'symmetric_distribution': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_nsip = 8.0
+probable_uip = 0.0
+fibrotic_hp = 0.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = 0.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-10.0, breakdown={'subpleural_sparing': -10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=9.0, breakdown={'subpleural_sparing': 9}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=18.0, breakdown={'symmetric_distribution': 8, 'subpleural_sparing': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_nsip = 18.0
+fibrotic_hp = 9.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = 0.0
+probable_uip = -10.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=2.0, breakdown={'honeycombing': 10, 'air_trapping': -8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=6.0, breakdown={'honeycombing': -4, 'air_trapping': 10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_hp = 6.0
+probable_uip = 2.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_nsip = -6.0
+organizing_pneumonia = -8.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 18.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+fibrotic_hp = -4.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-10.0, breakdown={'centrilobular_nodules': -10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=8.0, breakdown={'centrilobular_nodules': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-7.0, breakdown={'centrilobular_nodules': -7}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+fibrotic_hp = 8.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = 0.0
+fibrotic_nsip = -7.0
+probable_uip = -10.0
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
 ❓ NEXT QUESTION SELECTED:
-2026-06-24 07:58:39 [    INFO] workflow_engine.py:193 -   Type: discriminating
-2026-06-24 07:58:39 [    INFO] workflow_engine.py:194 -   Target: bilateral_symmetric
-2026-06-24 07:58:39 [    INFO] workflow_engine.py:195 -   Question: Is bilateral symmetric present?
-2026-06-24 07:58:39 [    INFO] workflow_engine.py:197 -   Reason: Discriminator between localized_fibrotic_scar_pattern and probable_uip (diagnostic value: 18)
-2026-06-24 07:58:39 [    INFO] workflow_engine.py:198 - ======================================================================
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: discriminating
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: air_trapping
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is воздушная ловушка present?
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Distinguishes between fibrotic_hp and alternatives (value: 12.5)
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
 
-2026-06-24 07:58:39 [    INFO] _client.py:1025 - HTTP Request: POST http://testserver/analyze "HTTP/1.1 200 OK"
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=33.0, breakdown={'honeycombing': 10, 'reticulation': 7, 'traction_bronchiectasis': 8, 'bilateral_symmetric': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=-10.0, breakdown={'bilateral_symmetric': -10}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 33.0
+fibrotic_nsip = 0.0
+fibrotic_hp = -4.0
+localized_fibrotic_scar_pattern = -10.0
+organizing_pneumonia = -15.0
+2026-06-24 11:19:50 [    INFO] question_engine.py:511 - Selected high-value discriminator: subpleural_sparing (DV=20)
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
+❓ NEXT QUESTION SELECTED:
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: discriminating
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: subpleural_sparing
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is subpleural sparing present?
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Discriminator between probable_uip and fibrotic_nsip (diagnostic value: 20)
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
+
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=12.0, breakdown={'ground_glass_predominance': 4, 'consolidation': 8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+organizing_pneumonia = 12.0
+fibrotic_nsip = 8.0
+fibrotic_hp = 0.0
+localized_fibrotic_scar_pattern = 0.0
+probable_uip = -6.0
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
+❓ NEXT QUESTION SELECTED:
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: focal
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: air_bronchogram
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is воздушная бронхограмма present?
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Focal inflammatory pathway: characterizing air_bronchogram
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
+
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=12.0, breakdown={'ground_glass_predominance': 4, 'consolidation': 8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+organizing_pneumonia = 12.0
+fibrotic_nsip = 8.0
+fibrotic_hp = 0.0
+localized_fibrotic_scar_pattern = 0.0
+probable_uip = -6.0
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=12.0, breakdown={'ground_glass_predominance': 4, 'consolidation': 8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+organizing_pneumonia = 12.0
+fibrotic_nsip = 8.0
+fibrotic_hp = 0.0
+localized_fibrotic_scar_pattern = 0.0
+probable_uip = -6.0
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
+❓ NEXT QUESTION SELECTED:
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: focal
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: air_bronchogram
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is воздушная бронхограмма present?
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Focal inflammatory pathway: characterizing air_bronchogram
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
+
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=19.0, breakdown={'ground_glass_predominance': 4, 'air_bronchogram': 7, 'consolidation': 8}
+2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+organizing_pneumonia = 19.0
+fibrotic_nsip = 8.0
+fibrotic_hp = 0.0
+localized_fibrotic_scar_pattern = 0.0
+probable_uip = -6.0
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
+❓ NEXT QUESTION SELECTED:
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: focal
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: cavity
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is полость present?
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Focal inflammatory pathway: characterizing cavity
+2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
+
