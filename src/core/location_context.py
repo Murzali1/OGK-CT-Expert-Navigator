@@ -110,6 +110,56 @@ class LocationState:
         """Allow tests to set is_complete directly."""
         self._is_complete_override = value
 
+    def __getitem__(self, key):
+        """Support dict-like access: state['field'].
+
+        Supports both direct attributes and nested location_context attributes:
+        - state['answered_fields'] → self.answered_fields
+        - state['extent'] → self.location_context.extent
+
+        Args:
+            key: Attribute name to access
+
+        Returns:
+            Attribute value
+
+        Raises:
+            KeyError if attribute doesn't exist
+        """
+        # Try direct attribute first
+        if hasattr(self, key):
+            return getattr(self, key)
+
+        # Try location_context attributes
+        if self.location_context and hasattr(self.location_context, key):
+            return getattr(self.location_context, key)
+
+        raise KeyError(f"LocationState has no attribute '{key}'")
+
+    def get(self, key, default=None):
+        """Support dict.get() style: state.get('field', default).
+
+        Supports both direct attributes and nested location_context attributes:
+        - state.get('answered_fields') → self.answered_fields
+        - state.get('extent', 'diffuse') → self.location_context.extent or 'diffuse'
+
+        Args:
+            key: Attribute name to access
+            default: Default value if attribute doesn't exist
+
+        Returns:
+            Attribute value or default if not found
+        """
+        # Try direct attribute first
+        if hasattr(self, key):
+            return getattr(self, key)
+
+        # Try location_context attributes
+        if self.location_context and hasattr(self.location_context, key):
+            return getattr(self.location_context, key)
+
+        return default
+
     def get_next_question_field(self) -> Optional[str]:
         """Get the next unanswered location field in priority order."""
         priority_order = [

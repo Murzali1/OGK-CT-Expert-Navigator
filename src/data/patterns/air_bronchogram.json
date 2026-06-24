@@ -1,0 +1,34 @@
+{
+  "id": "air_bronchogram",
+  "name": "Air Bronchogram",
+  "russian_name": "Воздушная бронхограмма",
+  "core_questions": [
+    "consolidation",
+    "ground_glass",
+    "distribution"
+  ],
+  "related_findings": [
+    "consolidation",
+    "ground_glass",
+    "pleural_effusion"
+  ],
+  "supports": [
+    "organizing_pneumonia",
+    "pneumonia",
+    "alveolar_filling",
+    "acute_infection"
+  ],
+  "negative_findings": [
+    "no_consolidation"
+  ],
+  "report_phrases": {
+    "present": "Определяется воздушная бронхограмма - видны воздухонаполненные бронхи на фоне консолидации.",
+    "focal": "Воздушная бронхограмма в очаге консолидации.",
+    "diffuse": "Диффузная воздушная бронхограмма."
+  },
+  "characteristic_labels": {
+    "present": "Present",
+    "focal": "Focal",
+    "diffuse": "Diffuse"
+  }
+}

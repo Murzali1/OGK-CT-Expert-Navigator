@@ -1,0 +1,43 @@
+{
+  "id": "nodule",
+  "name": "Nodule",
+  "russian_name": "Узелок",
+  "core_questions": [
+    "nodule_size",
+    "nodule_margin",
+    "nodule_calcification",
+    "halo_sign"
+  ],
+  "related_findings": [
+    "nodule_margin",
+    "nodule_size",
+    "nodule_calcification",
+    "halo_sign",
+    "spiculation",
+    "mass"
+  ],
+  "supports": [
+    "solitary_pulmonary_nodule",
+    "bronchogenic_carcinoma",
+    "metastasis",
+    "fungal_nodule"
+  ],
+  "negative_findings": [
+    "no_halo_sign",
+    "no_spiculation"
+  ],
+  "report_phrases": {
+    "small": "Определяется одиночный узелок размерами до 10 мм.",
+    "medium": "Определяется узелок размерами 10-30 мм.",
+    "large": "Определяется узелок размерами более 30 мм.",
+    "with_halo": "Узелок с признаком ореола.",
+    "spiculated": "Узелок с неровными контурами и спикулами."
+  },
+  "characteristic_labels": {
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "with_halo": "With Halo",
+    "spiculated": "Spiculated"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "nodule_size",
+  "name": "Nodule Size",
+  "russian_name": "Размер узелка",
+  "core_questions": [
+    "nodule",
+    "nodule_margin",
+    "nodule_calcification"
+  ],
+  "related_findings": [
+    "nodule",
+    "nodule_margin",
+    "nodule_calcification"
+  ],
+  "supports": [
+    "solitary_pulmonary_nodule",
+    "bronchogenic_carcinoma",
+    "metastasis"
+  ],
+  "negative_findings": [
+    "no_nodule"
+  ],
+  "report_phrases": {
+    "less_than_10mm": "Узелок размерами менее 10 мм.",
+    "10_to_30mm": "Узелок размерами 10-30 мм.",
+    "more_than_30mm": "Узелок размерами более 30 мм."
+  },
+  "characteristic_labels": {
+    "less_than_10mm": "<10 mm",
+    "10_to_30mm": "10-30 mm",
+    "more_than_30mm": ">30 mm"
+  }
+}

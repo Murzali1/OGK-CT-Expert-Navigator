@@ -90,9 +90,6 @@ class QuestionEngine:
 
         return True
 
-        if not self.patterns:
-            raise ValueError(f"No patterns loaded from {self.patterns_dir}")
-
     def _is_question_already_answered_as_negative(
         self,
         target_feature: str,
@@ -113,6 +110,180 @@ class QuestionEngine:
         if negative_finding in current_findings:
             return True
         return False
+
+    def _select_focal_ggc_question(
+        self,
+        findings_set: Set[str],
+        registry: ClinicalFactsRegistry
+    ) -> Optional[Dict]:
+        """Focal GGO pathway: consolidation → nodule → cavity → air_bronchogram → halo.
+
+        Suppresses diffuse ILD patterns (reticulation, honeycombing, etc.)
+
+        Returns:
+            Next question dict or None
+        """
+        candidates = ["consolidation", "nodule", "cavity", "air_bronchogram", "halo_sign"]
+        blocked_patterns = {"reticulation", "honeycombing", "traction_bronchiectasis",
+                           "air_trapping", "subpleural_sparing", "mosaic_attenuation"}
+
+        for q_id in candidates:
+            # Skip if already answered
+            if q_id in findings_set or f"no_{q_id}" in findings_set:
+                continue
+            # Skip if blocked by focal pattern
+            if q_id in blocked_patterns:
+                continue
+            # Skip if already in registry
+            if not self._should_ask_question(q_id, registry):
+                continue
+
+            return {
+                "question": f"Is {self._humanize_feature(q_id)} present?",
+                "target_feature": q_id,
+                "type": "focal",
+                "reason": f"Focal ground glass pathway: characterizing {q_id}",
+                "priority": "high",
+                "allowed_answers": self._get_allowed_answers(q_id)
+            }
+
+        return None
+
+    def _select_inflammatory_question(
+        self,
+        findings_set: Set[str],
+        registry: ClinicalFactsRegistry
+    ) -> Optional[Dict]:
+        """Consolidation pathway: air_bronchogram → cavity → pleural_effusion.
+
+        Suppresses diffuse ILD patterns.
+
+        Returns:
+            Next question dict or None
+        """
+        candidates = ["air_bronchogram", "cavity", "pleural_effusion"]
+        blocked_patterns = {"reticulation", "honeycombing", "traction_bronchiectasis",
+                           "air_trapping", "subpleural_sparing", "mosaic_attenuation"}
+
+        for q_id in candidates:
+            if q_id in findings_set or f"no_{q_id}" in findings_set:
+                continue
+            if q_id in blocked_patterns:
+                continue
+            if not self._should_ask_question(q_id, registry):
+                continue
+
+            return {
+                "question": f"Is {self._humanize_feature(q_id)} present?",
+                "target_feature": q_id,
+                "type": "focal",
+                "reason": f"Focal inflammatory pathway: characterizing {q_id}",
+                "priority": "high",
+                "allowed_answers": self._get_allowed_answers(q_id)
+            }
+
+        return None
+
+    def _select_cavity_question(
+        self,
+        findings_set: Set[str],
+        registry: ClinicalFactsRegistry
+    ) -> Optional[Dict]:
+        """Cavity pathway: wall_thickness → air_fluid_level → tree_in_bud → pleural_effusion.
+
+        Suppresses diffuse ILD patterns.
+
+        Returns:
+            Next question dict or None
+        """
+        candidates = ["wall_thickness", "air_fluid_level", "tree_in_bud", "pleural_effusion"]
+        blocked_patterns = {"reticulation", "honeycombing", "traction_bronchiectasis",
+                           "air_trapping", "subpleural_sparing", "mosaic_attenuation"}
+
+        for q_id in candidates:
+            if q_id in findings_set or f"no_{q_id}" in findings_set:
+                continue
+            if q_id in blocked_patterns:
+                continue
+            if not self._should_ask_question(q_id, registry):
+                continue
+
+            return {
+                "question": f"Is {self._humanize_feature(q_id)} present?",
+                "target_feature": q_id,
+                "type": "focal",
+                "reason": f"Cavitary pathway: characterizing {q_id}",
+                "priority": "high",
+                "allowed_answers": self._get_allowed_answers(q_id)
+            }
+
+        return None
+
+    def _select_nodular_question(
+        self,
+        findings_set: Set[str],
+        registry: ClinicalFactsRegistry
+    ) -> Optional[Dict]:
+        """Nodule pathway: nodule_margin → nodule_size → nodule_calcification → halo_sign.
+
+        Suppresses diffuse ILD patterns.
+
+        Returns:
+            Next question dict or None
+        """
+        candidates = ["nodule_margin", "nodule_size", "nodule_calcification", "halo_sign"]
+        blocked_patterns = {"reticulation", "honeycombing", "traction_bronchiectasis",
+                           "air_trapping", "subpleural_sparing", "mosaic_attenuation"}
+
+        for q_id in candidates:
+            if q_id in findings_set or f"no_{q_id}" in findings_set:
+                continue
+            if q_id in blocked_patterns:
+                continue
+            if not self._should_ask_question(q_id, registry):
+                continue
+
+            return {
+                "question": f"Is {self._humanize_feature(q_id)} present?",
+                "target_feature": q_id,
+                "type": "focal",
+                "reason": f"Nodular pathway: characterizing {q_id}",
+                "priority": "high",
+                "allowed_answers": self._get_allowed_answers(q_id)
+            }
+
+        return None
+
+    def _select_halo_sign_question(
+        self,
+        findings_set: Set[str],
+        registry: ClinicalFactsRegistry
+    ) -> Optional[Dict]:
+        """Halo sign pathway: immunocompromised → fungal_risk_factors → antifungal_therapy.
+
+        For invasive fungal infections.
+
+        Returns:
+            Next question dict or None
+        """
+        candidates = ["immunocompromised", "fungal_risk_factors", "antifungal_therapy"]
+
+        for q_id in candidates:
+            if q_id in findings_set or f"no_{q_id}" in findings_set:
+                continue
+            if not self._should_ask_question(q_id, registry):
+                continue
+
+            return {
+                "question": f"Is {self._humanize_feature(q_id)} present?",
+                "target_feature": q_id,
+                "type": "focal",
+                "reason": f"Halo sign pathway: evaluating fungal infection risk",
+                "priority": "high",
+                "allowed_answers": self._get_allowed_answers(q_id)
+            }
+
+        return None
 
     def select_next_question(
         self,
@@ -220,6 +391,32 @@ class QuestionEngine:
                     location_q = self._select_location_question(location_state)
                     if location_q:
                         return location_q
+
+        # ========== NEW: FOCAL SYNDROME ROUTING (Phase 6) ==========
+        # If focal syndrome detected, use specialized question pathways
+        # Routes BEFORE pattern characteristics to prioritize focal-specific questions
+        if syndrome_result and syndrome_result.primary_syndrome in {
+            "halo_sign_syndrome",
+            "cavitary_syndrome",
+            "localized_nodular_syndrome",
+            "localized_inflammatory_syndrome"
+        }:
+            focal_syndrome = syndrome_result.primary_syndrome
+            print(f"[FOCAL ROUTING] Routing to {focal_syndrome}")
+
+            focal_question = None
+
+            if focal_syndrome == "halo_sign_syndrome":
+                focal_question = self._select_halo_sign_question(current_findings, clinical_facts_registry)
+            elif focal_syndrome == "cavitary_syndrome":
+                focal_question = self._select_cavity_question(current_findings, clinical_facts_registry)
+            elif focal_syndrome == "localized_nodular_syndrome":
+                focal_question = self._select_nodular_question(current_findings, clinical_facts_registry)
+            elif focal_syndrome == "localized_inflammatory_syndrome":
+                focal_question = self._select_inflammatory_question(current_findings, clinical_facts_registry)
+
+            if focal_question:
+                return focal_question
 
         # ========== TIER 2: PATTERN CHARACTERISTICS ==========
         # Only after location is known, ask about pattern-specific characteristics

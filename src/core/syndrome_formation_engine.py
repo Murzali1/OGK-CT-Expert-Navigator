@@ -59,6 +59,148 @@ class SyndromeFormationEngine:
         """Define syndrome detection profiles."""
 
         return {
+            # ==================== FOCAL SYNDROMES (checked FIRST) ====================
+            # 1. HALO SIGN SYNDROME (pathognomonic for fungal)
+            "halo_sign_syndrome": SyndromeProfile(
+                name="halo_sign_syndrome",
+                description="Halo sign with nodule - pathognomonic for invasive fungal infection",
+                required_findings={"halo_sign", "nodule"},
+                supporting_findings={"ground_glass_predominance", "immunocompromised"},
+                location_features={"extent": "focal"},
+                primary_diagnoses=[
+                    "invasive_aspergillosis",
+                    "invasive_fungal_infection",
+                    "acute_infection",
+                ],
+                secondary_diagnoses=[
+                    "fungal_pneumonia",
+                    "opportunistic_infection",
+                ],
+                allowed_question_domains={
+                    "nodule",
+                    "halo_sign",
+                    "immunocompromised",
+                    "fungal_risk_factors",
+                    "antifungal_therapy",
+                    "ground_glass",
+                    "consolidation",
+                },
+                suppressed_question_domains={
+                    "reticulation",
+                    "honeycombing",
+                    "traction_bronchiectasis",
+                    "air_trapping",
+                    "mosaic_attenuation",
+                    "subpleural_sparing",
+                    "tree_in_bud",
+                    "centrilobular_nodules",
+                },
+                suppressed_features={
+                    "reticulation",
+                    "honeycombing",
+                    "traction_bronchiectasis",
+                    "air_trapping",
+                    "mosaic_attenuation",
+                    "subpleural_sparing",
+                    "tree_in_bud",
+                    "centrilobular_nodules",
+                },
+            ),
+            # 2. CAVITARY SYNDROME (cavity present)
+            "cavitary_syndrome": SyndromeProfile(
+                name="cavitary_syndrome",
+                description="Focal cavitary lesion - infectious or necrotizing process",
+                required_findings={"cavity"},
+                supporting_findings={"consolidation", "air_fluid_level", "wall_thickness"},
+                location_features={"extent": "focal"},
+                primary_diagnoses=[
+                    "tuberculosis",
+                    "fungal_infection",
+                    "lung_abscess",
+                    "necrotizing_infection",
+                ],
+                secondary_diagnoses=[
+                    "necrotic_malignancy",
+                    "aspiration_pneumonia",
+                ],
+                allowed_question_domains={
+                    "cavity",
+                    "wall_thickness",
+                    "air_fluid_level",
+                    "consolidation",
+                    "pleural_effusion",
+                    "pleural_thickening",
+                    "tree_in_bud",
+                },
+                suppressed_question_domains={
+                    "reticulation",
+                    "honeycombing",
+                    "traction_bronchiectasis",
+                    "air_trapping",
+                    "mosaic_attenuation",
+                    "subpleural_sparing",
+                    "centrilobular_nodules",
+                },
+                suppressed_features={
+                    "reticulation",
+                    "honeycombing",
+                    "traction_bronchiectasis",
+                    "air_trapping",
+                    "mosaic_attenuation",
+                    "subpleural_sparing",
+                    "centrilobular_nodules",
+                },
+            ),
+            # 3. LOCALIZED NODULAR SYNDROME (nodule without halo or cavity)
+            "localized_nodular_syndrome": SyndromeProfile(
+                name="localized_nodular_syndrome",
+                description="Focal nodule - benign or malignant process",
+                required_findings={"nodule"},
+                supporting_findings={"spiculation", "mass"},
+                location_features={"extent": "focal"},
+                primary_diagnoses=[
+                    "solitary_pulmonary_nodule",
+                    "bronchogenic_carcinoma",
+                    "metastasis",
+                    "fungal_nodule",
+                ],
+                secondary_diagnoses=[
+                    "granuloma",
+                    "hamartoma",
+                ],
+                allowed_question_domains={
+                    "nodule",
+                    "nodule_margin",
+                    "nodule_size",
+                    "nodule_calcification",
+                    "spiculation",
+                    "mass",
+                },
+                suppressed_question_domains={
+                    "reticulation",
+                    "honeycombing",
+                    "traction_bronchiectasis",
+                    "air_trapping",
+                    "mosaic_attenuation",
+                    "subpleural_sparing",
+                    "tree_in_bud",
+                    "centrilobular_nodules",
+                    "cavity",
+                    "consolidation",
+                },
+                suppressed_features={
+                    "reticulation",
+                    "honeycombing",
+                    "traction_bronchiectasis",
+                    "air_trapping",
+                    "mosaic_attenuation",
+                    "subpleural_sparing",
+                    "tree_in_bud",
+                    "centrilobular_nodules",
+                    "cavity",
+                    "consolidation",
+                },
+            ),
             # ==================== LOCALIZED INFLAMMATORY SYNDROME ====================
             "localized_inflammatory_syndrome": SyndromeProfile(
                 name="localized_inflammatory_syndrome",
@@ -272,6 +414,11 @@ class SyndromeFormationEngine:
         """
         Determine active clinical syndrome(s) from findings and location.
 
+        Algorithm:
+        1. Check FOCAL SYNDROMES first (halo, cavity, nodular, focal GGO, inflammatory)
+        2. If no focal syndrome matches, check DIFFUSE SYNDROMES
+        3. Return first matching syndrome with highest score
+
         Args:
             findings: Set of detected findings
             location_state: Optional location context
@@ -286,30 +433,78 @@ class SyndromeFormationEngine:
             else {}
         )
 
-        # Score each syndrome
-        syndrome_scores: Dict[str, Tuple[float, str]] = {}
-        for syndrome_name, profile in self.syndromes.items():
-            score, reasoning = self._score_syndrome(findings_set, location_dict, profile)
-            syndrome_scores[syndrome_name] = (score, reasoning)
+        # DEFINE FOCAL AND DIFFUSE SYNDROME GROUPS
+        focal_syndromes = {
+            "halo_sign_syndrome",
+            "cavitary_syndrome",
+            "localized_nodular_syndrome",
+            "localized_inflammatory_syndrome"
+        }
+
+        diffuse_syndromes = {
+            "diffuse_fibrotic_syndrome",
+            "airway_centered_syndrome",
+            "alveolar_filling_syndrome",
+            "mosaic_small_airway_syndrome",
+            "nodular_perilymphatic_syndrome",
+        }
+
+        # PHASE 1: Check FOCAL SYNDROMES first (CRITICAL priority)
+        focal_scores: Dict[str, Tuple[float, str]] = {}
+        for syndrome_name in focal_syndromes:
+            if syndrome_name in self.syndromes:
+                profile = self.syndromes[syndrome_name]
+                score, reasoning = self._score_syndrome(findings_set, location_dict, profile)
+                focal_scores[syndrome_name] = (score, reasoning)
+
+        # PHASE 2: Check DIFFUSE SYNDROMES second (lower priority)
+        diffuse_scores: Dict[str, Tuple[float, str]] = {}
+        for syndrome_name in diffuse_syndromes:
+            if syndrome_name in self.syndromes:
+                profile = self.syndromes[syndrome_name]
+                score, reasoning = self._score_syndrome(findings_set, location_dict, profile)
+                diffuse_scores[syndrome_name] = (score, reasoning)
+
+        # Combine scores: focal first, then diffuse
+        all_scores = {**focal_scores, **diffuse_scores}
 
         # Sort by score
         sorted_syndromes = sorted(
-            syndrome_scores.items(), key=lambda x: x[1][0], reverse=True
+            all_scores.items(), key=lambda x: x[1][0], reverse=True
         )
 
         # Extract top syndrome and alternatives
-        if sorted_syndromes and sorted_syndromes[0][1][0] > 0:
-            primary_syndrome = sorted_syndromes[0][0]
-            primary_score = sorted_syndromes[0][1][0]
-            primary_reasoning = sorted_syndromes[0][1][1]
-        else:
-            primary_syndrome = None
-            primary_score = 0.0
-            primary_reasoning = "No syndrome detected"
+        # KEY RULE: Once focal syndrome detected, skip diffuse patterns
+        primary_syndrome = None
+        primary_score = 0.0
+        primary_reasoning = "No syndrome detected"
 
-        secondary_syndromes = [
-            name for name, (score, _) in sorted_syndromes[1:] if score > 0
-        ]
+        if sorted_syndromes and sorted_syndromes[0][1][0] > 0:
+            best_syndrome = sorted_syndromes[0][0]
+            best_score = sorted_syndromes[0][1][0]
+
+            # If best syndrome is focal, use it and skip diffuse alternates
+            if best_syndrome in focal_syndromes:
+                primary_syndrome = best_syndrome
+                primary_score = best_score
+                primary_reasoning = sorted_syndromes[0][1][1]
+                # Filter secondary to only other focal syndromes
+                secondary_syndromes = [
+                    name for name, (score, _) in sorted_syndromes[1:]
+                    if score > 0 and name in focal_syndromes
+                ]
+            else:
+                # Best is diffuse, use it normally
+                primary_syndrome = best_syndrome
+                primary_score = best_score
+                primary_reasoning = sorted_syndromes[0][1][1]
+                # Secondary can include other diffuse syndromes
+                secondary_syndromes = [
+                    name for name, (score, _) in sorted_syndromes[1:]
+                    if score > 0
+                ]
+        else:
+            secondary_syndromes = []
 
         # Aggregate constraints
         if primary_syndrome:
@@ -338,6 +533,14 @@ class SyndromeFormationEngine:
         """
         Score how well findings match a syndrome.
 
+        Scoring algorithm:
+        1. All required findings must be present (hard constraint)
+        2. Base score = 0.7 + bonus for # of required findings
+           (Syndromes with more required findings get higher base)
+        3. Supporting bonus = (# matching supporting) / (# supporting) * 0.25
+        4. Location bonus = location match * 0.05
+        5. Cap at 1.0
+
         Returns:
             (score, reasoning) where score = 0-1.0
         """
@@ -349,8 +552,14 @@ class SyndromeFormationEngine:
                 f"Missing required findings: {missing}",
             )
 
+        # Score based on required findings count
+        # Syndromes with more specific (more) requirements score higher
+        # This makes localized_inflammatory_syndrome (2 required) beat localized_ground_glass_pattern (1 required)
+        num_required = len(profile.required_findings)
+        base_score = 0.7 + (min(num_required - 1, 2) * 0.05)  # Max +0.1 for being very specific
+
         # Score based on supporting findings
-        score = 0.7  # Base score for meeting required findings
+        score = base_score
         supporting_count = len(profile.supporting_findings & findings)
         if profile.supporting_findings:
             supporting_bonus = (
@@ -365,7 +574,7 @@ class SyndromeFormationEngine:
         # Cap at 1.0
         score = min(score, 1.0)
 
-        reasoning = f"Syndrome {profile.name}: score={score:.2f} (required met, {supporting_count}/{len(profile.supporting_findings)} supporting)"
+        reasoning = f"Syndrome {profile.name}: score={score:.2f} (required met, {supporting_count}/{len(profile.supporting_findings)} supporting, specificity bonus for {num_required} required)"
 
         return (score, reasoning)
 

@@ -1,0 +1,31 @@
+{
+  "id": "fungal_risk_factors",
+  "name": "Fungal Risk Factors",
+  "russian_name": "Факторы риска грибковой инфекции",
+  "core_questions": [
+    "immunocompromised",
+    "antifungal_therapy",
+    "halo_sign"
+  ],
+  "related_findings": [
+    "immunocompromised",
+    "antifungal_therapy",
+    "halo_sign"
+  ],
+  "supports": [
+    "invasive_aspergillosis",
+    "invasive_fungal_infection",
+    "fungal_pneumonia"
+  ],
+  "negative_findings": [
+    "no_fungal_risk_factors"
+  ],
+  "report_phrases": {
+    "present": "Имеются факторы риска грибковой инфекции.",
+    "absent": "Факторы риска грибковой инфекции не выявлены."
+  },
+  "characteristic_labels": {
+    "present": "Present",
+    "absent": "Absent"
+  }
+}

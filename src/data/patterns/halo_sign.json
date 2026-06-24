@@ -1,0 +1,36 @@
+{
+  "id": "halo_sign",
+  "name": "Halo Sign",
+  "russian_name": "Знак ореола",
+  "core_questions": [
+    "nodule_size",
+    "air_bronchogram",
+    "immunocompromised",
+    "fungal_risk_factors"
+  ],
+  "related_findings": [
+    "nodule",
+    "ground_glass",
+    "immunocompromised",
+    "fungal_risk_factors"
+  ],
+  "supports": [
+    "invasive_aspergillosis",
+    "invasive_fungal_infection",
+    "acute_infection"
+  ],
+  "negative_findings": [
+    "no_nodule",
+    "no_immunocompromised"
+  ],
+  "report_phrases": {
+    "present": "Определяется признак ореола - зона матового стекла вокруг узелка, патогномоничный для инвазивного грибкового заражения.",
+    "with_cavitation": "Признак ореола вокруг узелка с признаками полости внутри.",
+    "progressive": "Признак ореола с прогрессивными изменениями."
+  },
+  "characteristic_labels": {
+    "present": "Present",
+    "with_cavitation": "With Cavitation",
+    "progressive": "Progressive"
+  }
+}

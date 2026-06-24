@@ -1,0 +1,35 @@
+{
+  "id": "nodule_calcification",
+  "name": "Nodule Calcification",
+  "russian_name": "Кальцификация узелка",
+  "core_questions": [
+    "nodule",
+    "nodule_size",
+    "nodule_margin"
+  ],
+  "related_findings": [
+    "nodule",
+    "nodule_margin",
+    "nodule_size"
+  ],
+  "supports": [
+    "granuloma",
+    "old_infection",
+    "hamartoma"
+  ],
+  "negative_findings": [
+    "no_nodule"
+  ],
+  "report_phrases": {
+    "central": "Центральная кальцификация узелка.",
+    "eccentric": "Эксцентричная кальцификация узелка.",
+    "popcorn": "Напоминающая попкорн кальцификация узелка.",
+    "absent": "Кальцификация не определяется."
+  },
+  "characteristic_labels": {
+    "central": "Central",
+    "eccentric": "Eccentric",
+    "popcorn": "Popcorn",
+    "absent": "Absent"
+  }
+}

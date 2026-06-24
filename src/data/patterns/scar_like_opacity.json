@@ -1,0 +1,40 @@
+{
+  "id": "scar_like_opacity",
+  "name": "Scar-like Opacity",
+  "russian_name": "Рубцовоподобное затемнение",
+  "core_questions": [
+    "focal_vs_multifocal",
+    "location",
+    "associated_findings",
+    "temporal_change"
+  ],
+  "related_findings": [
+    "traction_bronchiectasis",
+    "pleural_thickening",
+    "coarse_reticulation"
+  ],
+  "supports": [
+    "localized_fibrotic_scar_pattern",
+    "old_tuberculosis",
+    "healed_infection",
+    "aspergilloma_cavity"
+  ],
+  "negative_findings": [
+    "no_traction_bronchiectasis",
+    "no_pleural_thickening"
+  ],
+  "report_phrases": {
+    "focal_upper": "Определяется рубцовоподобное затемнение в верхней доле.",
+    "focal_lower": "Определяется рубцовоподобное затемнение в нижней доле.",
+    "with_traction": "Рубцовоподобное затемнение с признаками тракционного расширения бронхов.",
+    "unilateral": "Одностороннее рубцовоподобное затемнение.",
+    "with_pleural_thickening": "Рубцовоподобное затемнение со смежной плевральной утолщением."
+  },
+  "characteristic_labels": {
+    "focal_upper": "Upper lobe",
+    "focal_lower": "Lower lobe",
+    "with_traction": "With traction",
+    "unilateral": "Unilateral",
+    "with_pleural_thickening": "With pleural thickening"
+  }
+}

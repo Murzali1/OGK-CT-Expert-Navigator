@@ -1,0 +1,34 @@
+{
+  "id": "wall_thickness",
+  "name": "Cavity Wall Thickness",
+  "russian_name": "Толщина стенки полости",
+  "core_questions": [
+    "cavity",
+    "air_fluid_level",
+    "consolidation"
+  ],
+  "related_findings": [
+    "cavity",
+    "air_fluid_level",
+    "consolidation",
+    "pleural_thickening"
+  ],
+  "supports": [
+    "tuberculosis",
+    "fungal_infection",
+    "lung_abscess"
+  ],
+  "negative_findings": [
+    "no_cavity"
+  ],
+  "report_phrases": {
+    "thin": "Полость с тонкой стенкой.",
+    "thick": "Полость с утолщённой стенкой.",
+    "irregular": "Полость с неровной и утолщённой стенкой."
+  },
+  "characteristic_labels": {
+    "thin": "Thin",
+    "thick": "Thick",
+    "irregular": "Irregular"
+  }
+}

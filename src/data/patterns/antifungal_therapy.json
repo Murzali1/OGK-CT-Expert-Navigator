@@ -1,0 +1,32 @@
+{
+  "id": "antifungal_therapy",
+  "name": "Antifungal Therapy",
+  "russian_name": "Противогрибковая терапия",
+  "core_questions": [
+    "immunocompromised",
+    "fungal_risk_factors",
+    "halo_sign"
+  ],
+  "related_findings": [
+    "immunocompromised",
+    "fungal_risk_factors",
+    "halo_sign"
+  ],
+  "supports": [
+    "invasive_aspergillosis",
+    "fungal_infection"
+  ],
+  "negative_findings": [
+    "no_antifungal_therapy"
+  ],
+  "report_phrases": {
+    "yes": "Пациент получает противогрибковую терапию.",
+    "no": "Противогрибковая терапия не проводится.",
+    "previous": "Пациент получал противогрибковую терапию в прошлом."
+  },
+  "characteristic_labels": {
+    "yes": "Yes",
+    "no": "No",
+    "previous": "Previous"
+  }
+}

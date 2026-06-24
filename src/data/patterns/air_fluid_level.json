@@ -1,0 +1,34 @@
+{
+  "id": "air_fluid_level",
+  "name": "Air-Fluid Level in Cavity",
+  "russian_name": "Уровень воздух-жидкость в полости",
+  "core_questions": [
+    "cavity",
+    "wall_thickness",
+    "pleural_effusion"
+  ],
+  "related_findings": [
+    "cavity",
+    "wall_thickness",
+    "pleural_effusion",
+    "consolidation"
+  ],
+  "supports": [
+    "lung_abscess",
+    "fungal_infection",
+    "tuberculosis"
+  ],
+  "negative_findings": [
+    "no_cavity"
+  ],
+  "report_phrases": {
+    "present": "В полости определяется уровень воздух-жидкость.",
+    "small": "Небольшой уровень воздух-жидкость в полости.",
+    "prominent": "Выраженный уровень воздух-жидкость."
+  },
+  "characteristic_labels": {
+    "present": "Present",
+    "small": "Small",
+    "prominent": "Prominent"
+  }
+}

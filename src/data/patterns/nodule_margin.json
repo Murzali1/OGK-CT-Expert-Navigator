@@ -1,0 +1,35 @@
+{
+  "id": "nodule_margin",
+  "name": "Nodule Margins",
+  "russian_name": "Контуры узелка",
+  "core_questions": [
+    "nodule",
+    "nodule_size",
+    "spiculation"
+  ],
+  "related_findings": [
+    "nodule",
+    "spiculation",
+    "mass"
+  ],
+  "supports": [
+    "bronchogenic_carcinoma",
+    "metastasis",
+    "solitary_pulmonary_nodule"
+  ],
+  "negative_findings": [
+    "no_nodule"
+  ],
+  "report_phrases": {
+    "smooth": "Узелок с ровными контурами.",
+    "irregular": "Узелок с неровными контурами.",
+    "spiculated": "Узелок со спикулами по контуру.",
+    "lobulated": "Узелок с лобулированным контуром."
+  },
+  "characteristic_labels": {
+    "smooth": "Smooth",
+    "irregular": "Irregular",
+    "spiculated": "Spiculated",
+    "lobulated": "Lobulated"
+  }
+}

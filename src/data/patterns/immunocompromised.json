@@ -1,0 +1,31 @@
+{
+  "id": "immunocompromised",
+  "name": "Immunocompromised Status",
+  "russian_name": "Иммуносупрессия",
+  "core_questions": [
+    "halo_sign",
+    "fungal_risk_factors",
+    "antifungal_therapy"
+  ],
+  "related_findings": [
+    "halo_sign",
+    "fungal_risk_factors",
+    "antifungal_therapy"
+  ],
+  "supports": [
+    "invasive_aspergillosis",
+    "invasive_fungal_infection",
+    "opportunistic_infection"
+  ],
+  "negative_findings": [
+    "no_immunocompromised"
+  ],
+  "report_phrases": {
+    "present": "Пациент находится в состоянии иммуносупрессии.",
+    "unknown": "Статус иммунной системы неизвестен."
+  },
+  "characteristic_labels": {
+    "present": "Present",
+    "unknown": "Unknown"
+  }
+}
