@@ -508,9 +508,9 @@ class TestReportEngineEdgeCases:
 
         # Should still generate report
         assert len(report['impression']) > 0
-        # Impression should not reference specific syndrome
-        assert 'требуется' in report['impression'].lower() or \
-               'дополнител' in report['impression'].lower()
+        # Impression should indicate need for clinical correlation
+        assert 'требует' in report['impression'].lower() or \
+               'клинико' in report['impression'].lower()
 
         print("✓ Handles no syndromes")
 

@@ -1,0 +1,711 @@
+cases:
+- id: A001
+  name: Ground Glass Only
+  description: Isolated ground glass in left upper lobe, central distribution
+  payload:
+    findings:
+    - ground_glass
+    structured_findings:
+    - id: gg_001
+      pattern: ground_glass
+      location_context:
+        laterality: left
+        cranio_caudal: upper
+        axial_distribution: central
+      characteristics: {}
+    active_finding_id: gg_001
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses:
+    - probable_uip
+    - fibrotic_hp
+    - fibrotic_nsip
+    must_include_report_terms:
+    - матовое стекло
+    - ground glass appearance
+    - лёгкого
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases:
+    - сотовая
+    - тракционные
+    - тraction_bronchiectasis
+  severity_if_fail: minor
+- id: A002
+  name: Consolidation Only
+  description: Focal consolidation right lower lobe
+  payload:
+    structured_findings:
+    - id: cons_001
+      pattern: consolidation
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: central
+      characteristics: {}
+    active_finding_id: cons_001
+    findings:
+    - consolidation
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses:
+    - probable_uip
+    - tuberculosis
+    must_include_report_terms:
+    - консолидация
+    - consolidation
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases:
+    - кавитация
+    - cavity
+  severity_if_fail: minor
+- id: A003
+  name: Consolidation with Air Bronchogram
+  description: Right lower lobe consolidation with air bronchogram
+  payload:
+    structured_findings:
+    - id: cons_002
+      pattern: consolidation
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: central
+      characteristics:
+        air_bronchogram:
+          status: present
+    active_finding_id: cons_002
+    findings:
+    - consolidation
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - консолидация
+    - воздушная бронхограмма
+    - air bronchogram
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: A004
+  name: Cavity Only
+  description: Right upper lobe cavity, thick-walled
+  payload:
+    structured_findings:
+    - id: cav_001
+      pattern: cavity
+      location_context:
+        laterality: right
+        cranio_caudal: upper
+        axial_distribution: subpleural
+      characteristics:
+        wall_thickness:
+          status: present
+          value: thick
+    active_finding_id: cav_001
+    findings:
+    - cavity
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - кавитация
+    - cavity
+    - полость
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: A005
+  name: Reticulation Only
+  description: Fine reticular pattern bilateral
+  payload:
+    structured_findings:
+    - id: ret_001
+      pattern: reticulation
+      location_context:
+        laterality: bilateral
+        cranio_caudal: lower
+        axial_distribution: peripheral
+      characteristics: {}
+    active_finding_id: ret_001
+    findings:
+    - reticulation
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses:
+    - probable_uip
+    must_include_report_terms:
+    - ретикулярные
+    - reticular
+    must_not_include_report_terms:
+    - сотовая
+    - honeycombing
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: A006
+  name: Honeycombing Only
+  description: Right lower lobe honeycombing, subpleural
+  payload:
+    structured_findings:
+    - id: honey_001
+      pattern: honeycombing
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: subpleural
+      characteristics: {}
+    active_finding_id: honey_001
+    findings:
+    - honeycombing
+  expected:
+    must_include_diagnoses:
+    - probable_uip
+    must_not_include_diagnoses:
+    - fibrotic_nsip
+    - fibrotic_hp
+    - organizing_pneumonia
+    must_include_report_terms:
+    - сотовая перестройка
+    - honeycombing
+    - фиброз
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: A007
+  name: Honeycombing + Traction Bronchiectasis
+  description: 'Right lower UIP pattern: honeycombing with traction bronchiectasis'
+  payload:
+    structured_findings:
+    - id: uip_001
+      pattern: honeycombing
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: subpleural
+      characteristics:
+        traction_bronchiectasis:
+          status: present
+    active_finding_id: uip_001
+    findings:
+    - honeycombing
+  expected:
+    must_include_diagnoses:
+    - probable_uip
+    must_not_include_diagnoses:
+    - fibrotic_nsip
+    must_include_report_terms:
+    - сотовая
+    - UIP
+    - тракционные бронхоэктазы
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: A008
+  name: Ground Glass + Reticulation + Subpleural Sparing
+  description: 'NSIP pattern: ground glass with reticulation, subpleural sparing'
+  payload:
+    structured_findings:
+    - id: nsip_001
+      pattern: ground_glass
+      location_context:
+        laterality: bilateral
+        cranio_caudal: lower
+        axial_distribution: peripheral
+      characteristics:
+        reticulation:
+          status: present
+        subpleural_sparing:
+          status: present
+    active_finding_id: nsip_001
+    findings:
+    - ground_glass
+  expected:
+    must_include_diagnoses:
+    - fibrotic_nsip
+    must_not_include_diagnoses:
+    - probable_uip
+    must_include_report_terms:
+    - NSIP
+    - сохранность субплевральной
+    - ground glass
+    - reticular
+    must_not_include_report_terms:
+    - сотовая
+    - honeycombing
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: A009
+  name: Air Trapping + Mosaic Attenuation
+  description: 'Fibrotic HP pattern: air trapping with mosaic attenuation'
+  payload:
+    structured_findings:
+    - id: hp_001
+      pattern: ground_glass
+      location_context:
+        laterality: bilateral
+        cranio_caudal: upper
+        axial_distribution: central
+      characteristics:
+        air_trapping:
+          status: present
+        mosaic_attenuation:
+          status: present
+    active_finding_id: hp_001
+    findings:
+    - ground_glass
+  expected:
+    must_include_diagnoses:
+    - fibrotic_hp
+    must_not_include_diagnoses:
+    - probable_uip
+    must_include_report_terms:
+    - гиперчувствительный пневмонит
+    - воздушная ловушка
+    - мозаичная плотность
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: A010
+  name: Centrilobular Nodules
+  description: Centrilobular nodules bilateral upper lobe
+  payload:
+    structured_findings:
+    - id: cln_001
+      pattern: tree_in_bud
+      location_context:
+        laterality: bilateral
+        cranio_caudal: upper
+        axial_distribution: central
+      characteristics: {}
+    active_finding_id: cln_001
+    findings:
+    - tree_in_bud
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - центрилобулярные узелки
+    - tree-in-bud
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: A011
+  name: Single Solitary Nodule
+  description: Right upper lobe solitary nodule, 8mm
+  payload:
+    structured_findings:
+    - id: nod_001
+      pattern: nodule
+      location_context:
+        laterality: right
+        cranio_caudal: upper
+        axial_distribution: peripheral
+      characteristics:
+        size:
+          status: present
+          value: 8mm
+    active_finding_id: nod_001
+    findings:
+    - nodule
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - узелок
+    - nodule
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: A012
+  name: Pleural Effusion
+  description: Left pleural effusion, moderate size
+  payload:
+    structured_findings:
+    - id: pe_001
+      pattern: pleural_effusion
+      location_context:
+        laterality: left
+        cranio_caudal: lower
+        axial_distribution: peripheral
+      characteristics:
+        size:
+          status: present
+          value: moderate
+    active_finding_id: pe_001
+    findings:
+    - pleural_effusion
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - плевральный выпот
+    - pleural effusion
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: A013
+  name: Lymphadenopathy
+  description: Hilar lymphadenopathy bilateral
+  payload:
+    structured_findings:
+    - id: lad_001
+      pattern: lymphadenopathy
+      location_context:
+        laterality: bilateral
+        cranio_caudal: middle
+        axial_distribution: central
+      characteristics:
+        size:
+          status: present
+          value: moderate
+    active_finding_id: lad_001
+    findings:
+    - lymphadenopathy
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - лимфаденопатия
+    - lymphadenopathy
+    - корни легких
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: A014
+  name: Pleural Thickening
+  description: Right pleural thickening
+  payload:
+    structured_findings:
+    - id: pt_001
+      pattern: pleural_thickening
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: peripheral
+      characteristics: {}
+    active_finding_id: pt_001
+    findings:
+    - pleural_thickening
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - утолщение плевры
+    - pleural thickening
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: B029
+  name: UIP + Organizing Pneumonia
+  description: 'Multi-track: right lower UIP + left upper pneumonia'
+  payload:
+    structured_findings:
+    - id: uip_track
+      pattern: honeycombing
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: subpleural
+      characteristics:
+        traction_bronchiectasis:
+          status: present
+    - id: op_track
+      pattern: consolidation
+      location_context:
+        laterality: left
+        cranio_caudal: upper
+        axial_distribution: peribronchovascular
+      characteristics:
+        air_bronchogram:
+          status: present
+    active_finding_id: uip_track
+    findings:
+    - honeycombing
+    - consolidation
+  expected:
+    must_include_diagnoses:
+    - probable_uip
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - UIP
+    - pneumonia
+    - независимых патологических
+    must_not_include_report_terms: []
+    must_have_separate_tracks: true
+    forbidden_phrases:
+    - сторонние
+    - merged
+  severity_if_fail: critical
+- id: B030
+  name: UIP + Emphysema
+  description: 'Multi-track: UIP right lower + emphysema bilateral'
+  payload:
+    structured_findings:
+    - id: uip_track
+      pattern: honeycombing
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: subpleural
+      characteristics:
+        traction_bronchiectasis:
+          status: present
+    - id: emph_track
+      pattern: ground_glass
+      location_context:
+        laterality: bilateral
+        cranio_caudal: upper
+        axial_distribution: central
+      characteristics:
+        air_trapping:
+          status: present
+    active_finding_id: uip_track
+    findings:
+    - honeycombing
+    - ground_glass
+  expected:
+    must_include_diagnoses:
+    - probable_uip
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - UIP
+    - emphysema
+    - воздушная ловушка
+    must_not_include_report_terms: []
+    must_have_separate_tracks: true
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: B031
+  name: Tuberculosis Cavity + Upper Lobe
+  description: Right upper lobe cavity with centrilobular nodules, TB pattern
+  payload:
+    structured_findings:
+    - id: tb_001
+      pattern: cavity
+      location_context:
+        laterality: right
+        cranio_caudal: upper
+        axial_distribution: subpleural
+      characteristics:
+        wall_thickness:
+          status: present
+          value: thick
+    active_finding_id: tb_001
+    findings:
+    - cavity
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - туберкулезный
+    - cavity
+    - верхняя доля
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: B032
+  name: Pneumonia + Pleural Effusion
+  description: 'Multi-track: right lower pneumonia + left pleural effusion'
+  payload:
+    structured_findings:
+    - id: pn_track
+      pattern: consolidation
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: central
+      characteristics:
+        air_bronchogram:
+          status: present
+    - id: pe_track
+      pattern: pleural_effusion
+      location_context:
+        laterality: left
+        cranio_caudal: lower
+        axial_distribution: peripheral
+      characteristics:
+        size:
+          status: present
+          value: moderate
+    active_finding_id: pn_track
+    findings:
+    - consolidation
+    - pleural_effusion
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - pneumonia
+    - pleural effusion
+    - независимых
+    must_not_include_report_terms: []
+    must_have_separate_tracks: true
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: B033
+  name: HP Pattern + Infection
+  description: Fibrotic HP bilateral + focal infiltrate
+  payload:
+    structured_findings:
+    - id: hp_track
+      pattern: ground_glass
+      location_context:
+        laterality: bilateral
+        cranio_caudal: upper
+        axial_distribution: central
+      characteristics:
+        air_trapping:
+          status: present
+        mosaic_attenuation:
+          status: present
+    - id: inf_track
+      pattern: consolidation
+      location_context:
+        laterality: right
+        cranio_caudal: lower
+        axial_distribution: central
+      characteristics: {}
+    active_finding_id: hp_track
+    findings:
+    - ground_glass
+    - consolidation
+  expected:
+    must_include_diagnoses:
+    - fibrotic_hp
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - hypersensitivity pneumonitis
+    - infection
+    must_not_include_report_terms: []
+    must_have_separate_tracks: true
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: B034
+  name: NSIP + Organizing Pneumonia
+  description: Fibrotic NSIP + focal pneumonia
+  payload:
+    structured_findings:
+    - id: nsip_track
+      pattern: ground_glass
+      location_context:
+        laterality: bilateral
+        cranio_caudal: lower
+        axial_distribution: peripheral
+      characteristics:
+        reticulation:
+          status: present
+        subpleural_sparing:
+          status: present
+    - id: op_track
+      pattern: consolidation
+      location_context:
+        laterality: left
+        cranio_caudal: upper
+        axial_distribution: peribronchovascular
+      characteristics: {}
+    active_finding_id: nsip_track
+    findings:
+    - ground_glass
+    - consolidation
+  expected:
+    must_include_diagnoses:
+    - fibrotic_nsip
+    must_not_include_diagnoses:
+    - probable_uip
+    must_include_report_terms:
+    - NSIP
+    - pneumonia
+    - сохранность субплевральной
+    must_not_include_report_terms: []
+    must_have_separate_tracks: true
+    forbidden_phrases: []
+  severity_if_fail: critical
+- id: B035
+  name: Multiple Independent Nodules
+  description: Bilateral upper lobe nodules, no fibrosis
+  payload:
+    structured_findings:
+    - id: nod_l
+      pattern: nodule
+      location_context:
+        laterality: left
+        cranio_caudal: upper
+        axial_distribution: peripheral
+      characteristics:
+        size:
+          status: present
+          value: 6mm
+    - id: nod_r
+      pattern: nodule
+      location_context:
+        laterality: right
+        cranio_caudal: upper
+        axial_distribution: peripheral
+      characteristics:
+        size:
+          status: present
+          value: 8mm
+    active_finding_id: nod_l
+    findings:
+    - nodule
+    - nodule
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - узелки
+    - nodules
+    must_not_include_report_terms: []
+    must_have_separate_tracks: true
+    forbidden_phrases: []
+  severity_if_fail: minor
+- id: B036
+  name: Cavity + Tree-in-Bud + Lymphadenopathy
+  description: 'TB-like pattern: cavity + TIB + lymphadenopathy'
+  payload:
+    structured_findings:
+    - id: tb_cavity
+      pattern: cavity
+      location_context:
+        laterality: right
+        cranio_caudal: upper
+        axial_distribution: subpleural
+      characteristics:
+        wall_thickness:
+          status: present
+          value: thick
+    - id: tb_tib
+      pattern: tree_in_bud
+      location_context:
+        laterality: bilateral
+        cranio_caudal: upper
+        axial_distribution: central
+      characteristics: {}
+    active_finding_id: tb_cavity
+    findings:
+    - cavity
+    - tree_in_bud
+  expected:
+    must_include_diagnoses: []
+    must_not_include_diagnoses: []
+    must_include_report_terms:
+    - туберкулезный
+    - cavity
+    - tree-in-bud
+    must_not_include_report_terms: []
+    must_have_separate_tracks: false
+    forbidden_phrases: []
+  severity_if_fail: critical

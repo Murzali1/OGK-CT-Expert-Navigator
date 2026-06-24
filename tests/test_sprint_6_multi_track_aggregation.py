@@ -172,8 +172,8 @@ class TestPerTrackDiagnostics:
         assert '1.' in impression
         assert '2.' in impression
 
-        # Should mention separate processes
-        assert ('отдельных' in impression.lower() or 'отдельные' in impression.lower() or 'separate' in impression.lower())
+        # Should mention independent processes
+        assert ('независимых' in impression.lower() or 'независимые' in impression.lower() or 'separate' in impression.lower())
 
     def test_no_mixing_in_description(self):
         """Verify descriptions don't mix between tracks."""

@@ -21,6 +21,7 @@ from .syndrome_formation_engine import SyndromeFormationEngine
 from .premature_completion_guard import PrematureCompletionGuard
 from .question_budget_tracker import QuestionBudgetTracker
 from .active_finding_manager import ActiveFindingManager
+from .finding_completion_detector import FindingCompletionDetector
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,7 @@ class WorkflowEngine:
         self.premature_completion_guard = PrematureCompletionGuard()
         self.question_budget_tracker = QuestionBudgetTracker()  # MULTI-TRACK: Per-finding question budgets
         self.active_finding_manager = ActiveFindingManager()  # SPRINT 4: Multi-finding navigation
+        self.completion_detector = FindingCompletionDetector()  # SPRINT 7: Finding completion detection
 
     def _run_per_finding_diagnostics(self, structured_findings: Optional[List] = None, registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, Dict]:
         """SPRINT 6: Run diagnostic pipeline per finding (not globally merged).
@@ -182,22 +184,26 @@ class WorkflowEngine:
                 'impression': local_impression
             })
 
-        # Aggregate description
+        # Aggregate description (remove duplicate headers)
         descriptions = []
         for track_result in per_track_results.values():
             if 'error' not in track_result:
                 desc = track_result.get('local_description', '')
                 if desc:
+                    # Strip "КТ-данные легких:" prefix if present (avoid duplicate headers in multi-track)
+                    if desc.startswith('КТ-данные легких:'):
+                        desc = desc.replace('КТ-данные легких:', '', 1).strip()
                     descriptions.append(desc)
 
-        aggregated_description = ' '.join(descriptions) if descriptions else 'Multiple findings analyzed'
+        # Join descriptions with single header
+        aggregated_description = 'КТ-данные легких: ' + ' '.join(descriptions) if descriptions else 'Multiple findings analyzed'
 
         # Build hierarchical conclusion
         if len(track_impressions) > 1:
-            conclusion = 'Выявлены множественные патологические изменения:\n'
+            conclusion = 'Выявлены два независимых патологических процесса:\n'
             for idx, impression in enumerate(track_impressions, 1):
                 conclusion += f"{idx}. {impression}\n"
-            conclusion += '\nДанные изменения расположены в разных зонах лёгких и должны рассматриваться как отдельные патологические процессы.'
+            conclusion += '\nДанные изменения расположены в разных анатомических зонах и имеют различный морфологический паттерн, поэтому их следует рассматривать как независимые патологические процессы, если клинические данные не указывают на единый процесс.'
         else:
             conclusion = track_impressions[0] if track_impressions else 'No diagnosis'
 
@@ -213,11 +219,11 @@ class WorkflowEngine:
 
         return aggregated_report
 
-    def _format_location_impression(self, location_ctx: Dict) -> str:
+    def _format_location_impression(self, location_ctx) -> str:
         """Format location context as clinical impression string in Russian.
 
         Args:
-            location_ctx: Location context dict
+            location_ctx: Location context dict or LocationContextModel Pydantic object
 
         Returns:
             Formatted location string for impression
@@ -227,8 +233,15 @@ class WorkflowEngine:
 
         parts = []
 
+        # Handle both dict and Pydantic model
+        def get_attr(obj, key, default=None):
+            if isinstance(obj, dict):
+                return obj.get(key, default)
+            else:
+                return getattr(obj, key, default)
+
         # Laterality
-        laterality = location_ctx.get('laterality')
+        laterality = get_attr(location_ctx, 'laterality')
         if laterality == 'right':
             parts.append('В правом лёгком')
         elif laterality == 'left':
@@ -237,7 +250,7 @@ class WorkflowEngine:
             parts.append('Билатерально')
 
         # Cranio-caudal
-        cranio = location_ctx.get('cranio_caudal')
+        cranio = get_attr(location_ctx, 'cranio_caudal')
         if cranio == 'upper':
             parts.append('верхняя доля')
         elif cranio == 'middle':
@@ -246,13 +259,15 @@ class WorkflowEngine:
             parts.append('нижняя доля')
 
         # Distribution
-        dist = location_ctx.get('axial_distribution')
+        dist = get_attr(location_ctx, 'axial_distribution')
         if dist == 'central':
             parts.append('центральные отделы')
         elif dist == 'peripheral':
             parts.append('периферические отделы')
         elif dist == 'subpleural':
             parts.append('субплевральные отделы')
+        elif dist == 'peribronchovascular':
+            parts.append('перибронховаскулярные отделы')
 
         return ', '.join(parts) if parts else 'В лёгких'
 
@@ -538,8 +553,67 @@ class WorkflowEngine:
             if state.get("is_complete", False)
         )
 
+        # SPRINT 7: Check if current finding is complete (clinically sufficient)
+        completion_offered = False
+        completion_data = None
+
+        if structured_findings and active_finding_id:
+            # Find active finding (structured_findings contains Pydantic models, not dicts)
+            active_finding = next(
+                (f for f in structured_findings if f.id == active_finding_id),
+                None
+            )
+
+            if active_finding:
+                pattern = active_finding.pattern
+                # Convert Pydantic characteristics to dict if needed
+                characteristics = (
+                    active_finding.characteristics
+                    if isinstance(active_finding.characteristics, dict)
+                    else (active_finding.characteristics.__dict__ if active_finding.characteristics else {})
+                )
+                location_context = active_finding.location_context
+
+                # Check completion using FindingCompletionDetector
+                completion_status = self.completion_detector.get_completion_status(pattern, characteristics)
+
+                # Get budget status
+                budget = self.question_budget_tracker.get_budget(pattern)
+                questions_asked = self.question_budget_tracker.get_questions_asked(active_finding_id)
+                budget_exhausted = self.question_budget_tracker.is_budget_exhausted(active_finding_id, pattern)
+
+                # Completion offered if:
+                # 1. Finding is clinically sufficient, OR
+                # 2. Question budget exhausted
+                if completion_status["is_sufficient"] or budget_exhausted:
+                    completion_offered = True
+                    # Convert location_context to dict for JSON serialization
+                    location_dict = (
+                        location_context.__dict__
+                        if location_context and hasattr(location_context, '__dict__')
+                        else location_context
+                    )
+                    completion_data = {
+                        "pattern": pattern,
+                        "location": location_dict,
+                        "confidence": completion_status["confidence"],
+                        "questions_asked": questions_asked,
+                        "budget": budget,
+                        "characteristics": characteristics,
+                        "recommendation": completion_status["recommendation"],
+                    }
+
+                    logger.info(
+                        f"[SPRINT 7] Completion offered for {active_finding_id} ({pattern}): "
+                        f"sufficient={completion_status['is_sufficient']}, "
+                        f"budget_exhausted={budget_exhausted}, "
+                        f"confidence={completion_status['confidence']:.2f}"
+                    )
+
         return {
             "next_question": next_question,
+            "completion_offered": completion_offered,
+            "completion_data": completion_data,
             "syndromes": detected_syndromes,
             "differential": differential_result,
             "report": report_result,

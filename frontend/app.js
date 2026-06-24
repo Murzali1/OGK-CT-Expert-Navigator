@@ -28,7 +28,13 @@ const state = {
 
     // SPRINT 4: Multi-finding navigation
     activeFindingId: null,   // Currently active finding (for multi-track workflow)
-    findingCounter: 0        // Counter for generating finding IDs
+    findingCounter: 0,       // Counter for generating finding IDs
+
+    // SPRINT 7: Completion tracking
+    completionOffered: false,  // Is completion card currently shown?
+    completionData: null,      // Data for completion card display
+    completedFindings: new Set(), // Set of completed finding IDs
+    completionSkipNextDisplay: false, // Skip completion card on next display (e.g., after Continue click)
 };
 
 const API_BASE_URL = 'http://localhost:8000';
@@ -120,9 +126,16 @@ themeToggle.addEventListener('click', toggleTheme);
 
 let lungMap = null;
 
+// SPRINT 7: Completion Card
+let completionCard = null;
+
 function initializeLungMap() {
     lungMap = new LungMapComponent('lungMapContainer', onLocationSelected);
     console.log('Lung map initialized');
+
+    // SPRINT 7: Initialize completion card
+    completionCard = new CompletionCard('completionCardContainer');
+    console.log('Completion card initialized');
 }
 
 function onLocationSelected(selection) {
@@ -470,6 +483,53 @@ if (markCompleteBtn) {
     });
 }
 
+// SPRINT 7: Completion card button handlers
+function onCompletionComplete() {
+    console.log('[SPRINT 7] onCompletionComplete() called');
+    state.completionOffered = false;
+    state.completionData = null;
+    if (state.activeFindingId) {
+        state.completedFindings.add(state.activeFindingId);
+    }
+    const unfinishedFinding = state.structuredFindings.find(f => !state.completedFindings.has(f.id));
+    if (unfinishedFinding) {
+        state.activeFindingId = unfinishedFinding.id;
+        updateDebugInfo();
+        analyzeFindings();
+    } else {
+        showAnalysisComplete(state.lastResponse);
+    }
+}
+
+function onCompletionAddAnother() {
+    console.log('[SPRINT 7] onCompletionAddAnother() called');
+    state.completionOffered = false;
+    state.completionData = null;
+    state.selectedLocation = null;
+    state.selectedPattern = null;
+    state.locationContext = null;
+    state.structuredFinding = null;
+    state.findingCounter++;
+    state.activeFindingId = `finding_${state.findingCounter}`;
+    updateDebugInfo();
+    hideAnalysisComplete();
+    clearResults();
+    lungMapSection.style.display = 'block';
+    locationChipSection.style.display = 'none';
+    patternSelectionSection.style.display = 'none';
+    updateStatus('➕ Add another finding — Select location', 'success');
+}
+
+function onCompletionContinue() {
+    console.log('[SPRINT 7] onCompletionContinue() called');
+    state.completionOffered = false;
+    state.completionData = null;
+    // SPRINT 7: Flag to skip completion card on next response (user explicitly chose to continue)
+    state.completionSkipNextDisplay = true;
+    analyzeFindings();
+    updateStatus('▶ Continuing clarification...', 'success');
+}
+
 // ===================================
 // Findings Log Display
 // ===================================
@@ -686,6 +746,28 @@ function displayResults(data) {
     // Enable Generate Report button if there are findings
     if (state.selectedFindings.size > 0) {
         generateReportBtn.disabled = false;
+    }
+
+    // SPRINT 7: Check if completion is offered
+    if (data.completion_offered && completionCard) {
+        // Skip showing completion card if user just clicked "Continue" or "Add Another"
+        if (state.completionSkipNextDisplay) {
+            console.log('[SPRINT 7] Completion offered, but skipping display (user dismissed)');
+            state.completionSkipNextDisplay = false;
+            // Fall through to show next question instead
+        } else {
+            console.log('[SPRINT 7] Completion offered, showing completion card');
+            state.completionOffered = true;
+            state.completionData = data.completion_data;
+
+            completionCard.show(
+                data.completion_data,
+                onCompletionComplete,
+                onCompletionAddAnother,
+                onCompletionContinue
+            );
+            return;
+        }
     }
 
     // Check if workflow is complete

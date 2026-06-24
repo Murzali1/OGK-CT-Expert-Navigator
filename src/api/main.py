@@ -211,6 +211,11 @@ class AnalysisResponse(BaseModel):
     active_finding_index: int = Field(0, description="Index of currently active structured_finding (for multi-finding workflow)")
     completed_findings_count: int = Field(0, description="Number of findings marked complete")
     current_finding_track: Optional[Dict[str, Any]] = Field(None, description="Current finding's track info (pattern, questions_asked, budget, status)")
+
+    # SPRINT 7: Finding Completion
+    completion_offered: bool = Field(False, description="Whether completion card should be shown to radiologist")
+    completion_data: Optional[Dict[str, Any]] = Field(None, description="Data for completion card display (pattern, confidence, characteristics, etc)")
+
     debug_state: Optional[DebugState] = Field(None, description="[TEMPORARY] Debug trace of location-derived features")
     debug_structured_finding: Optional[DebugStructuredFinding] = Field(None, description="[TEMPORARY] Debug trace of location-first structured finding workflow")
 
@@ -521,28 +526,39 @@ async def analyze(request: AnalysisRequest):
             print("="*100)
             print(f"Structured findings count: {len(request.structured_findings)}")
 
-            # Run per-track diagnostics
-            per_track_results = workflow_engine._run_per_finding_diagnostics(
-                request.structured_findings,
-                registry,
-                location_state
-            )
+            try:
+                # Run per-track diagnostics
+                per_track_results = workflow_engine._run_per_finding_diagnostics(
+                    request.structured_findings,
+                    registry,
+                    location_state
+                )
 
-            # Aggregate into multi-track report
-            aggregated_report = workflow_engine._aggregate_multi_track_report(
-                per_track_results,
-                request.structured_findings
-            )
+                # Aggregate into multi-track report
+                aggregated_report = workflow_engine._aggregate_multi_track_report(
+                    per_track_results,
+                    request.structured_findings
+                )
 
-            # Extract components with multi-track report
-            next_question_dict = workflow_result.get("next_question", {})
-            syndromes = []  # Multi-track doesn't use global syndromes
-            differential_dict = {}  # Multi-track doesn't use global differential
-            report_dict = aggregated_report  # Use aggregated report
-            workflow_status_dict = workflow_result.get("workflow_status", {})
+                # Extract components with multi-track report
+                next_question_dict = workflow_result.get("next_question", {})
+                syndromes = []  # Multi-track doesn't use global syndromes
+                differential_dict = {}  # Multi-track doesn't use global differential
+                report_dict = aggregated_report  # Use aggregated report
+                workflow_status_dict = workflow_result.get("workflow_status", {})
 
-            print("[SPRINT 6] Report aggregated with per-track impressions")
-            print("="*100 + "\n")
+                print("[SPRINT 6] Report aggregated with per-track impressions")
+                print("="*100 + "\n")
+            except Exception as e:
+                print("\n[MULTI-TRACK REPORT AGGREGATION] ERROR DETECTED")
+                print("="*100)
+                print(f"Exception type: {type(e).__name__}")
+                print(f"Exception message: {str(e)}")
+                print("="*100)
+                import traceback
+                traceback.print_exc()
+                print("="*100 + "\n")
+                raise
 
         else:
             # Single finding or no findings: use original global diagnostics
@@ -826,6 +842,9 @@ async def analyze(request: AnalysisRequest):
                 "reason": diagnostic_lock_dict.get("reason"),
                 "closest_competitor": diagnostic_lock_dict.get("closest_competitor")
             } if diagnostic_lock_dict else None,
+            # SPRINT 7: Finding completion
+            "completion_offered": workflow_result.get("completion_offered", False),
+            "completion_data": workflow_result.get("completion_data"),
             "debug_state": debug_state_dict,  # [TEMPORARY] Location-derived features trace
             "debug_structured_finding": debug_structured_finding_dict  # [TEMPORARY] Location-first structured finding trace
         }

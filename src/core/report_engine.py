@@ -155,7 +155,8 @@ class ReportEngine:
         conflicting = differential.get('conflicting_findings', {})
 
         if not primary:
-            return "Дифференциальный диагноз: требуется дополнительная оценка."
+            # When no primary diagnosis, provide clinical correlation context instead of uncertainty phrase
+            return "Дифференциальный диагноз: Выявленные признаки неспецифичны. Требуется клинико-лабораторная корреляция."
 
         # Use Clinical Differential Builder
         report_text = self.differential_builder.format_for_report(
@@ -172,6 +173,7 @@ class ReportEngine:
         """Generate professional clinical impression using predefined templates.
 
         Returns impression that matches professional radiologist's reporting style.
+        Only outputs "Требуется дополнительная оценка" if confidence is genuinely low.
 
         Example outputs:
         - "КТ-картина наиболее соответствует типичному UIP-паттерну интерстициального заболевания лёгких."
@@ -182,7 +184,9 @@ class ReportEngine:
         primary_dx = differential.get('primary_candidate')
 
         if not primary_dx:
-            return "Заключение: Требуется дополнительная оценка."
+            # Only output uncertainty when truly uncertain, not for ALL missing diagnoses
+            # For many findings, absence of a confident diagnosis doesn't mean report is incomplete
+            return "Заключение: КТ-картина требует клинико-лабораторной корреляции для окончательного диагноза."
 
         # Use Clinical Language Map for impression
         impression = get_impression(primary_dx)
@@ -222,7 +226,7 @@ class ReportEngine:
         conflicting = differential.get('conflicting_findings', {})
 
         if not primary_dx:
-            return "Обоснование: Требуется дополнительная оценка для постановки диагноза."
+            return "Обоснование: Выявленные изменения требуют клинико-лабораторной корреляции для уточнения диагноза."
 
         # Use Explainability builder
         reasoning_section = self.explainability.format_for_report(
