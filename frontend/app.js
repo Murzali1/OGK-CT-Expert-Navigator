@@ -24,7 +24,11 @@ const state = {
     selectedPattern: null,   // Selected pattern/finding
     locationContext: null,   // Derived location context
     structuredFinding: null,  // Complete structured finding with location + pattern
-    structuredFindings: []   // Array of structured findings
+    structuredFindings: [],   // Array of structured findings
+
+    // SPRINT 4: Multi-finding navigation
+    activeFindingId: null,   // Currently active finding (for multi-track workflow)
+    findingCounter: 0        // Counter for generating finding IDs
 };
 
 const API_BASE_URL = 'http://localhost:8000';
@@ -165,8 +169,10 @@ function onPatternSelected(patternId) {
         source: "map_click"
     };
 
-    // Push to structured findings array (new primary workflow)
-    state.structuredFindings = [state.structuredFinding];
+    // SPRINT 4: APPEND to structured findings array (instead of replacing)
+    // This preserves existing findings for multi-track workflow
+    state.structuredFindings.push(state.structuredFinding);
+    state.activeFindingId = state.structuredFinding.id;
 
     // DEBUG: Log structured finding creation
     console.log('\n========== LOCATION-FIRST: STRUCTURED FINDING CREATED ==========');
@@ -174,6 +180,8 @@ function onPatternSelected(patternId) {
     console.log('selected_region:', state.selectedLocation);
     console.log('selected_location_context:', state.locationContext);
     console.log('structured_finding_created:', state.structuredFinding);
+    console.log('[SPRINT 4] structuredFindings.length:', state.structuredFindings.length);
+    console.log('[SPRINT 4] All findings:', state.structuredFindings);
     console.log('================================================================\n');
 
     // Keep legacy findings array for debug purposes only
@@ -890,6 +898,96 @@ function showAnalysisComplete(data) {
     } else {
         setHTML('differentialSummary', '<p class="empty-state">Insufficient data for differential diagnosis</p>');
     }
+
+    // SPRINT 4: Add multi-finding navigation buttons
+    console.log('[SPRINT 4] showAnalysisComplete: Adding multi-finding navigation');
+
+    // Create action buttons container
+    const actionButtonsHtml = `
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+            <button id="addAnotherFindingBtn" class="btn" style="background-color: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+                + Add Another Finding
+            </button>
+            <button id="markCompleteBtn" class="btn" style="background-color: var(--success); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+                ✓ Mark Complete
+            </button>
+        </div>
+    `;
+
+    // Append to results summary
+    if (resultsSummary) {
+        resultsSummary.innerHTML += actionButtonsHtml;
+
+        // Attach event listeners
+        const addAnotherBtn = document.getElementById('addAnotherFindingBtn');
+        const markCompleteBtn = document.getElementById('markCompleteBtn');
+
+        if (addAnotherBtn) {
+            addAnotherBtn.addEventListener('click', addAnotherFinding);
+        }
+
+        if (markCompleteBtn) {
+            markCompleteBtn.addEventListener('click', () => {
+                console.log('[SPRINT 4] Mark Complete: Workflow finished');
+                updateStatus('✓ Workflow complete. Report ready.', 'success');
+            });
+        }
+    }
+}
+
+// SPRINT 4: Add another finding WITHOUT resetting workflow
+function addAnotherFinding() {
+    console.log('\n[SPRINT 4] addAnotherFinding: START');
+    console.log('[SPRINT 4] structuredFindings.length BEFORE:', state.structuredFindings.length);
+    console.log('[SPRINT 4] structuredFindings:', state.structuredFindings);
+
+    // CRITICAL: Do NOT call resetWorkflow() - that would destroy existing findings
+    // Instead: preserve structuredFindings, clear only selection for new finding
+
+    // Step 1: Preserve current structuredFindings array
+    console.log('[SPRINT 4] ✓ Preserving structuredFindings array (NOT calling resetWorkflow)');
+
+    // Step 2: Clear selections for NEW finding (not for existing ones)
+    state.selectedLocation = null;
+    state.selectedPattern = null;
+    state.locationContext = null;
+    state.structuredFinding = null;
+    state.selectedFindings.clear();
+    state.currentQuestion = null;
+    state.locationResponse = null;
+
+    // Step 3: Generate new finding ID
+    state.findingCounter++;
+    state.activeFindingId = `finding_${state.findingCounter}`;
+    console.log('[SPRINT 4] ✓ New finding ID:', state.activeFindingId);
+
+    // Step 4: Update UI - hide analysis complete, show location selection
+    hideAnalysisComplete();
+    clearResults();
+    updateFindingsLog();
+
+    // Step 5: Show location selection and pattern sections
+    locationChipSection.style.display = 'none';
+    patternSelectionSection.style.display = 'none';
+
+    // Clear pattern button selection
+    patternOptionBtns.forEach(btn => btn.classList.remove('selected'));
+
+    // Enable pattern buttons
+    updatePatternButtonState();
+
+    // Reset lung map for new selection
+    if (lungMap) {
+        lungMap.clearSelection();
+    }
+
+    // Step 6: Log verification (this proves no reset occurred)
+    console.log('[SPRINT 4] ✓ NEW FINDING ADDED - NO WORKFLOW RESET');
+    console.log('[SPRINT 4] structuredFindings.length AFTER:', state.structuredFindings.length);
+    console.log('[SPRINT 4] Existing findings preserved:', state.structuredFindings);
+    console.log('[SPRINT 4] Ready to select location for new finding...\n');
+
+    updateStatus('✓ Ready to add another finding. Select location.', 'success');
 }
 
 function showReportModal(data) {
