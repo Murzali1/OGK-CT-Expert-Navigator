@@ -18,6 +18,8 @@ from .diagnostic_sufficiency_engine import DiagnosticSufficiencyEngine
 from .diagnostic_lock_engine import DiagnosticLockEngine
 from .location_evidence_adapter import LocationEvidenceAdapter
 from .syndrome_formation_engine import SyndromeFormationEngine
+from .premature_completion_guard import PrematureCompletionGuard
+from .question_budget_tracker import QuestionBudgetTracker
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +45,8 @@ class WorkflowEngine:
         self.diagnostic_lock_engine = DiagnosticLockEngine()
         self.location_evidence_adapter = LocationEvidenceAdapter()
         self.syndrome_formation_engine = SyndromeFormationEngine()
+        self.premature_completion_guard = PrematureCompletionGuard()
+        self.question_budget_tracker = QuestionBudgetTracker()  # MULTI-TRACK: Per-finding question budgets
 
     def execute_workflow(self, findings: Set[str], registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, any]:
         """Execute complete diagnostic workflow.
@@ -169,12 +173,34 @@ class WorkflowEngine:
         # Step 1c: Question Engine - Determine next question (differential-driven + location-first + syndrome-constrained)
         # Only skip questioning for UIP early sufficiency (not other diagnoses)
         if leading_diagnosis_early == "probable_uip" and diagnostic_sufficiency_early.get("sufficient"):
-            next_question = {
-                "type": "complete",
-                "question": "Analysis Complete",
-                "target_feature": None,
-                "reason": "UIP pattern mathematically secured"
-            }
+            # CRITICAL: Before marking complete, check if all critical questions are answered
+            # This prevents premature completion when focal honeycombing or other incomplete scenarios exist
+            can_complete, blocking_question = self.premature_completion_guard.should_complete(
+                findings_set=findings,
+                location_state=location_state,
+                syndrome_result=syndrome_formation_result.__dict__ if syndrome_formation_result else None,
+                differential=differential_early,
+                diagnostic_sufficiency=diagnostic_sufficiency_early
+            )
+
+            if can_complete:
+                next_question = {
+                    "type": "complete",
+                    "question": "Analysis Complete",
+                    "target_feature": None,
+                    "reason": "UIP pattern mathematically secured"
+                }
+            else:
+                # Cannot complete yet - guard identified missing critical questions
+                next_question = self.question_engine.select_next_question(
+                    findings,
+                    pattern_state,
+                    clinical_facts_registry=registry,
+                    differential=differential_early,
+                    location_state=location_state,
+                    evidence_scores=evidence_scores,
+                    syndrome_result=syndrome_formation_result
+                )
         else:
             # Standard workflow: ask next diagnostic question
             next_question = self.question_engine.select_next_question(

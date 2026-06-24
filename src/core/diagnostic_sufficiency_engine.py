@@ -485,3 +485,157 @@ class DiagnosticSufficiencyEngine:
                 missing.append(feature)
 
         return missing[:5]  # Return top 5 missing features
+
+    def evaluate_per_finding_sufficiency(
+        self,
+        finding_id: str,
+        pattern: str,
+        local_findings: Set[str],
+        location_context: Optional[Dict] = None,
+        registry=None,
+    ) -> Dict:
+        """
+        Evaluate diagnostic sufficiency for a single structured finding (not global).
+
+        In multi-finding workflow, each finding is questioned independently.
+        This method evaluates whether a SINGLE finding has gathered enough evidence
+        to be marked "complete" for diagnostic purposes.
+
+        Args:
+            finding_id: Unique ID for this structured finding
+            pattern: Primary pattern for this finding (e.g., "honeycombing")
+            local_findings: Set of findings gathered specifically for this finding
+            location_context: Location context dict for this finding
+            registry: Optional ClinicalFactsRegistry for checking derived features
+
+        Returns:
+        {
+            'finding_id': str,
+            'pattern': str,
+            'sufficient': bool,
+            'leading_diagnosis': str or None,
+            'confidence_level': 'low'|'moderate'|'high',
+            'reason': str,
+            'required_features_met': list,
+            'required_features_missing': list,
+            'strong_support_count': int,
+            'critical_exclusions_violated': list,
+            'confidence_score': float,
+        }
+        """
+        # In multi-finding context, we can't determine diagnosis from ONE finding alone
+        # However, we CAN determine if THIS FINDING has been sufficiently characterized
+        # to allow moving to another finding or completing the workflow
+
+        # Key question: Does this finding have enough detail to be clinically meaningful?
+        # For complex patterns (honeycombing, reticulation), need at least:
+        # - Primary pattern confirmed
+        # - Location characterized (laterality, extent, distribution)
+        # - Key characteristics answered (bilateral?, diffuse?, symmetric?)
+
+        result = {
+            "finding_id": finding_id,
+            "pattern": pattern,
+            "sufficient": False,
+            "leading_diagnosis": None,
+            "confidence_level": "low",
+            "reason": "",
+            "required_features_met": [],
+            "required_features_missing": [],
+            "strong_support_count": 0,
+            "critical_exclusions_violated": [],
+            "confidence_score": 0.0,
+        }
+
+        # For simple patterns (pleural_effusion, pneumothorax):
+        # Sufficiency = pattern confirmed + presence/absence determined
+        # Typically 1-2 questions
+
+        simple_patterns = {"pleural_effusion", "pleural_thickening", "pneumothorax", "atelectasis"}
+        if pattern in simple_patterns:
+            # For simple patterns, presence alone is sufficient
+            if pattern in local_findings:
+                result["sufficient"] = True
+                result["confidence_level"] = "high"
+                result["confidence_score"] = 0.85
+                result["reason"] = f"✓ Finding {pattern} sufficiently characterized"
+                result["required_features_met"] = [pattern]
+                return result
+
+        # For intermediate patterns (ground_glass, nodule, cavity):
+        # Need pattern confirmed (can be sufficient with pattern alone)
+        # Additional characteristics increase confidence
+        intermediate_patterns = {"ground_glass", "nodule", "cavity", "bronchiectasis", "tree_in_bud", "air_trapping"}
+        if pattern in intermediate_patterns:
+            # Check if pattern is present
+            if pattern not in local_findings:
+                result["reason"] = f"Pattern {pattern} not confirmed in local findings"
+                return result
+
+            # Pattern confirmed - always sufficient for intermediate
+            characteristics_count = len(local_findings) - 1  # Subtract pattern itself
+
+            result["sufficient"] = True
+            result["confidence_level"] = "high" if characteristics_count >= 2 else "moderate"
+            result["confidence_score"] = 0.65 + (0.1 * min(characteristics_count, 3))
+            result["reason"] = f"✓ Finding {pattern} confirmed" + (f" with {characteristics_count} additional features" if characteristics_count > 0 else "")
+            result["required_features_met"] = [pattern]
+            return result
+
+        # For complex patterns (honeycombing, reticulation, traction_bronchiectasis):
+        # Need more extensive characterization
+        # Minimum: pattern + distribution + extent + bilateral/symmetric assessment
+        complex_patterns = {"honeycombing", "reticulation", "traction_bronchiectasis",
+                          "architectural_distortion", "mosaic_attenuation"}
+        if pattern in complex_patterns:
+            # Check if pattern is present
+            if pattern not in local_findings:
+                result["reason"] = f"Pattern {pattern} not confirmed in local findings"
+                return result
+
+            result["required_features_met"] = [pattern]
+
+            # For complex ILD patterns, we need several characteristics to be sufficient:
+            # 1. Distribution assessment (bilateral/unilateral, symmetric/asymmetric)
+            # 2. Extent assessment (focal/multifocal/diffuse)
+            # 3. Location characteristics (upper/lower, subpleural/central)
+            # 4. Supporting findings (reticulation, traction, etc.)
+
+            # Key discrimination questions for ILD patterns
+            key_characteristics = {
+                # Distribution markers
+                "bilateral_distribution", "symmetric_distribution", "unilateral_distribution",
+                "focal_process", "multifocal_process", "diffuse_process", "diffuse_distribution",
+                # Lobe predominance
+                "upper_lobe_predominance", "lower_lobe_predominance", "basal_predominance",
+                "upper_mid_predominance", "mid_lobe_location",
+                # Subpleural characteristics
+                "subpleural_distribution", "subpleural_sparing",
+                # Architectural patterns
+                "reticulation", "traction_bronchiectasis", "architectural_distortion",
+                # HP-specific
+                "air_trapping", "mosaic_attenuation", "centrilobular_nodules",
+                # Other ILD markers
+                "ground_glass", "consolidation", "air_bronchogram",
+                "halo_sign", "reverse_halo"
+            }
+
+            characteristics_found = len(local_findings & key_characteristics)
+
+            # For complex patterns: pattern + at least 2 key characteristics = sufficient
+            # This allows focal honeycombing + bilateral/diffuse to be sufficient
+            if characteristics_found >= 2:
+                result["sufficient"] = True
+                result["confidence_level"] = "high" if characteristics_found >= 4 else "moderate"
+                result["confidence_score"] = 0.60 + (0.05 * min(characteristics_found, 8))
+                result["reason"] = f"✓ Complex pattern {pattern} characterized ({characteristics_found} key features)"
+                result["required_features_met"] = [pattern]
+                return result
+            else:
+                result["reason"] = f"✗ Complex pattern {pattern} needs more characterization ({characteristics_found}/2+ key features)"
+                result["required_features_missing"] = list(key_characteristics - local_findings)[:3]
+                return result
+
+        # Default: unknown pattern
+        result["reason"] = f"Unknown pattern: {pattern}"
+        return result

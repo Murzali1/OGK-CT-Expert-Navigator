@@ -88,6 +88,11 @@ class StructuredFinding(BaseModel):
     characteristics: Dict[str, Any] = Field(default_factory=dict, description="Pattern characteristics")
     source: Optional[str] = Field("map_click", description="Source of finding (map_click, user_input, etc)")
 
+    # MULTI-TRACK WORKFLOW: Local state per finding
+    finding_state: str = Field("active", description="State: 'active' | 'complete' | 'skipped'")
+    questions_answered: int = Field(0, description="Number of questions answered for this finding")
+    local_sufficiency: Optional[Dict[str, Any]] = Field(None, description="Per-finding sufficiency evaluation")
+
 
 class AnalysisRequest(BaseModel):
     """Request for diagnostic analysis."""
@@ -200,6 +205,11 @@ class AnalysisResponse(BaseModel):
     registry_state: Optional[RegistryState] = Field(None, description="Current registry state for session persistence")
     location_state: Optional[LocationStateModel] = Field(None, description="Current location state for session persistence")
     diagnostic_lock: Optional[DiagnosticLock] = Field(None, description="Early termination lock status")
+
+    # MULTI-TRACK WORKFLOW FIELDS
+    active_finding_index: int = Field(0, description="Index of currently active structured_finding (for multi-finding workflow)")
+    completed_findings_count: int = Field(0, description="Number of findings marked complete")
+    current_finding_track: Optional[Dict[str, Any]] = Field(None, description="Current finding's track info (pattern, questions_asked, budget, status)")
     debug_state: Optional[DebugState] = Field(None, description="[TEMPORARY] Debug trace of location-derived features")
     debug_structured_finding: Optional[DebugStructuredFinding] = Field(None, description="[TEMPORARY] Debug trace of location-first structured finding workflow")
 
