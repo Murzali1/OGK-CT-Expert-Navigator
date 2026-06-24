@@ -1113,11 +1113,6 @@ function storeAnswerInActiveFinding(targetFeature, answerValue, answerType) {
         activeFinding.characteristics = {};
     }
 
-    // Initialize questions_answered array if missing
-    if (!activeFinding.questions_answered) {
-        activeFinding.questions_answered = [];
-    }
-
     // Determine presence/absence based on answerType
     let presence = 'unknown';
     if (answerType === 'positive' || answerValue === 'yes') {
@@ -1134,11 +1129,6 @@ function storeAnswerInActiveFinding(targetFeature, answerValue, answerType) {
         value: answerValue,
         source: 'user_input'
     };
-
-    // Track answered questions
-    if (!activeFinding.questions_answered.includes(targetFeature)) {
-        activeFinding.questions_answered.push(targetFeature);
-    }
 
     console.log('[SPRINT 5] Answer stored in active finding:');
     console.log('  findingId:', activeFinding.id);
