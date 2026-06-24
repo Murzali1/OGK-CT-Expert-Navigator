@@ -81,6 +81,10 @@ const reportModal = document.getElementById('reportModal');
 const reportContent = document.getElementById('reportContent');
 const closeReportBtn = document.getElementById('closeReportBtn');
 
+// SPRINT 6: Multi-track controls
+const addAnotherFindingBtn = document.getElementById('addAnotherFindingBtn');
+const markCompleteBtn = document.getElementById('markCompleteBtn');
+
 console.log('=== DOM ELEMENTS INITIALIZED ===');
 console.log('Findings log:', findingsLog ? 'YES' : 'NO');
 console.log('Quick start buttons: will be queried in init()');
@@ -173,6 +177,7 @@ function onPatternSelected(patternId) {
     // This preserves existing findings for multi-track workflow
     state.structuredFindings.push(state.structuredFinding);
     state.activeFindingId = state.structuredFinding.id;
+    updateDebugInfo();  // Update debug info for E2E tests
 
     // DEBUG: Log structured finding creation
     console.log('\n========== LOCATION-FIRST: STRUCTURED FINDING CREATED ==========');
@@ -452,6 +457,19 @@ if (reportModal) {
     });
 }
 
+// SPRINT 6: Multi-track button handlers
+if (addAnotherFindingBtn) {
+    addAnotherFindingBtn.addEventListener('click', () => {
+        addAnotherFinding();
+    });
+}
+
+if (markCompleteBtn) {
+    markCompleteBtn.addEventListener('click', () => {
+        markFindingComplete();
+    });
+}
+
 // ===================================
 // Findings Log Display
 // ===================================
@@ -706,8 +724,9 @@ function displayResults(data) {
                 nq.allowed_answers.forEach(answer => {
                     if (answer && answer.label && answer.value) {
                         const typeClass = `answer-btn-${answer.type || 'default'}`;
+                        const testId = answer.value === 'true' ? 'answer-yes' : answer.value === 'false' ? 'answer-no' : `answer-${answer.value}`;
                         questionHtml += `
-                            <button class="answer-btn ${typeClass}" data-answer-value="${escapeHtml(answer.value)}" data-answer-type="${escapeHtml(answer.type)}">
+                            <button class="answer-btn ${typeClass}" data-answer-value="${escapeHtml(answer.value)}" data-answer-type="${escapeHtml(answer.type)}" data-testid="${testId}">
                                 ${escapeHtml(answer.label)}
                             </button>
                         `;
@@ -972,6 +991,7 @@ function addAnotherFinding() {
     state.findingCounter++;
     state.activeFindingId = `finding_${state.findingCounter}`;
     console.log('[SPRINT 4] ✓ New finding ID:', state.activeFindingId);
+    updateDebugInfo();  // Update debug info for E2E tests
 
     // Step 4: Update UI - hide analysis complete, show location selection
     hideAnalysisComplete();
@@ -1260,6 +1280,19 @@ function updateStatus(message, type = 'success') {
         statusIndicator.classList.add('loading');
     } else if (type === 'error') {
         statusIndicator.classList.add('error');
+    }
+}
+
+// SPRINT 6: Update debug info for E2E tests
+function updateDebugInfo() {
+    const activeFindingEl = document.querySelector('[data-testid="active-finding-id"]');
+    const structuredFindingsCountEl = document.querySelector('[data-testid="structured-findings-count"]');
+
+    if (activeFindingEl) {
+        activeFindingEl.textContent = state.activeFindingId || 'none';
+    }
+    if (structuredFindingsCountEl) {
+        structuredFindingsCountEl.textContent = String(state.structuredFindings.length);
     }
 }
 

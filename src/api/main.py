@@ -232,6 +232,15 @@ async def get_status():
     }
 
 
+@app.get("/health",
+          tags=["Health"],
+          summary="Simple health check (for Playwright)",
+          description="Quick GET health check for test infrastructure")
+async def health_get():
+    """Simple GET health check for E2E tests."""
+    return {"status": "ok"}
+
+
 @app.post("/health",
           response_model=HealthResponse,
           tags=["Health"],

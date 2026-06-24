@@ -46,16 +46,16 @@
                 <div id="patternSelectionSection" class="pattern-selection-section" style="display: none;">
                     <h3>What do you see here?</h3>
                     <div id="patternSelectionGrid" class="pattern-selection-grid">
-                        <button class="pattern-option-btn" data-pattern="ground_glass">Ground Glass</button>
-                        <button class="pattern-option-btn" data-pattern="consolidation">Consolidation</button>
-                        <button class="pattern-option-btn" data-pattern="reticulation">Reticulation</button>
-                        <button class="pattern-option-btn" data-pattern="honeycombing">Honeycombing</button>
-                        <button class="pattern-option-btn" data-pattern="traction_bronchiectasis">Traction</button>
-                        <button class="pattern-option-btn" data-pattern="nodules">Nodules</button>
-                        <button class="pattern-option-btn" data-pattern="centrilobular_nodules">Centrilobular</button>
-                        <button class="pattern-option-btn" data-pattern="cavity">Cavity</button>
-                        <button class="pattern-option-btn" data-pattern="pleural_thickening">Pleural Thick</button>
-                        <button class="pattern-option-btn" data-pattern="pleural_effusion">Pleural Effusion</button>
+                        <button class="pattern-option-btn" data-pattern="ground_glass" data-testid="pattern-ground-glass">Ground Glass</button>
+                        <button class="pattern-option-btn" data-pattern="consolidation" data-testid="pattern-consolidation">Consolidation</button>
+                        <button class="pattern-option-btn" data-pattern="reticulation" data-testid="pattern-reticulation">Reticulation</button>
+                        <button class="pattern-option-btn" data-pattern="honeycombing" data-testid="pattern-honeycombing">Honeycombing</button>
+                        <button class="pattern-option-btn" data-pattern="traction_bronchiectasis" data-testid="pattern-traction">Traction</button>
+                        <button class="pattern-option-btn" data-pattern="nodules" data-testid="pattern-nodules">Nodules</button>
+                        <button class="pattern-option-btn" data-pattern="centrilobular_nodules" data-testid="pattern-centrilobular">Centrilobular</button>
+                        <button class="pattern-option-btn" data-pattern="cavity" data-testid="pattern-cavity">Cavity</button>
+                        <button class="pattern-option-btn" data-pattern="pleural_thickening" data-testid="pattern-pleural-thickening">Pleural Thick</button>
+                        <button class="pattern-option-btn" data-pattern="pleural_effusion" data-testid="pattern-pleural-effusion">Pleural Effusion</button>
                     </div>
                 </div>
 
@@ -64,12 +64,12 @@
                     <h3>Как расположен этот паттерн в выбранной зоне?</h3>
                     <p class="distribution-description">Выберите характер распределения паттерна</p>
                     <div id="distributionSelectionGrid" class="distribution-selection-grid">
-                        <button class="distribution-option-btn" data-distribution="subpleural">Subpleural</button>
-                        <button class="distribution-option-btn" data-distribution="central">Central</button>
-                        <button class="distribution-option-btn" data-distribution="peribronchovascular">Peribronchovascular</button>
-                        <button class="distribution-option-btn" data-distribution="centrilobular">Centrilobular</button>
-                        <button class="distribution-option-btn" data-distribution="diffuse">Diffuse</button>
-                        <button class="distribution-option-btn" data-distribution="uncertain">Uncertain</button>
+                        <button class="distribution-option-btn" data-distribution="subpleural" data-testid="distribution-subpleural">Subpleural</button>
+                        <button class="distribution-option-btn" data-distribution="central" data-testid="distribution-central">Central</button>
+                        <button class="distribution-option-btn" data-distribution="peribronchovascular" data-testid="distribution-peribronchovascular">Peribronchovascular</button>
+                        <button class="distribution-option-btn" data-distribution="centrilobular" data-testid="distribution-centrilobular">Centrilobular</button>
+                        <button class="distribution-option-btn" data-distribution="diffuse" data-testid="distribution-diffuse">Diffuse</button>
+                        <button class="distribution-option-btn" data-distribution="uncertain" data-testid="distribution-uncertain">Uncertain</button>
                     </div>
                 </div>
 
@@ -86,9 +86,15 @@
 
                 <!-- Action Buttons -->
                 <div class="workflow-actions">
-                    <button id="generateReportBtn" class="generate-report-btn" disabled title="Generate full CT report">📋 Generate Report</button>
-                    <button id="resetBtn" class="reset-btn">Reset</button>
+                    <button id="generateReportBtn" class="generate-report-btn" disabled title="Generate full CT report" data-testid="generate-report">📋 Generate Report</button>
+                    <button id="resetBtn" class="reset-btn" data-testid="reset-workflow">Reset</button>
                     <button id="debugAnalyzeBtn" class="debug-btn" title="Debug: Manual analyze">Debug</button>
+                </div>
+
+                <!-- Debug Info (Hidden, for E2E tests) -->
+                <div class="debug-info" style="display: none; margin-top: 20px; font-size: 11px; opacity: 0.5;">
+                    <div data-testid="active-finding-id"></div>
+                    <div data-testid="structured-findings-count"></div>
                 </div>
             </section>
 
@@ -97,7 +103,7 @@
                 <!-- Large Question Card (Main Focus) -->
                 <div id="questionSection" class="guided-question-card result-card">
                     <h3 class="card-title">Next Question</h3>
-                    <div id="nextQuestion" class="card-content guided-question-content">
+                    <div id="nextQuestion" class="card-content guided-question-content" data-testid="current-question">
                         <p class="empty-state">👈 Select a starting pattern to begin guided workflow</p>
                     </div>
                 </div>
@@ -133,6 +139,16 @@
                                 </div>
                             </div>
 
+                            <!-- Multi-Track Controls -->
+                            <div class="multi-track-controls" style="margin-top: 15px; display: flex; gap: 10px;">
+                                <button id="addAnotherFindingBtn" class="add-finding-btn" data-testid="add-another-finding">
+                                    ➕ Add Another Finding
+                                </button>
+                                <button id="markCompleteBtn" class="mark-complete-btn" data-testid="mark-finding-complete">
+                                    ✓ Mark Complete & Generate
+                                </button>
+                            </div>
+
                             <!-- Generate Report Button -->
                             <button id="generateReportFromCompleteBtn" class="generate-report-main-btn">
                                 📄 Сформировать полный протокол
@@ -161,14 +177,14 @@
                 </div>
 
                 <!-- Full Report Modal -->
-                <div id="reportModal" class="report-modal" style="display: none;">
+                <div id="reportModal" class="report-modal" style="display: none;" data-testid="report-modal">
                     <div class="report-modal-content">
                         <div class="report-modal-header">
                             <h2>КТ-Протокол</h2>
                             <button id="closeReportBtn" class="close-report-btn">✕</button>
                         </div>
                         <div class="report-modal-body">
-                            <div id="reportContent" class="report-content">
+                            <div id="reportContent" class="report-content" data-testid="report-impression">
                                 <p class="empty-state">Report will appear here</p>
                             </div>
                         </div>

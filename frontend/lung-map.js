@@ -135,6 +135,9 @@ class LungMapComponent {
         rect.setAttribute('height', height);
         rect.setAttribute('class', 'lung-zone');
         rect.setAttribute('data-zone-id', zoneId);
+        // E2E testing: data-testid on SVG rect for Playwright selector (convert underscores to dashes)
+        const testid = `region-${zoneId.replace(/_/g, '-')}`;
+        rect.setAttribute('data-testid', testid);
         rect.setAttribute('fill', 'var(--bg-secondary)');
 
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
