@@ -20,6 +20,7 @@ from .location_evidence_adapter import LocationEvidenceAdapter
 from .syndrome_formation_engine import SyndromeFormationEngine
 from .premature_completion_guard import PrematureCompletionGuard
 from .question_budget_tracker import QuestionBudgetTracker
+from .active_finding_manager import ActiveFindingManager
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +48,7 @@ class WorkflowEngine:
         self.syndrome_formation_engine = SyndromeFormationEngine()
         self.premature_completion_guard = PrematureCompletionGuard()
         self.question_budget_tracker = QuestionBudgetTracker()  # MULTI-TRACK: Per-finding question budgets
+        self.active_finding_manager = ActiveFindingManager()  # SPRINT 4: Multi-finding navigation
 
     def execute_workflow(self, findings: Set[str], registry: Optional[ClinicalFactsRegistry] = None, location_state: Optional[LocationState] = None) -> Dict[str, any]:
         """Execute complete diagnostic workflow.
@@ -305,6 +307,10 @@ class WorkflowEngine:
                 "location_missing": location_state.location_context.get_missing_fields(),
                 "diagnostic_sufficiency": diagnostic_sufficiency.get("sufficient", False),
                 "active_syndrome": syndrome_formation_result.primary_syndrome,
+                # SPRINT 4: Multi-finding navigation state
+                "active_finding_id": self.active_finding_manager.get_active(),
+                "all_findings_status": self.active_finding_manager.get_all_status(),
+                "has_incomplete_findings": self.active_finding_manager.has_incomplete_findings(),
             }
         }
 

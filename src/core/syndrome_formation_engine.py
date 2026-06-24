@@ -205,9 +205,9 @@ class SyndromeFormationEngine:
             "localized_inflammatory_syndrome": SyndromeProfile(
                 name="localized_inflammatory_syndrome",
                 description="Focal, asymmetric inflammatory/consolidative process",
-                required_findings={"ground_glass_predominance", "consolidation"},
-                supporting_findings={"air_bronchogram", "halo", "reverse_halo"},
-                location_features={"extent": "focal", "symmetry": "asymmetric"},
+                required_findings={"ground_glass", "consolidation"},  # Match actual finding names
+                supporting_findings={"air_bronchogram", "halo_sign", "reverse_halo"},  # Match actual finding names
+                location_features={"extent": "focal"},  # Asymmetry optional, focal is key
                 primary_diagnoses=[
                     "organizing_pneumonia",
                     "acute_infection",

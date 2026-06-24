@@ -523,9 +523,10 @@ async function analyzeFindings() {
 
         // HARD RESET: structured_findings is now the PRIMARY source
         // Legacy findings array is only for debug/backward compatibility
+        // CRITICAL: ALWAYS include findings field (even if empty) - API requires it
         const requestPayload = {
-            structured_findings: state.structuredFindings && state.structuredFindings.length > 0 ? state.structuredFindings : null,
-            findings: findings  // Legacy, only for debug
+            findings: findings,  // REQUIRED by API (even if empty array)
+            structured_findings: state.structuredFindings && state.structuredFindings.length > 0 ? state.structuredFindings : null
         };
 
         // HARD RESET: Validate structured_findings in production - DO NOT SILENTLY FAIL

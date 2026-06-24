@@ -1,327 +1,169 @@
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=10.0, breakdown={'honeycombing': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 10.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -8.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=10.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8, 'air_trapping': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=6.0, breakdown={'honeycombing': -4, 'air_trapping': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 10.0
-fibrotic_hp = 6.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_nsip = -6.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=2.0, breakdown={'honeycombing': 10, 'mosaic_attenuation': -8, 'traction_bronchiectasis': 8, 'air_trapping': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=16.0, breakdown={'honeycombing': -4, 'mosaic_attenuation': 10, 'air_trapping': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_hp = 16.0
-probable_uip = 2.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_nsip = -6.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=10.0, breakdown={'honeycombing': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 10.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -8.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6, 'honeycombing': 10, 'subpleural_sparing': -10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=5.0, breakdown={'honeycombing': -4, 'subpleural_sparing': 9}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=18.0, breakdown={'ground_glass_predominance': 8, 'subpleural_sparing': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-4.0, breakdown={'ground_glass_predominance': 4, 'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_nsip = 18.0
-fibrotic_hp = 5.0
-localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = -4.0
-probable_uip = -6.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'basal_predominance': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-12.0, breakdown={'honeycombing': -4, 'basal_predominance': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = -8.0
-fibrotic_hp = -12.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'basal_predominance': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-19.0, breakdown={'honeycombing': -4, 'lower_lobe_predominance': -7, 'basal_predominance': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=-8.0, breakdown={'lower_lobe_predominance': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = -8.0
-organizing_pneumonia = -8.0
-fibrotic_hp = -19.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=2.0, breakdown={'honeycombing': 10, 'mosaic_attenuation': -8, 'traction_bronchiectasis': 8, 'air_trapping': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=16.0, breakdown={'honeycombing': -4, 'mosaic_attenuation': 10, 'air_trapping': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_hp = 16.0
-probable_uip = 2.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_nsip = -6.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-16.0, breakdown={'mosaic_attenuation': -8, 'air_trapping': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=20.0, breakdown={'mosaic_attenuation': 10, 'air_trapping': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_hp = 20.0
-localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = 0.0
-fibrotic_nsip = -6.0
-probable_uip = -16.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'honeycombing': 10, 'mosaic_attenuation': -8, 'air_trapping': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=16.0, breakdown={'honeycombing': -4, 'mosaic_attenuation': 10, 'air_trapping': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_hp = 16.0
-localized_fibrotic_scar_pattern = 0.0
-probable_uip = -6.0
-fibrotic_nsip = -6.0
-organizing_pneumonia = -8.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'symmetric_distribution': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_nsip = 8.0
-probable_uip = 0.0
-fibrotic_hp = 0.0
-localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = 0.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-10.0, breakdown={'subpleural_sparing': -10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=9.0, breakdown={'subpleural_sparing': 9}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=18.0, breakdown={'symmetric_distribution': 8, 'subpleural_sparing': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_nsip = 18.0
-fibrotic_hp = 9.0
-localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = 0.0
-probable_uip = -10.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=2.0, breakdown={'honeycombing': 10, 'air_trapping': -8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=6.0, breakdown={'honeycombing': -4, 'air_trapping': 10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-6.0, breakdown={'air_trapping': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-8.0, breakdown={'honeycombing': -8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_hp = 6.0
-probable_uip = 2.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_nsip = -6.0
-organizing_pneumonia = -8.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=18.0, breakdown={'honeycombing': 10, 'traction_bronchiectasis': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 18.0
-fibrotic_nsip = 0.0
-localized_fibrotic_scar_pattern = 0.0
-fibrotic_hp = -4.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-10.0, breakdown={'centrilobular_nodules': -10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=8.0, breakdown={'centrilobular_nodules': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=-7.0, breakdown={'centrilobular_nodules': -7}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=0.0, breakdown={}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-fibrotic_hp = 8.0
-localized_fibrotic_scar_pattern = 0.0
-organizing_pneumonia = 0.0
-fibrotic_nsip = -7.0
-probable_uip = -10.0
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
-❓ NEXT QUESTION SELECTED:
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: discriminating
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: air_trapping
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is воздушная ловушка present?
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Distinguishes between fibrotic_hp and alternatives (value: 12.5)
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
-
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=33.0, breakdown={'honeycombing': 10, 'reticulation': 7, 'traction_bronchiectasis': 8, 'bilateral_symmetric': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-4.0, breakdown={'honeycombing': -4}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=-10.0, breakdown={'bilateral_symmetric': -10}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-15.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-probable_uip = 33.0
-fibrotic_nsip = 0.0
-fibrotic_hp = -4.0
-localized_fibrotic_scar_pattern = -10.0
-organizing_pneumonia = -15.0
-2026-06-24 11:19:50 [    INFO] question_engine.py:511 - Selected high-value discriminator: subpleural_sparing (DV=20)
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
-❓ NEXT QUESTION SELECTED:
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: discriminating
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: subpleural_sparing
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is subpleural sparing present?
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Discriminator between probable_uip and fibrotic_nsip (diagnostic value: 20)
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
-
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=12.0, breakdown={'ground_glass_predominance': 4, 'consolidation': 8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-organizing_pneumonia = 12.0
-fibrotic_nsip = 8.0
-fibrotic_hp = 0.0
-localized_fibrotic_scar_pattern = 0.0
-probable_uip = -6.0
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
-❓ NEXT QUESTION SELECTED:
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: focal
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: air_bronchogram
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is воздушная бронхограмма present?
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Focal inflammatory pathway: characterizing air_bronchogram
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
-
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=12.0, breakdown={'ground_glass_predominance': 4, 'consolidation': 8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-organizing_pneumonia = 12.0
-fibrotic_nsip = 8.0
-fibrotic_hp = 0.0
-localized_fibrotic_scar_pattern = 0.0
-probable_uip = -6.0
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=12.0, breakdown={'ground_glass_predominance': 4, 'consolidation': 8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-organizing_pneumonia = 12.0
-fibrotic_nsip = 8.0
-fibrotic_hp = 0.0
-localized_fibrotic_scar_pattern = 0.0
-probable_uip = -6.0
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
-❓ NEXT QUESTION SELECTED:
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: focal
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: air_bronchogram
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is воздушная бронхограмма present?
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Focal inflammatory pathway: characterizing air_bronchogram
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
-
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=-6.0, breakdown={'ground_glass_predominance': -6}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=8.0, breakdown={'ground_glass_predominance': 8}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
-2026-06-24 11:19:50 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=19.0, breakdown={'ground_glass_predominance': 4, 'air_bronchogram': 7, 'consolidation': 8}
-2026-06-24 11:19:50 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
-organizing_pneumonia = 19.0
-fibrotic_nsip = 8.0
-fibrotic_hp = 0.0
-localized_fibrotic_scar_pattern = 0.0
-probable_uip = -6.0
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:192 - 
-❓ NEXT QUESTION SELECTED:
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:193 -   Type: focal
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:194 -   Target: cavity
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:195 -   Question: Is полость present?
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:197 -   Reason: Focal inflammatory pathway: characterizing cavity
-2026-06-24 11:19:50 [    INFO] workflow_engine.py:198 - ======================================================================
-
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #3
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #3
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:142 - [BUDGET] Finding finding_001: budget exhausted (3/3)
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_002: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_002: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_002: question #3
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_002: question #4
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_002: question #5
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:142 - [BUDGET] Finding finding_002: budget exhausted (5/5)
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:154 - [BUDGET] Finding finding_001: COMPLETE (reason: sufficiency_reached)
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #2
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:154 - [BUDGET] Finding finding_001: COMPLETE (reason: budget_exhausted)
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #1
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:154 - [BUDGET] Finding finding_001: COMPLETE (reason: budget_exhausted)
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:198 - [BUDGET] Tracker reset
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f3 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f2: question #1
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f1: COMPLETE (reason: sufficiency_reached)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:179 - [ACTIVE] Finding f1: SKIPPED (reason: radiologist_skip)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f3 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f1: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:179 - [ACTIVE] Finding f2: SKIPPED (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f3: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f1: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f2: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #1
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f1: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:273 - [ACTIVE] Finding manager reset
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [ WARNING] active_finding_manager.py:66 - [ACTIVE] Cannot activate unknown finding: f_nonexistent
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f2: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [ WARNING] active_finding_manager.py:70 - [ACTIVE] Cannot activate completed finding: f2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: uip (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: cavity_tb (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: hp (pattern: air_trapping)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #3
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from uip to cavity_tb
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_tb: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_tb: question #2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from cavity_tb to hp
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding hp: question #1
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: ggo_001 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: cavity_001 (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding ggo_001: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding ggo_001: question #2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from ggo_001 to cavity_001
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_001: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_001: question #2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #2
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from f1 to f2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f2: question #1
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: uip_bilateral (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: cavity_upper (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip_bilateral: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip_bilateral: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip_bilateral: question #3
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip_bilateral: question #4
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip_bilateral: question #5
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from uip_bilateral to cavity_upper
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_upper: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_upper: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_upper: question #3
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: uip (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: tb (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: hp (pattern: air_trapping)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from uip to uip
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #3
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #4
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding uip: question #5
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from uip to tb
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding tb: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding tb: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding tb: question #3
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from tb to hp
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding hp: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding hp: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding hp: question #3
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding hp: question #4
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f1: COMPLETE (reason: sufficiency_reached)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding f1: COMPLETE (reason: diagnostic_lock)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding f1: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding f1: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding f1: question #3
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:142 - [BUDGET] Finding f1: budget exhausted (3/3)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: finding_001 (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding finding_001: question #1
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding finding_001: question #2
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding finding_001: question #3
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #3
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding finding_001: question #4
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #4
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding finding_001: question #5
+2026-06-24 14:35:03 [   DEBUG] question_budget_tracker.py:113 - [BUDGET] Finding finding_001: question #5
+2026-06-24 14:35:03 [    INFO] question_budget_tracker.py:142 - [BUDGET] Finding finding_001: budget exhausted (5/5)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:167 - [ACTIVE] Finding finding_001: COMPLETE (reason: unknown)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: single (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: ggo (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: cavity (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding ggo: question #1
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from ggo to cavity
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: f1 (pattern: honeycombing)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: f2 (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding f1: question #1
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:52 - [ACTIVE] First finding set: ggo_track (pattern: ground_glass)
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:54 - [ACTIVE] New finding added: cavity_track (pattern: cavity)
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding ggo_track: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding ggo_track: question #2
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding ggo_track: question #3
+2026-06-24 14:35:03 [    INFO] active_finding_manager.py:75 - [ACTIVE] Switched from ggo_track to cavity_track
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_track: question #1
+2026-06-24 14:35:03 [   DEBUG] active_finding_manager.py:115 - [ACTIVE] Finding cavity_track: question #2

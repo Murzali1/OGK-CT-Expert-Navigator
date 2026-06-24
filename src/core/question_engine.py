@@ -363,8 +363,49 @@ class QuestionEngine:
         )
 
         if is_focal_hc:
-            print("[SAFETY OVERRIDE] Focal honeycombing detected - forcing clarification questions")
-            # Ask about bilateral/diffuse nature before allowing workflow to complete
+            print("[SAFETY OVERRIDE] Focal honeycombing detected")
+            # CRITICAL: If location_context ALREADY confirms focal extent (extent="focal"),
+            # then we already know it's not bilateral/diffuse.
+            # Don't ask bilateral_distribution again - it's redundant.
+            # Instead, ask the NEXT most important fibrotic question
+            # (traction_bronchiectasis, reticulation, architectural_distortion)
+
+            location_extent_known = (
+                location_state and
+                location_state.location_context and
+                location_state.location_context.extent == "focal"
+            )
+
+            if location_extent_known:
+                print("[SAFETY OVERRIDE] Location extent already confirmed as FOCAL from map click")
+                print("[SAFETY OVERRIDE] Skipping redundant bilateral_distribution question")
+                print("[SAFETY OVERRIDE] Asking for fibrosis-defining questions instead")
+
+                # Ask for traction, reticulation, or architectural_distortion
+                # (most important fibrosis-defining features for UIP confirmation)
+                fibrotic_questions = [
+                    "traction_bronchiectasis",
+                    "reticulation",
+                    "architectural_distortion"
+                ]
+
+                for target_feature in fibrotic_questions:
+                    if target_feature not in current_findings and f"no_{target_feature}" not in current_findings:
+                        # Return the first available fibrosis-defining question
+                        # CRITICAL: Populate allowed_answers from Knowledge Base
+                        allowed_answers = self._get_allowed_answers(target_feature)
+
+                        return {
+                            "question": f"Is {target_feature.replace('_', ' ')} present?",
+                            "target_feature": target_feature,
+                            "type": "primary",
+                            "priority": "high",
+                            "reason": "[SAFETY OVERRIDE] Fibrosis-defining feature (focal honeycombing confirmed)",
+                            "allowed_answers": allowed_answers
+                        }
+
+            # If location extent NOT known, proceed with bilateral clarification
+            print("[SAFETY OVERRIDE] Asking for extent clarification (bilateral vs focal)")
             focal_hc_q = self._select_focal_honeycombing_clarification(
                 current_findings,
                 clinical_facts_registry
@@ -387,7 +428,56 @@ class QuestionEngine:
                     scores, current_findings, current_findings
                 )
                 if not can_change:
-                    # Lock activated - return complete
+                    # Lock activated - BUT CRITICAL: Check if missing critical questions remain
+                    # Import guard to check for missing critical context
+                    from .premature_completion_guard import PrematureCompletionGuard
+                    from .clinical_question_prioritizer import ClinicalQuestionPrioritizer
+
+                    guard = PrematureCompletionGuard()
+                    prioritizer = ClinicalQuestionPrioritizer()
+
+                    missing = guard.get_missing_critical_questions(
+                        current_findings,
+                        location_state,
+                        syndrome_result.__dict__ if syndrome_result else None,
+                        differential
+                    )
+
+                    if missing:
+                        # Lock is active BUT critical questions remain unanswered
+                        # Use prioritizer to select BEST critical question (not just first)
+                        print(f"[DIAGNOSTIC LOCK GUARD] Lock active but critical missing: {missing}")
+
+                        # Get location context for prioritization
+                        location_ctx_dict = None
+                        if location_state and location_state.location_context:
+                            location_ctx_dict = location_state.location_context.__dict__
+
+                        # Identify active pathway and score candidates
+                        active_pathway = prioritizer.identify_active_pathway(current_findings)
+
+                        # CRITICAL: Get active syndrome from syndrome_result
+                        active_syndrome = None
+                        if syndrome_result:
+                            active_syndrome = syndrome_result.primary_syndrome
+
+                        best_question = prioritizer.select_best_question(
+                            missing,
+                            current_findings,
+                            location_ctx_dict,
+                            active_pathway,
+                            active_syndrome
+                        )
+
+                        if best_question:
+                            print(f"[CLINICAL PRIORITIZER] Selected best question: {best_question}")
+                            # Get question for this missing feature
+                            q = self.get_question_for_feature(best_question)
+                            if q:
+                                q["reason"] = f"[LOCK BYPASS] Critical context needed: {best_question}"
+                                return q
+
+                    # No missing critical questions - safe to complete with lock
                     return {
                         "question": "Diagnostic evaluation complete.",
                         "target_feature": None,
