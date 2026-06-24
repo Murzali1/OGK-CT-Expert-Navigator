@@ -1,0 +1,350 @@
+{
+  "summary": {
+    "total_scenarios": 20,
+    "average_score": 88.0,
+    "grading_distribution": {
+      "excellent": 13,
+      "good": 3,
+      "acceptable": 2,
+      "poor": 2
+    },
+    "recommendation": "YES - Acceptable for clinical review with minor issues"
+  },
+  "audits": [
+    {
+      "scenario_id": 1,
+      "scenario_name": "Focal ground glass - central",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 2,
+      "scenario_name": "UIP definite - classic",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 3,
+      "scenario_name": "HP suspected - air trapping",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 4,
+      "scenario_name": "Cavitary infection",
+      "quality_score": 40.0,
+      "grading": "POOR",
+      "defect_count": 6,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "necrotizing_infection",
+          "excerpt": "ФЕРЕНЦИАЛЬНЫЙ ДИАГНОЗ:\n\n1. Наиболее соответствует necrotizing_infection.\nПоддерживающие признаки:\n• Cavitation\n• Консолид..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "Консолидативные изменения\n• Плевральный выпот\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "Консолидативные изменения\n• Плевральный выпот\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "impression",
+          "text": "necrotizing_infection",
+          "excerpt": "Заключение: КТ-картина соответствует necrotizing_infection."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "necrotizing_infection",
+          "excerpt": "ОБОСНОВАНИЕ ДИАГНОЗА:\n\nСистема пришла к выводу о necrotizing_infection на основании КТ-признаков. \n\nСледующие КТ-признак..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "acute_infection",
+          "excerpt": "ьтернативные диагнозы менее вероятны потому что:\n\nacute_infection:\n\nУровень уверенности: Низкая\nПричина: недостаточ..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 5,
+      "scenario_name": "Mixed reticular + ground-glass",
+      "quality_score": 80.0,
+      "grading": "GOOD",
+      "defect_count": 2,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "indeterminate_uip_pattern",
+          "excerpt": "ФЕРЕНЦИАЛЬНЫЙ ДИАГНОЗ:\n\n1. Наиболее соответствует indeterminate_uip_pattern.\nПоддерживающие признаки:\n• Ретикулярные изменени..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "indeterminate_uip_pattern",
+          "excerpt": "ОБОСНОВАНИЕ ДИАГНОЗА:\n\nСистема пришла к выводу о indeterminate_uip_pattern на основании КТ-признаков. \n\nСледующие КТ-признак..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 6,
+      "scenario_name": "Minimal air trapping - HP",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 7,
+      "scenario_name": "Apical scar-like opacity",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 8,
+      "scenario_name": "Organizing pneumonia - OP",
+      "quality_score": 70.0,
+      "grading": "ACCEPTABLE",
+      "defect_count": 3,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "и:\n• Консолидативные изменения\n• Ground_glass\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "и:\n• Консолидативные изменения\n• Ground_glass\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "acute_infection",
+          "excerpt": "ьтернативные диагнозы менее вероятны потому что:\n\nacute_infection:\n\nУровень уверенности: Умеренная\nПричина: некотор..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 9,
+      "scenario_name": "Single cavity + consolidation",
+      "quality_score": 40.0,
+      "grading": "POOR",
+      "defect_count": 6,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "necrotizing_infection",
+          "excerpt": "ФЕРЕНЦИАЛЬНЫЙ ДИАГНОЗ:\n\n1. Наиболее соответствует necrotizing_infection.\nПоддерживающие признаки:\n• Cavitation\n• Консолид..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "аки:\n• Cavitation\n• Консолидативные изменения\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "аки:\n• Cavitation\n• Консолидативные изменения\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "impression",
+          "text": "necrotizing_infection",
+          "excerpt": "Заключение: КТ-картина соответствует necrotizing_infection."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "necrotizing_infection",
+          "excerpt": "ОБОСНОВАНИЕ ДИАГНОЗА:\n\nСистема пришла к выводу о necrotizing_infection на основании КТ-признаков. \n\nСледующие КТ-признак..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "acute_infection",
+          "excerpt": "ьтернативные диагнозы менее вероятны потому что:\n\nacute_infection:\n\nУровень уверенности: Низкая\nПричина: недостаточ..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 10,
+      "scenario_name": "NSIP - ground glass + reticulation",
+      "quality_score": 80.0,
+      "grading": "GOOD",
+      "defect_count": 2,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "indeterminate_uip_pattern",
+          "excerpt": "ФЕРЕНЦИАЛЬНЫЙ ДИАГНОЗ:\n\n1. Наиболее соответствует indeterminate_uip_pattern.\nПоддерживающие признаки:\n• Ретикулярные изменени..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "indeterminate_uip_pattern",
+          "excerpt": "ОБОСНОВАНИЕ ДИАГНОЗА:\n\nСистема пришла к выводу о indeterminate_uip_pattern на основании КТ-признаков. \n\nСледующие КТ-признак..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 11,
+      "scenario_name": "Sarcoidosis - nodular",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 12,
+      "scenario_name": "Pleural effusion - bilateral",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 13,
+      "scenario_name": "Miliary pattern - TB",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 14,
+      "scenario_name": "UIP-like + infection (consolidation)",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 15,
+      "scenario_name": "Lobar pneumonia",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 16,
+      "scenario_name": "HP overlap with organizing pneumonia",
+      "quality_score": 70.0,
+      "grading": "ACCEPTABLE",
+      "defect_count": 3,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "и:\n• Консолидативные изменения\n• Ground_glass\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "acute_infection",
+          "excerpt": "и:\n• Консолидативные изменения\n• Ground_glass\n\n2. acute_infection.\nacute_infection менее вероятен при данной КТ-кар..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "acute_infection",
+          "excerpt": "ьтернативные диагнозы менее вероятны потому что:\n\nacute_infection:\n\nУровень уверенности: Умеренная\nПричина: некотор..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 17,
+      "scenario_name": "Severe UIP - traction, honeycombing",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 18,
+      "scenario_name": "Lymphangitic spread",
+      "quality_score": 80.0,
+      "grading": "GOOD",
+      "defect_count": 2,
+      "defects": [
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "differential_diagnosis",
+          "text": "indeterminate_uip_pattern",
+          "excerpt": "ФЕРЕНЦИАЛЬНЫЙ ДИАГНОЗ:\n\n1. Наиболее соответствует indeterminate_uip_pattern.\nПоддерживающие признаки:\n• Ретикулярные изменени..."
+        },
+        {
+          "type": "snake_case_leak",
+          "severity": "critical",
+          "location": "diagnostic_justification",
+          "text": "indeterminate_uip_pattern",
+          "excerpt": "ОБОСНОВАНИЕ ДИАГНОЗА:\n\nСистема пришла к выводу о indeterminate_uip_pattern на основании КТ-признаков. \n\nСледующие КТ-признак..."
+        }
+      ]
+    },
+    {
+      "scenario_id": 19,
+      "scenario_name": "Atypical mixed - no clear diagnosis",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    },
+    {
+      "scenario_id": 20,
+      "scenario_name": "Early interstitial disease - subtle",
+      "quality_score": 100.0,
+      "grading": "EXCELLENT",
+      "defect_count": 0,
+      "defects": []
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+================================================================================
+CLINICAL QA AUDIT EXECUTIVE SUMMARY
+OGK CT Expert Navigator - Question Sequencing Verification
+Date: 2026-06-23
+================================================================================
+
+OVERALL RESULT: ❌ NOT READY FOR CLINICAL USE
+
+Test Coverage: 25 diagnostic scenarios across focal inflammatory, diffuse
+fibrotic, and infectious patterns
+
+Pass Rate: 0/25 (0.0%)
+Critical Issues: 1
+Major Issues: 24
+Minor Issues: 0
+System Errors: 0
+
+================================================================================
+THE CRITICAL FINDING
+================================================================================
+
+🚫 LOCATION-FIRST ARCHITECTURE IS COMPLETELY BROKEN
+
+The system was redesigned in Session 18 to ask location questions first
+(TIER 1: laterality, distribution, extent).
+
+PROBLEM: This override is UNIVERSAL and UNCONDITIONAL:
+- ALL 25 scenarios (100%) fail because system asks location first
+- Even when specific pattern discriminators are clinically critical
+- Even when location is already known from findings
+- Even when diagnostic evidence clearly points to specific differentials
+
+EXAMPLE:
+  Input: [honeycombing, air_trapping, mosaic_attenuation]
+  Clinical Path: Should ask "basal vs upper lobe?" to discriminate UIP vs HP
+  System Response: Asks "location_laterality" instead
+  Impact: Cannot reach correct diagnosis because location override blocks
+          discriminator questions
+
+================================================================================
+SYSTEM BEHAVIOR OBSERVED
+================================================================================
+
+Scenario 1 (Focal Ground Glass):
+  Expected next: [consolidation, nodule, cavity, air_bronchogram, halo]
+  System asked: location_laterality
+  Result: FAIL - Cannot discriminate focal finding type
+
+Scenario 4 (Probable UIP Forming):
+  Expected next: [honeycombing, bilateral_distribution]
+  System asked: location_laterality
+  Result: FAIL - Cannot ask discriminators between UIP/HP/NSIP
+
+Scenario 9 (No findings yet):
+  Expected next: [laterality, distribution, extent, cranio_caudal]
+  System asked: subpleural_sparing
+  Result: FAIL - Wrong location question (subpleural_sparing is a finding)
+
+Scenario 25 (Mixed HP Features):
+  Evidence clearly shows: fibrotic_hp=16.0 vs probable_uip=-6.0 (HP leading)
+  Diagnostic value of basal_predominance: 18 (critical discriminator)
+  System asked: location_laterality
+  Result: FAIL - Blocks discriminator that would lock HP diagnosis
+
+================================================================================
+ROOT CAUSES
+================================================================================
+
+1. UNCONDITIONAL LOCATION OVERRIDE
+   Location questions prioritized even when:
+   - Early discriminators are available
+   - Diagnostic lock status doesn't require location
+   - Syndrome-specific questions should take precedence
+   - Pattern type suggests focal vs diffuse pathway
+
+2. NO CONDITIONAL LOGIC
+   Missing checks for:
+   - Is location context already known?
+   - Has syndrome been formed? If yes, location is secondary
+   - Is discriminator more valuable than location?
+   - Is diagnostic lock active? If yes, skip questioning
+
+3. LOCATION QUESTION SELECTION BROKEN
+   Scenario 9 returns "subpleural_sparing" as location question
+   (subpleural_sparing is a finding characteristic, not a location question)
+   Indicates LocationQuestionLibrary not properly used
+
+4. DIAGNOSTIC EVIDENCE IGNORED
+   Evidence scores calculated correctly:
+   - Shows right diagnosis (e.g., fibrotic_hp=16.0)
+   - Shows diagnostic value of discriminators (e.g., basal=18)
+   BUT: Location override prevents these from being used in question selection
+
+5. SYNDROME FILTERING NOT APPLIED
+   Syndrome formation detects allowed_question_domains and suppressed_features
+   BUT: Location override ignores this guidance
+   Result: Wrong pattern questions suppressed while location asked
+
+================================================================================
+CLINICAL RISK
+================================================================================
+
+If deployed as-is, system would:
+
+1. DELAY DIAGNOSIS
+   Each unnecessary location question adds 30-60 seconds
+   Could add 2-3 minutes to straightforward cases
+   Example: For focal nodule, asks location before asking "size? margin?"
+
+2. REDUCE CLINICIAN TRUST
+   Clinician: "Does it look like honeycombing?" (UIP discriminator)
+   System: "On which side is the consolidation?" (Already specified)
+   Result: Clinician switches to manual assessment, stops using AI
+
+3. PREVENT CORRECT DIAGNOSES
+   System cannot reach discriminators needed to distinguish:
+   - UIP (basal predominant) vs HP (upper lobe) vs NSIP (symmetric)
+   - Consolidation (infection/OP) vs nodule (fungal) vs cavitation (TB)
+   - Results: Wrong diagnostic pathways, wrong recommendations
+
+4. COMPOUND ERRORS
+   Evidence suggests correct diagnosis but discriminators blocked
+   By time system gets to location questions, early pattern confirmation
+   is lost, requiring complete re-evaluation
+
+================================================================================
+REQUIRED FIXES (In Order of Criticality)
+================================================================================
+
+FIX 1: CONDITIONAL LOCATION PRIORITY (CRITICAL - 4 hours)
+  - Only prioritize location if:
+    * No syndrome formed yet (pre-diagnostic stage), OR
+    * Focal pattern detected (consolidation/nodule/cavity), OR
+    * Diagnostic lock not active
+  - Otherwise: Discriminator takes priority
+  - Implementation: Add condition check before location override
+
+FIX 2: VERIFY LOCATION QUESTION SELECTION (CRITICAL - 2 hours)
+  - Fix Scenario 9: subpleural_sparing returned as location question
+  - Must use LocationQuestionLibrary.QUESTIONS for location-only questions
+  - Add validation: returned question must be location type
+
+FIX 3: INTEGRATE DIAGNOSTIC LOCK (MAJOR - 3 hours)
+  - If diagnostic lock activated: skip to completion or location refinement
+  - Currently calculated but not checked in question selection
+  - Add lock status check before selecting discriminators
+
+FIX 4: SYNDROME-AWARE FILTERING (MAJOR - 2 hours)
+  - Respect syndrome_result.allowed_question_domains
+  - Skip syndrome_result.suppressed_features
+  - Only ask discriminators in allowed domains
+
+FIX 5: PATTERN-AWARE ROUTING (MAJOR - 4 hours)
+  - Add conditional routing by pattern type:
+    * Focal inflammatory → ask consolidation/nodule/cavity discriminators
+    * Diffuse fibrotic → ask honeycombing/traction/reticulation discriminators
+    * Airway-centered → ask tree_in_bud/centrilobular/mosaic discriminators
+  - Location is secondary for all three
+
+TOTAL EFFORT: ~19 hours to clinical readiness
+
+================================================================================
+TESTING REQUIREMENTS AFTER FIXES
+================================================================================
+
+MUST PASS all of:
+  ✓ Empty findings → Ask location (current failure point)
+  ✓ After location answered → Skip location, ask pattern
+  ✓ Consolidation alone → Ask nodule/cavity/pleural_effusion (NOT location)
+  ✓ Honeycombing alone → Ask traction/basal/bilateral (NOT location)
+  ✓ Mosaic alone → Ask air_trapping/centrilobular (NOT location)
+  ✓ Mixed features (HP) → Ask basal/upper_lobe discriminators (NOT location)
+  ✓ Diagnostic lock activated → Skip questions, complete workflow
+  ✓ All 25 original scenarios: Pass at 100%
+
+CLINICAL REVIEW:
+  - Sample 10 random diagnostic cases
+  - Clinician evaluation: Question sequence appropriate? (100% yes required)
+  - Diagnostic pathway: Reaches correct diagnosis? (100% yes required)
+
+================================================================================
+DEPLOYMENT RECOMMENDATION
+================================================================================
+
+CURRENT STATUS: ❌ NOT APPROVED FOR PRODUCTION
+
+This system would harm clinical workflows and reduce diagnostic accuracy if
+deployed in its current state. The location-first override blocks essential
+diagnostic questions and prevents the system from reaching correct diagnoses.
+
+BEFORE DEPLOYMENT:
+1. Implement Fixes #1-#5
+2. Execute all regression tests
+3. Re-run 25-scenario QA audit (must achieve 100% pass rate)
+4. Obtain clinical sign-off from radiologist
+5. Document known limitations (if any remain after fixes)
+
+ESTIMATED TIMELINE TO READINESS: 19 hours + testing/review = ~24 hours
+
+NEXT STEPS:
+1. Share this report with development team
+2. Schedule architecture review meeting
+3. Prioritize Fixes #1-#2 (critical path)
+4. Create implementation tickets
+5. Re-audit after each fix batch
+
+================================================================================
+KEY METRICS SUMMARY
+================================================================================
+
+Baseline (Current): 0/25 (0%) ❌
+Target: 25/25 (100%) ✓
+Time to Target: ~24 hours
+Blockers: 1 Critical, 4 Major architectural issues
+Risk Level: 🔴 CRITICAL
+
+Questions Passed: 0
+Questions Failed: 24 (all identical pattern: asks location instead of
+                       pattern/discriminator)
+Questions with Errors: 0 (no exceptions, just wrong logic)
+
+Pattern in Failures: 100% of failures caused by location override blocking
+                     discriminator selection. No rule violations, no
+                     contradiction detection issues, no registry problems.
+
+Root Cause: Single architectural decision (location-first) implemented as
+            unconditional override rather than conditional priority
+
+Fix Complexity: Medium (not architectural rewrite, just add conditions)
+
+================================================================================

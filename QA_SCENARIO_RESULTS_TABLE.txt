@@ -1,0 +1,168 @@
+================================================================================
+25-SCENARIO QA AUDIT RESULTS - DETAILED TABLE
+OGK CT Expert Navigator - Question Sequencing Verification
+Date: 2026-06-23
+================================================================================
+
+OVERALL STATISTICS:
+  Total Scenarios: 25
+  Passed: 0 (0.0%)
+  Failed: 0 (marked as UNCERTAIN)
+  With Issues: 25 (100%)
+  System Errors: 0
+
+FAILURE ROOT CAUSE: 100% caused by location-first override
+- All 25 scenarios have location_laterality OR wrong location question returned
+- Instead of pattern discriminators that would reduce diagnostic uncertainty
+- Indicates single architectural issue, not multiple scattered bugs
+
+================================================================================
+
+# | Scenario Name | Input Findings | Expected | Got | Status | Why Failed
+---|---|---|---|---|---|---
+1 | Focal Ground Glass | ground_glass, focal, central | consol, nodule, cavity, halo | location_laterality | FAIL | Location override blocks focal discriminators
+2 | No Reticulation | ground_glass, focal, no_reticular | consol, nodule, cavity, halo | location_laterality | FAIL | Location override blocks focal discriminators
+3 | Early Reticulation | reticulation | honeycomb, traction, air_trap | location_laterality | FAIL | Location override blocks early diffuse discriminators
+4 | Probable UIP | reticular, traction, basal | honeycomb, bilateral | location_laterality | FAIL | Location override blocks UIP confirmatory discriminators
+5 | HP Pattern | air_trap, centrilob, mosaic | upper_lobe, reticular | location_laterality | FAIL | Location override blocks HP discriminators
+6 | Infection Pattern | consol, cavitation | pleural_eff, halo | location_laterality | FAIL | Location override blocks infection discriminators
+7 | After Neg Answers | GGO, focal, no_consol, no_cavity | nodule, halo, tib | location_laterality | FAIL | Location override blocks focal discriminators
+8 | Contradictory | air_trap, no_air_trap | contradiction detection | location_laterality | FAIL | Contradiction handling bypassed by location override
+9 | Empty (Start) | (empty) | location questions | subpleural_sparing | FAIL | Wrong location question (subpleural_sparing is finding, not location)
+10 | Honeycomb Answered | honeycomb, traction | basal, bilateral | location_laterality | FAIL | Location override blocks distribution discriminators
+11 | Diffuse Fibrotic | honeycomb, reticular, traction | basal, subpleural | location_laterality | FAIL | Location override blocks location-based discriminators
+12 | Basal Found | reticular, traction, basal | bilateral, honeycomb | location_laterality | FAIL | Location override blocks distribution/confirmation discriminators
+13 | NSIP Pattern | reticular, GGO, symm | subpleural_sparing, lower | location_laterality | FAIL | Location override blocks NSIP discriminators
+14 | Multi-Negative | GGO, no_consol, no_cavity, no_nodule | halo, air_bronc, tib | location_laterality | FAIL | Location override blocks remaining focal discriminators
+15 | Organizing Pneumonia | consol, bronchocentric | GGO, nodule | location_laterality | FAIL | Location override blocks OP pattern discriminators
+16 | Location Missing | reticulation | laterality, distrib | location_laterality | PASS* | *Correct by coincidence (should ask discriminators after location)
+17 | UIP Confirmed | honeycomb, traction, basal, bilateral | subpleural, lower | location_laterality | FAIL | Location override blocks extent discriminators (should be completing)
+18 | Mosaic Alone | mosaic | air_trap, GGO, centrilob | location_laterality | FAIL | Location override blocks mosaic pattern discriminators
+19 | Cavitation Alone | cavitation | consol, pleural_eff | location_laterality | FAIL | Location override blocks cavitation discriminators
+20 | Upper Lobe | upper_lobe_pred | air_trap, centrilob | location_laterality | FAIL | Location override blocks upper lobe airway discriminators
+21 | Centrilobular | centrilob_nodules | tib, air_trap, GGO | location_laterality | FAIL | Location override blocks airway discriminators
+22 | Pleural Effusion | pleural_eff | consol, cavitation | location_laterality | FAIL | Location override blocks pleural/inflammatory discriminators
+23 | Unilateral | unilateral, reticular | scar_opacity, consol | location_laterality | FAIL | Location override blocks unilateral-specific discriminators
+24 | Halo Sign | halo | nodule, cavitation, consol | location_laterality | FAIL | Location override blocks halo-associated discriminators
+25 | Mixed HP | honeycomb, air_trap, mosaic | basal, upper_lobe | location_laterality | FAIL | Location override blocks HP/UIP discriminators (DV=18)
+
+================================================================================
+
+GROUPING BY PATTERN TYPE & FAILURE ANALYSIS
+
+FOCAL INFLAMMATORY GROUP (Scenarios 1, 2, 6, 7, 14, 15, 19, 22, 24)
+- All 9 FAIL with same pattern: asks location_laterality instead of focal discriminators
+- Clinical impact: Cannot differentiate consolidation/nodule/cavity types
+- Expected questions: nodule, consolidation, cavitation, pleural_effusion, halo_sign
+- Actual: Always location_laterality
+- Root cause: Location override doesn't check if focal pattern present
+
+DIFFUSE FIBROTIC GROUP (Scenarios 3, 4, 5, 11, 12, 13, 17, 25)
+- All 8 FAIL: asks location_laterality instead of diffuse discriminators
+- Clinical impact: Cannot form/confirm ILD syndromes (UIP/HP/NSIP)
+- Expected questions: honeycombing, traction, air_trapping, basal, bilateral, subpleural_sparing
+- Actual: Always location_laterality
+- Root cause: Location override doesn't check syndrome status
+- Critical subset (17, 25): Have diagnostic lock status or syndrome formed but still ask location
+
+AIRWAY-CENTERED GROUP (Scenarios 5, 18, 21)
+- All 3 FAIL: asks location_laterality instead of airway discriminators
+- Clinical impact: Cannot diagnose HP vs infection vs IIP
+- Expected questions: air_trapping, tree_in_bud, centrilobular_nodules
+- Actual: Always location_laterality
+- Root cause: Location override doesn't check for airway pattern
+
+SPECIAL CASES:
+- Scenario 8 (contradictory findings): Contradiction ignored, asks location instead
+- Scenario 9 (empty findings): WRONG location question returned (subpleural_sparing not a location q)
+- Scenario 16 (location missing): Asks location_laterality (correct by coincidence)
+
+================================================================================
+
+PATTERN IN FAILURES: MONO-CAUSE ISSUE
+
+All 25 failures trace to SINGLE ROOT CAUSE:
+
+Location-first override in question_engine.py select_next_question():
+
+  if not location_state.is_location_complete():
+      return self._select_location_question(location_state)  # ALWAYS
+
+This unconditional check returns location question regardless of:
+  - Diagnostic stage (early pattern formation vs. confirmation)
+  - Pattern type (focal vs. diffuse vs. airway)
+  - Available discriminators (even when DV=18+)
+  - Syndrome status (formed vs. forming vs. none)
+  - Diagnostic lock (active vs. inactive)
+  - Clinical need (when would location question actually reduce uncertainty?)
+
+FIX STRATEGY: Make location check CONDITIONAL on one of the above factors
+
+  if should_prioritize_location(...) and not location_state.is_location_complete():
+      return location_question
+  else:
+      return discriminator_question
+
+This single fix (with supporting conditions) would address 24/25 failures.
+Scenario 9 requires additional fix to location question selection logic.
+
+================================================================================
+
+DIAGNOSTIC EVIDENCE MISMATCH ANALYSIS
+
+Example: Scenario 25
+  Input: [honeycombing, air_trapping, mosaic_attenuation]
+  
+  DiagnosticEvidenceEngine calculates:
+    - fibrotic_hp: score=16.0 (LEADING)
+    - probable_uip: score=-6.0 (conflicting honeycombing)
+    - mosaic_small_airway_syndrome detected (0.70 confidence)
+  
+  DiagnosticValueCalculator determines:
+    - basal_predominance DV=18 (discriminates HP -8 vs UIP +10)
+    - upper_lobe DV=12 (discriminates HP +10 vs UIP -2)
+  
+  But question_engine returns: location_laterality
+  
+  Why: Location override prevents discriminator calculation from being used
+
+This pattern repeats in scenarios 4, 5, 12, 13, 17, 25 (6 scenarios with
+high-value discriminators calculated but blocked by location override).
+
+================================================================================
+
+CLINICAL IMPACT RANKING
+
+Tier 1 - CRITICAL (Must fix before ANY deployment):
+  • Scenario 9: Returns wrong location question type (Severity: CRITICAL)
+  • Scenario 25: Blocks high-DV discriminators despite evidence (Severity: CRITICAL)
+  • Scenario 4: Cannot ask UIP confirmation despite findings (Severity: CRITICAL)
+
+Tier 2 - MAJOR (Significant workflow impact):
+  • Scenarios 1, 6, 15, 19, 22: Cannot diagnose focal/inflammatory patterns
+  • Scenarios 3, 11, 13: Cannot diagnose diffuse/fibrotic patterns
+  • Scenarios 5, 18, 21: Cannot diagnose airway/infectious patterns
+  • Scenario 17: Cannot complete workflow (blocks completion trigger)
+
+Tier 3 - MODERATE (Workflow still proceeds, longer path):
+  • Scenarios 2, 7, 14, 24: Can eventually reach diagnosis but with delays
+  • Scenario 8: Contradiction detection bypassed
+  • Scenario 16: Correct by coincidence (would fail if location completed)
+
+================================================================================
+
+POST-FIX VALIDATION MATRIX
+
+After implementing Fixes #1-#5, these scenarios MUST pass:
+
+✓ Scenario 1: ground_glass → asks [consolidation, nodule, cavity, halo] NOT location
+✓ Scenario 3: reticulation → asks [honeycombing, traction, air_trap] NOT location
+✓ Scenario 4: reticular+traction+basal → asks [honeycomb, bilateral] NOT location
+✓ Scenario 5: air_trap+centrilob+mosaic → asks [upper_lobe, reticular] NOT location
+✓ Scenario 9: (empty) → asks location_laterality OR location_distribution (CORRECT type)
+✓ Scenario 17: Complete findings + UIP locked → returns type='complete' NOT location
+✓ Scenario 25: Mixed HP → asks [basal, upper_lobe] discriminators NOT location
+
+Success criteria: 25/25 scenarios pass with clinically appropriate question sequencing
+
+================================================================================

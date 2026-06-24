@@ -1,0 +1,22 @@
+2026-06-24 07:58:39 [   DEBUG] selector_events.py:54 - Using selector: KqueueSelector
+2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [probable_uip] score=41.0, breakdown={'basal_predominance': 8, 'reticulation': 7, 'honeycombing': 10, 'traction_bronchiectasis': 8, 'subpleural_distribution': 8}
+2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_hp] score=-12.0, breakdown={'basal_predominance': -8, 'honeycombing': -4}
+2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [fibrotic_nsip] score=0.0, breakdown={}
+2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [localized_fibrotic_scar_pattern] score=0.0, breakdown={}
+2026-06-24 07:58:39 [   DEBUG] diagnostic_evidence_engine.py:79 - [organizing_pneumonia] score=-9.0, breakdown={'honeycombing': -8, 'traction_bronchiectasis': -7, 'focal_process': 3, 'subpleural_distribution': 3}
+2026-06-24 07:58:39 [    INFO] diagnostic_evidence_engine.py:170 - Current Diagnostic Scores:
+probable_uip = 41.0
+fibrotic_nsip = 0.0
+localized_fibrotic_scar_pattern = 0.0
+organizing_pneumonia = -9.0
+fibrotic_hp = -12.0
+2026-06-24 07:58:39 [    INFO] question_engine.py:289 - Selected high-value discriminator: bilateral_symmetric (DV=18)
+2026-06-24 07:58:39 [    INFO] workflow_engine.py:192 - 
+❓ NEXT QUESTION SELECTED:
+2026-06-24 07:58:39 [    INFO] workflow_engine.py:193 -   Type: discriminating
+2026-06-24 07:58:39 [    INFO] workflow_engine.py:194 -   Target: bilateral_symmetric
+2026-06-24 07:58:39 [    INFO] workflow_engine.py:195 -   Question: Is bilateral symmetric present?
+2026-06-24 07:58:39 [    INFO] workflow_engine.py:197 -   Reason: Discriminator between localized_fibrotic_scar_pattern and probable_uip (diagnostic value: 18)
+2026-06-24 07:58:39 [    INFO] workflow_engine.py:198 - ======================================================================
+
+2026-06-24 07:58:39 [    INFO] _client.py:1025 - HTTP Request: POST http://testserver/analyze "HTTP/1.1 200 OK"

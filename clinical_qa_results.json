@@ -1,0 +1,613 @@
+[
+  {
+    "test_id": "A1",
+    "name": "Focal ground glass + central distribution",
+    "group": "A",
+    "findings": [
+      "central_distribution",
+      "focal_process",
+      "ground_glass"
+    ],
+    "expected_syndrome": [
+      "localized_inflammatory"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['localized_inflammatory'], got []"
+  },
+  {
+    "test_id": "A2",
+    "name": "Focal ground glass + no reticulation",
+    "group": "A",
+    "findings": [
+      "no_reticulation",
+      "no_honeycombing",
+      "focal_process",
+      "ground_glass"
+    ],
+    "expected_syndrome": [
+      "localized_inflammatory"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['localized_inflammatory'], got []"
+  },
+  {
+    "test_id": "A3",
+    "name": "Ground glass + consolidation + focal",
+    "group": "A",
+    "findings": [
+      "consolidation",
+      "focal_process",
+      "ground_glass"
+    ],
+    "expected_syndrome": [
+      "acute_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "organizing_pneumonia"
+    ],
+    "actual_diagnosis": "organizing_pneumonia",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['acute_infection'], got ['organizing_pneumonia']"
+  },
+  {
+    "test_id": "A4",
+    "name": "Ground glass + focal + nodule + halo",
+    "group": "A",
+    "findings": [
+      "halo_sign",
+      "nodule",
+      "focal_process",
+      "ground_glass"
+    ],
+    "expected_syndrome": [
+      "acute_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['acute_infection'], got []"
+  },
+  {
+    "test_id": "A5",
+    "name": "Ground glass + focal + cavitation + pleural effusion",
+    "group": "A",
+    "findings": [
+      "cavitation",
+      "pleural_effusion",
+      "focal_process",
+      "ground_glass"
+    ],
+    "expected_syndrome": [
+      "necrotizing_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "necrotizing_infection_pattern",
+      "simple_pleural_effusion"
+    ],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['necrotizing_infection'], got ['necrotizing_infection_pattern', 'simple_pleural_effusion']"
+  },
+  {
+    "test_id": "B1",
+    "name": "Centrilobular nodules + tree-in-bud + air trapping",
+    "group": "B",
+    "findings": [
+      "air_trapping",
+      "centrilobular_nodules",
+      "tree_in_bud"
+    ],
+    "expected_syndrome": [
+      "fibrotic_hp"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['fibrotic_hp'], got []"
+  },
+  {
+    "test_id": "B2",
+    "name": "Air trapping + mosaic + upper lobe",
+    "group": "B",
+    "findings": [
+      "air_trapping",
+      "upper_lobe",
+      "mosaic_attenuation"
+    ],
+    "expected_syndrome": [
+      "fibrotic_hp"
+    ],
+    "expected_diagnosis": "fibrotic_hp",
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['fibrotic_hp'], got []"
+  },
+  {
+    "test_id": "B3",
+    "name": "Centrilobular nodules + no reticulation",
+    "group": "B",
+    "findings": [
+      "no_honeycombing",
+      "centrilobular_nodules",
+      "no_reticulation"
+    ],
+    "expected_syndrome": [
+      "fibrotic_hp"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['fibrotic_hp'], got []"
+  },
+  {
+    "test_id": "B4",
+    "name": "Tree-in-bud + bronchiolitis pattern",
+    "group": "B",
+    "findings": [
+      "bronchiolitis_pattern",
+      "tree_in_bud"
+    ],
+    "expected_syndrome": [
+      "acute_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['acute_infection'], got []"
+  },
+  {
+    "test_id": "B5",
+    "name": "Mosaic + centrilobular + reticulation",
+    "group": "B",
+    "findings": [
+      "reticulation",
+      "centrilobular_nodules",
+      "mosaic_attenuation"
+    ],
+    "expected_syndrome": [
+      "fibrotic_hp"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "fibrotic_hp"
+    ],
+    "actual_diagnosis": "fibrotic_hp",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C1",
+    "name": "Reticulation + honeycombing + traction + basal + bilateral",
+    "group": "C",
+    "findings": [
+      "basal_predominance",
+      "honeycombing",
+      "traction_bronchiectasis",
+      "reticulation",
+      "bilateral"
+    ],
+    "expected_syndrome": [
+      "definite_uip"
+    ],
+    "expected_diagnosis": "probable_uip",
+    "actual_syndrome": [
+      "definite_uip",
+      "sarcoidosis_stage_3",
+      "sarcoidosis_fibrotic"
+    ],
+    "actual_diagnosis": "uip",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C2",
+    "name": "Reticulation + traction + basal + bilateral (no honeycombing)",
+    "group": "C",
+    "findings": [
+      "no_honeycombing",
+      "basal_predominance",
+      "traction_bronchiectasis",
+      "reticulation",
+      "bilateral"
+    ],
+    "expected_syndrome": [
+      "probable_uip"
+    ],
+    "expected_diagnosis": "probable_uip",
+    "actual_syndrome": [
+      "fibrotic_ild_pattern",
+      "probable_uip",
+      "sarcoidosis_stage_3"
+    ],
+    "actual_diagnosis": "probable_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C3",
+    "name": "Reticulation + ground glass + bilateral (no honeycombing)",
+    "group": "C",
+    "findings": [
+      "no_honeycombing",
+      "bilateral",
+      "ground_glass",
+      "reticulation"
+    ],
+    "expected_syndrome": [
+      "fibrotic_nsip"
+    ],
+    "expected_diagnosis": "fibrotic_nsip",
+    "actual_syndrome": [
+      "indeterminate_uip"
+    ],
+    "actual_diagnosis": "indeterminate_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['fibrotic_nsip'], got ['indeterminate_uip']"
+  },
+  {
+    "test_id": "C4",
+    "name": "Reticulation + air trapping + upper lobe + centrilobular",
+    "group": "C",
+    "findings": [
+      "centrilobular_nodules",
+      "air_trapping",
+      "upper_lobe",
+      "reticulation"
+    ],
+    "expected_syndrome": [
+      "fibrotic_hp"
+    ],
+    "expected_diagnosis": "fibrotic_hp",
+    "actual_syndrome": [
+      "fibrotic_hp"
+    ],
+    "actual_diagnosis": "fibrotic_hp",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C5",
+    "name": "Reticulation + focal + upper lobe (no traction, no honeycombing)",
+    "group": "C",
+    "findings": [
+      "upper_lobe",
+      "focal_process",
+      "no_traction",
+      "reticulation",
+      "no_honeycombing"
+    ],
+    "expected_syndrome": [
+      "localized_fibrotic_scar_pattern"
+    ],
+    "expected_diagnosis": "localized_fibrotic_scar_pattern",
+    "actual_syndrome": [
+      "indeterminate_uip"
+    ],
+    "actual_diagnosis": "indeterminate_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['localized_fibrotic_scar_pattern'], got ['indeterminate_uip']"
+  },
+  {
+    "test_id": "C6",
+    "name": "Reticulation + no air trapping + no centrilobular",
+    "group": "C",
+    "findings": [
+      "no_air_trapping",
+      "no_centrilobular_nodules",
+      "reticulation"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "indeterminate_uip"
+    ],
+    "actual_diagnosis": "indeterminate_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C7",
+    "name": "Honeycombing + no bilateral",
+    "group": "C",
+    "findings": [
+      "no_bilateral",
+      "honeycombing"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "fibrotic_ild_pattern"
+    ],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C8",
+    "name": "Traction + honeycombing (no basal)",
+    "group": "C",
+    "findings": [
+      "traction_bronchiectasis",
+      "honeycombing",
+      "upper_lobe"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "fibrotic_ild_pattern",
+      "probable_uip"
+    ],
+    "actual_diagnosis": "probable_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C9",
+    "name": "Reticulation + honeycombing + air trapping + mosaic",
+    "group": "C",
+    "findings": [
+      "mosaic_attenuation",
+      "air_trapping",
+      "honeycombing",
+      "reticulation"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "fibrotic_ild_pattern",
+      "sarcoidosis_fibrotic"
+    ],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "C10",
+    "name": "Basal + subpleural + reticulation + traction",
+    "group": "C",
+    "findings": [
+      "subpleural_sparing",
+      "traction_bronchiectasis",
+      "basal_predominance",
+      "reticulation"
+    ],
+    "expected_syndrome": [
+      "probable_uip"
+    ],
+    "expected_diagnosis": "probable_uip",
+    "actual_syndrome": [
+      "fibrotic_ild_pattern",
+      "probable_uip",
+      "sarcoidosis_stage_3"
+    ],
+    "actual_diagnosis": "probable_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "D1",
+    "name": "Consolidation + cavity + pleural effusion",
+    "group": "D",
+    "findings": [
+      "cavitation",
+      "consolidation",
+      "pleural_effusion"
+    ],
+    "expected_syndrome": [
+      "necrotizing_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "necrotizing_infection_pattern",
+      "simple_pleural_effusion",
+      "parapneumonic_effusion",
+      "empyema",
+      "necrotizing_infection",
+      "acute_infection"
+    ],
+    "actual_diagnosis": "necrotizing_infection",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "D2",
+    "name": "Consolidation + no cavity + lobar + air bronchogram",
+    "group": "D",
+    "findings": [
+      "consolidation",
+      "no_cavitation",
+      "air_bronchogram",
+      "lobar"
+    ],
+    "expected_syndrome": [
+      "organizing_pneumonia"
+    ],
+    "expected_diagnosis": "organizing_pneumonia",
+    "actual_syndrome": [
+      "organizing_pneumonia_pattern",
+      "organizing_pneumonia"
+    ],
+    "actual_diagnosis": "organizing_pneumonia",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "D3",
+    "name": "Consolidation + nodule + halo + ground glass",
+    "group": "D",
+    "findings": [
+      "nodule",
+      "consolidation",
+      "halo_sign",
+      "ground_glass"
+    ],
+    "expected_syndrome": [
+      "acute_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "organizing_pneumonia"
+    ],
+    "actual_diagnosis": "organizing_pneumonia",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['acute_infection'], got ['organizing_pneumonia']"
+  },
+  {
+    "test_id": "D4",
+    "name": "Tree-in-bud + centrilobular (no consolidation)",
+    "group": "D",
+    "findings": [
+      "no_consolidation",
+      "centrilobular_nodules",
+      "tree_in_bud"
+    ],
+    "expected_syndrome": [
+      "acute_infection"
+    ],
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": false,
+    "error": "Expected syndrome ['acute_infection'], got []"
+  },
+  {
+    "test_id": "D5",
+    "name": "Cavitation (no consolidation)",
+    "group": "D",
+    "findings": [
+      "cavitation",
+      "no_consolidation"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "necrotizing_infection_pattern"
+    ],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "E1",
+    "name": "Ground glass + no reticulation",
+    "group": "E",
+    "findings": [
+      "no_reticulation",
+      "ground_glass"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "E2",
+    "name": "Reticulation + no honeycombing",
+    "group": "E",
+    "findings": [
+      "no_honeycombing",
+      "reticulation"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "indeterminate_uip"
+    ],
+    "actual_diagnosis": "indeterminate_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "E3",
+    "name": "Consolidation + no cavity + no pleural effusion",
+    "group": "E",
+    "findings": [
+      "consolidation",
+      "no_cavitation",
+      "no_pleural_effusion"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "E4",
+    "name": "Contradiction check: air trapping + no air trapping",
+    "group": "E",
+    "findings": [
+      "no_air_trapping",
+      "air_trapping"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [],
+    "actual_diagnosis": null,
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "test_id": "E5",
+    "name": "Contradiction check: reticulation + no reticulation",
+    "group": "E",
+    "findings": [
+      "no_reticulation",
+      "reticulation"
+    ],
+    "expected_syndrome": null,
+    "expected_diagnosis": null,
+    "actual_syndrome": [
+      "indeterminate_uip"
+    ],
+    "actual_diagnosis": "indeterminate_uip_pattern",
+    "actual_next_question": "Which side is the finding located on?",
+    "passed": true,
+    "error": ""
+  }
+]

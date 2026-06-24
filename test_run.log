@@ -1,0 +1,1136 @@
+
+====================================================================================================
+CLINICAL QA TEST RUNNER - OGK CT Expert Navigator
+====================================================================================================
+Running 30 clinical scenarios
+====================================================================================================
+
+[1/30] Running AA1: Focal ground glass + central distribution... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'central_distribution', 'focal_process'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'central_distribution', 'focal_process'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['localized_inflammatory'], got []...
+[2/30] Running AA2: Focal ground glass + no reticulation... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'no_honeycombing', 'no_reticulation', 'focal_process'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'no_honeycombing', 'no_reticulation', 'focal_process'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['localized_inflammatory'], got []...
+[3/30] Running AA3: Ground glass + consolidation + focal... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'consolidation', 'focal_process'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 16.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 16.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'consolidation', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=16.0, confidence=1.0, supporting_features=['ground_glass', 'consolidation', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'consolidation': 8, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'consolidation', 'focal_process'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'consolidation', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=16.0, confidence=1.0, supporting_features=['ground_glass', 'consolidation', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'consolidation': 8, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['acute_infection'], got ['organizing_pneumonia']...
+[4/30] Running AA4: Ground glass + focal + nodule + halo... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'halo_sign', 'nodule', 'focal_process'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'halo_sign', 'nodule', 'focal_process'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['acute_infection'], got []...
+[5/30] Running AA5: Ground glass + focal + cavitation + pleural effusion... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'cavitation', 'pleural_effusion', 'focal_process'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'cavitation', 'pleural_effusion', 'focal_process'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'focal_process']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['ground_glass', 'focal_process'], opposing_features=[], score_breakdown={'ground_glass': 5, 'focal_process': 3}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['necrotizing_infection'], got ['necrotizing_infection_pattern', 'simple_pleural_e...
+[6/30] Running BB1: Centrilobular nodules + tree-in-bud + air trapping... 
+========== LOCATION DEBUG ==========
+Raw findings: {'air_trapping', 'tree_in_bud', 'centrilobular_nodules'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 18.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -13.0, 'probable_uip': -18.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 18.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -13.0, 'probable_uip': -18.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: airway_centered_syndrome
+Confidence: 0.87
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome airway_centered_syndrome: score=0.87 (required met, 2/3 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=18.0, confidence=1.0, supporting_features=['air_trapping', 'centrilobular_nodules'], opposing_features=[], score_breakdown={'air_trapping': 10, 'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.5, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.5, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-13.0, confidence=0.1388888888888889, supporting_features=[], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -6, 'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-18.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -8, 'centrilobular_nodules': -10})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'air_trapping', 'tree_in_bud', 'centrilobular_nodules'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=18.0, confidence=1.0, supporting_features=['air_trapping', 'centrilobular_nodules'], opposing_features=[], score_breakdown={'air_trapping': 10, 'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.5, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.5, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-13.0, confidence=0.1388888888888889, supporting_features=[], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -6, 'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-18.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -8, 'centrilobular_nodules': -10})]}
+Syndrome: airway_centered_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+===========================================
+
+FAIL
+  Error: Expected syndrome ['fibrotic_hp'], got []...
+[7/30] Running BB2: Air trapping + mosaic + upper lobe... 
+========== LOCATION DEBUG ==========
+Raw findings: {'air_trapping', 'mosaic_attenuation', 'upper_lobe'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal=None, axial_distribution='upper_lobe', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 20.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -6.0, 'probable_uip': -16.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 25.0, 'localized_fibrotic_scar_pattern': -8.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': 2.0, 'probable_uip': -8.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: mosaic_small_airway_syndrome
+Confidence: 0.70
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'centrilobular_nodules', 'mosaic_attenuation', 'tree_in_bud'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome mosaic_small_airway_syndrome: score=0.70 (required met, 0/2 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['fibrotic_nsip', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'mosaic_attenuation']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['fibrotic_nsip', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=25.0, confidence=1.0, supporting_features=['air_trapping', 'mosaic_attenuation'], opposing_features=[], score_breakdown={'air_trapping': 10, 'mosaic_attenuation': 10}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=2.0, confidence=0.2777777777777778, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -6}), DiagnosticScore(diagnosis='probable_uip', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping', 'mosaic_attenuation'], score_breakdown={'air_trapping': -8, 'mosaic_attenuation': -8})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'air_trapping', 'mosaic_attenuation', 'upper_lobe'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal=None, axial_distribution='upper_lobe', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['fibrotic_nsip', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'mosaic_attenuation']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['fibrotic_nsip', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=25.0, confidence=1.0, supporting_features=['air_trapping', 'mosaic_attenuation'], opposing_features=[], score_breakdown={'air_trapping': 10, 'mosaic_attenuation': 10}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=2.0, confidence=0.2777777777777778, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -6}), DiagnosticScore(diagnosis='probable_uip', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping', 'mosaic_attenuation'], score_breakdown={'air_trapping': -8, 'mosaic_attenuation': -8})]}
+Syndrome: mosaic_small_airway_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'centrilobular_nodules', 'mosaic_attenuation', 'tree_in_bud'}
+===========================================
+
+FAIL
+  Error: Expected syndrome ['fibrotic_hp'], got []...
+[8/30] Running BB3: Centrilobular nodules + no reticulation... 
+========== LOCATION DEBUG ==========
+Raw findings: {'no_honeycombing', 'no_reticulation', 'centrilobular_nodules'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 8.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -7.0, 'probable_uip': -10.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 8.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -7.0, 'probable_uip': -10.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: airway_centered_syndrome
+Confidence: 0.70
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome airway_centered_syndrome: score=0.70 (required met, 0/3 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=8.0, confidence=1.0, supporting_features=['centrilobular_nodules'], opposing_features=[], score_breakdown={'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-7.0, confidence=0.16666666666666666, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-10.0, confidence=0.0, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -10})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'no_honeycombing', 'no_reticulation', 'centrilobular_nodules'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=8.0, confidence=1.0, supporting_features=['centrilobular_nodules'], opposing_features=[], score_breakdown={'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-7.0, confidence=0.16666666666666666, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-10.0, confidence=0.0, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -10})]}
+Syndrome: airway_centered_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+===========================================
+
+FAIL
+  Error: Expected syndrome ['fibrotic_hp'], got []...
+[9/30] Running BB4: Tree-in-bud + bronchiolitis pattern... 
+========== LOCATION DEBUG ==========
+Raw findings: {'tree_in_bud', 'bronchiolitis_pattern'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': []}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'tree_in_bud', 'bronchiolitis_pattern'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': []}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['acute_infection'], got []...
+[10/30] Running BB5: Mosaic + centrilobular + reticulation... 
+========== LOCATION DEBUG ==========
+Raw findings: {'reticulation', 'mosaic_attenuation', 'centrilobular_nodules'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 18.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -7.0, 'probable_uip': -11.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 18.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -7.0, 'probable_uip': -11.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: airway_centered_syndrome
+Confidence: 0.70
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome airway_centered_syndrome: score=0.70 (required met, 0/3 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['mosaic_attenuation', 'centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=18.0, confidence=1.0, supporting_features=['mosaic_attenuation', 'centrilobular_nodules'], opposing_features=[], score_breakdown={'mosaic_attenuation': 10, 'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.3793103448275862, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.3793103448275862, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-7.0, confidence=0.13793103448275862, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-11.0, confidence=0.0, supporting_features=['reticulation'], opposing_features=['mosaic_attenuation', 'centrilobular_nodules'], score_breakdown={'reticulation': 7, 'mosaic_attenuation': -8, 'centrilobular_nodules': -10})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'reticulation', 'mosaic_attenuation', 'centrilobular_nodules'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['mosaic_attenuation', 'centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=18.0, confidence=1.0, supporting_features=['mosaic_attenuation', 'centrilobular_nodules'], opposing_features=[], score_breakdown={'mosaic_attenuation': 10, 'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.3793103448275862, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.3793103448275862, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-7.0, confidence=0.13793103448275862, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-11.0, confidence=0.0, supporting_features=['reticulation'], opposing_features=['mosaic_attenuation', 'centrilobular_nodules'], score_breakdown={'reticulation': 7, 'mosaic_attenuation': -8, 'centrilobular_nodules': -10})]}
+Syndrome: airway_centered_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+===========================================
+
+PASS
+[11/30] Running CC1: Reticulation + honeycombing + traction + basal + bilateral... 
+========== LOCATION DEBUG ==========
+Raw findings: {'bilateral', 'basal_predominance', 'traction_bronchiectasis', 'reticulation', 'honeycombing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal='basal', axial_distribution='basal', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 33.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_hp': -12.0, 'organizing_pneumonia': -15.0}
+Evidence scores AFTER adapter: {'probable_uip': 41.0, 'fibrotic_nsip': 8.0, 'localized_fibrotic_scar_pattern': -8.0, 'fibrotic_hp': -7.0, 'organizing_pneumonia': -15.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'fibrotic_hp', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['basal_predominance', 'traction_bronchiectasis', 'reticulation', 'honeycombing']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'fibrotic_hp', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=41.0, confidence=1.0, supporting_features=['basal_predominance', 'traction_bronchiectasis', 'reticulation', 'honeycombing'], opposing_features=[], score_breakdown={'basal_predominance': 8, 'traction_bronchiectasis': 8, 'reticulation': 7, 'honeycombing': 10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=8.0, confidence=0.3125, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.3125, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=-7.0, confidence=0.0625, supporting_features=[], opposing_features=['basal_predominance', 'honeycombing'], score_breakdown={'basal_predominance': -8, 'honeycombing': -4}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-15.0, confidence=0.0, supporting_features=[], opposing_features=['traction_bronchiectasis', 'honeycombing'], score_breakdown={'traction_bronchiectasis': -7, 'honeycombing': -8})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'bilateral', 'basal_predominance', 'traction_bronchiectasis', 'reticulation', 'honeycombing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal='basal', axial_distribution='basal', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'fibrotic_hp', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['basal_predominance', 'traction_bronchiectasis', 'reticulation', 'honeycombing']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'fibrotic_hp', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=41.0, confidence=1.0, supporting_features=['basal_predominance', 'traction_bronchiectasis', 'reticulation', 'honeycombing'], opposing_features=[], score_breakdown={'basal_predominance': 8, 'traction_bronchiectasis': 8, 'reticulation': 7, 'honeycombing': 10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=8.0, confidence=0.3125, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.3125, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=-7.0, confidence=0.0625, supporting_features=[], opposing_features=['basal_predominance', 'honeycombing'], score_breakdown={'basal_predominance': -8, 'honeycombing': -4}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-15.0, confidence=0.0, supporting_features=[], opposing_features=['traction_bronchiectasis', 'honeycombing'], score_breakdown={'traction_bronchiectasis': -7, 'honeycombing': -8})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[12/30] Running CC2: Reticulation + traction + basal + bilateral (no honeycombing)... 
+========== LOCATION DEBUG ==========
+Raw findings: {'no_honeycombing', 'bilateral', 'basal_predominance', 'traction_bronchiectasis', 'reticulation'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal=None, axial_distribution='basal', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 23.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': -7.0, 'fibrotic_hp': -8.0}
+Evidence scores AFTER adapter: {'probable_uip': 31.0, 'fibrotic_nsip': 8.0, 'localized_fibrotic_scar_pattern': -8.0, 'organizing_pneumonia': -7.0, 'fibrotic_hp': -3.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['basal_predominance', 'traction_bronchiectasis', 'reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=31.0, confidence=1.0, supporting_features=['basal_predominance', 'traction_bronchiectasis', 'reticulation'], opposing_features=[], score_breakdown={'basal_predominance': 8, 'traction_bronchiectasis': 8, 'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_nsip', score=8.0, confidence=0.25806451612903225, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.25806451612903225, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-7.0, confidence=0.03225806451612903, supporting_features=[], opposing_features=['traction_bronchiectasis'], score_breakdown={'traction_bronchiectasis': -7}), DiagnosticScore(diagnosis='fibrotic_hp', score=-3.0, confidence=0.0, supporting_features=[], opposing_features=['basal_predominance'], score_breakdown={'basal_predominance': -8})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'no_honeycombing', 'bilateral', 'basal_predominance', 'traction_bronchiectasis', 'reticulation'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal=None, axial_distribution='basal', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['basal_predominance', 'traction_bronchiectasis', 'reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=31.0, confidence=1.0, supporting_features=['basal_predominance', 'traction_bronchiectasis', 'reticulation'], opposing_features=[], score_breakdown={'basal_predominance': 8, 'traction_bronchiectasis': 8, 'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_nsip', score=8.0, confidence=0.25806451612903225, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.25806451612903225, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-7.0, confidence=0.03225806451612903, supporting_features=[], opposing_features=['traction_bronchiectasis'], score_breakdown={'traction_bronchiectasis': -7}), DiagnosticScore(diagnosis='fibrotic_hp', score=-3.0, confidence=0.0, supporting_features=[], opposing_features=['basal_predominance'], score_breakdown={'basal_predominance': -8})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[13/30] Running CC3: Reticulation + ground glass + bilateral (no honeycombing)... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'reticulation', 'bilateral', 'no_honeycombing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 7.0, 'organizing_pneumonia': 5.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 7.0, 'organizing_pneumonia': 5.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='organizing_pneumonia', score=5.0, confidence=0.7142857142857143, supporting_features=['ground_glass'], opposing_features=[], score_breakdown={'ground_glass': 5}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'reticulation', 'bilateral', 'no_honeycombing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='organizing_pneumonia', score=5.0, confidence=0.7142857142857143, supporting_features=['ground_glass'], opposing_features=[], score_breakdown={'ground_glass': 5}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['fibrotic_nsip'], got ['indeterminate_uip']...
+[14/30] Running CC4: Reticulation + air trapping + upper lobe + centrilobular... 
+========== LOCATION DEBUG ==========
+Raw findings: {'air_trapping', 'reticulation', 'upper_lobe', 'centrilobular_nodules'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution='upper_lobe', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 18.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'probable_uip': -11.0, 'fibrotic_nsip': -13.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 18.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'probable_uip': -11.0, 'fibrotic_nsip': -13.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: airway_centered_syndrome
+Confidence: 0.78
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome airway_centered_syndrome: score=0.78 (required met, 1/3 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'probable_uip', 'fibrotic_nsip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'probable_uip', 'fibrotic_nsip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=18.0, confidence=1.0, supporting_features=['air_trapping', 'centrilobular_nodules'], opposing_features=[], score_breakdown={'air_trapping': 10, 'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.41935483870967744, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.41935483870967744, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='probable_uip', score=-11.0, confidence=0.06451612903225806, supporting_features=['reticulation'], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -8, 'reticulation': 7, 'centrilobular_nodules': -10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-13.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -6, 'centrilobular_nodules': -7})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'air_trapping', 'reticulation', 'upper_lobe', 'centrilobular_nodules'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution='upper_lobe', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'probable_uip', 'fibrotic_nsip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'probable_uip', 'fibrotic_nsip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=18.0, confidence=1.0, supporting_features=['air_trapping', 'centrilobular_nodules'], opposing_features=[], score_breakdown={'air_trapping': 10, 'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.41935483870967744, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.41935483870967744, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='probable_uip', score=-11.0, confidence=0.06451612903225806, supporting_features=['reticulation'], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -8, 'reticulation': 7, 'centrilobular_nodules': -10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-13.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping', 'centrilobular_nodules'], score_breakdown={'air_trapping': -6, 'centrilobular_nodules': -7})]}
+Syndrome: airway_centered_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+===========================================
+
+PASS
+[15/30] Running CC5: Reticulation + focal + upper lobe (no traction, no honeycombing)... 
+========== LOCATION DEBUG ==========
+Raw findings: {'no_honeycombing', 'no_traction', 'focal_process', 'reticulation', 'upper_lobe'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution='upper_lobe', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 7.0, 'organizing_pneumonia': 3.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 7.0, 'organizing_pneumonia': 3.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='organizing_pneumonia', score=3.0, confidence=0.42857142857142855, supporting_features=['focal_process'], opposing_features=[], score_breakdown={'focal_process': 3}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'no_honeycombing', 'no_traction', 'focal_process', 'reticulation', 'upper_lobe'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution='upper_lobe', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['organizing_pneumonia', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='organizing_pneumonia', score=3.0, confidence=0.42857142857142855, supporting_features=['focal_process'], opposing_features=[], score_breakdown={'focal_process': 3}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['localized_fibrotic_scar_pattern'], got ['indeterminate_uip']...
+[16/30] Running CC6: Reticulation + no air trapping + no centrilobular... 
+========== LOCATION DEBUG ==========
+Raw findings: {'no_centrilobular_nodules', 'reticulation', 'no_air_trapping'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 7.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 7.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'no_centrilobular_nodules', 'reticulation', 'no_air_trapping'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[17/30] Running CC7: Honeycombing + no bilateral... 
+========== LOCATION DEBUG ==========
+Raw findings: {'no_bilateral', 'honeycombing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 10.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_hp': -4.0, 'organizing_pneumonia': -8.0}
+Evidence scores AFTER adapter: {'probable_uip': 10.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_hp': -4.0, 'organizing_pneumonia': -8.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['honeycombing']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=10.0, confidence=1.0, supporting_features=['honeycombing'], opposing_features=[], score_breakdown={'honeycombing': 10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=-4.0, confidence=0.2222222222222222, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -4}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -8})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'no_bilateral', 'honeycombing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['honeycombing']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=10.0, confidence=1.0, supporting_features=['honeycombing'], opposing_features=[], score_breakdown={'honeycombing': 10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=-4.0, confidence=0.2222222222222222, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -4}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -8})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[18/30] Running CC8: Traction + honeycombing (no basal)... 
+========== LOCATION DEBUG ==========
+Raw findings: {'traction_bronchiectasis', 'upper_lobe', 'honeycombing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 18.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_hp': -4.0, 'organizing_pneumonia': -15.0}
+Evidence scores AFTER adapter: {'probable_uip': 18.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_hp': -4.0, 'organizing_pneumonia': -15.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['traction_bronchiectasis', 'honeycombing']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=18.0, confidence=1.0, supporting_features=['traction_bronchiectasis', 'honeycombing'], opposing_features=[], score_breakdown={'traction_bronchiectasis': 8, 'honeycombing': 10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.45454545454545453, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.45454545454545453, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=-4.0, confidence=0.3333333333333333, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -4}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-15.0, confidence=0.0, supporting_features=[], opposing_features=['traction_bronchiectasis', 'honeycombing'], score_breakdown={'traction_bronchiectasis': -7, 'honeycombing': -8})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'traction_bronchiectasis', 'upper_lobe', 'honeycombing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['traction_bronchiectasis', 'honeycombing']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'fibrotic_hp', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=18.0, confidence=1.0, supporting_features=['traction_bronchiectasis', 'honeycombing'], opposing_features=[], score_breakdown={'traction_bronchiectasis': 8, 'honeycombing': 10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.45454545454545453, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.45454545454545453, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=-4.0, confidence=0.3333333333333333, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -4}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-15.0, confidence=0.0, supporting_features=[], opposing_features=['traction_bronchiectasis', 'honeycombing'], score_breakdown={'traction_bronchiectasis': -7, 'honeycombing': -8})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[19/30] Running CC9: Reticulation + honeycombing + air trapping + mosaic... 
+========== LOCATION DEBUG ==========
+Raw findings: {'air_trapping', 'reticulation', 'mosaic_attenuation', 'honeycombing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 16.0, 'probable_uip': 1.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_nsip': -6.0, 'organizing_pneumonia': -8.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 16.0, 'probable_uip': 1.0, 'localized_fibrotic_scar_pattern': 0.0, 'fibrotic_nsip': -6.0, 'organizing_pneumonia': -8.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: mosaic_small_airway_syndrome
+Confidence: 0.70
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'centrilobular_nodules', 'mosaic_attenuation', 'tree_in_bud'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome mosaic_small_airway_syndrome: score=0.70 (required met, 0/2 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['probable_uip', 'localized_fibrotic_scar_pattern', 'fibrotic_nsip', 'organizing_pneumonia'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'mosaic_attenuation']}, 'conflicting_findings': {'fibrotic_hp': ['honeycombing']}, 'recommended_checks': ['probable_uip', 'localized_fibrotic_scar_pattern', 'fibrotic_nsip', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=16.0, confidence=1.0, supporting_features=['air_trapping', 'mosaic_attenuation'], opposing_features=['honeycombing'], score_breakdown={'air_trapping': 10, 'mosaic_attenuation': 10, 'honeycombing': -4}), DiagnosticScore(diagnosis='probable_uip', score=1.0, confidence=0.375, supporting_features=['reticulation', 'honeycombing'], opposing_features=['air_trapping', 'mosaic_attenuation'], score_breakdown={'air_trapping': -8, 'reticulation': 7, 'mosaic_attenuation': -8, 'honeycombing': 10}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.3333333333333333, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-6.0, confidence=0.08333333333333333, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -6}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -8})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'air_trapping', 'reticulation', 'mosaic_attenuation', 'honeycombing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['probable_uip', 'localized_fibrotic_scar_pattern', 'fibrotic_nsip', 'organizing_pneumonia'], 'supporting_findings': {'fibrotic_hp': ['air_trapping', 'mosaic_attenuation']}, 'conflicting_findings': {'fibrotic_hp': ['honeycombing']}, 'recommended_checks': ['probable_uip', 'localized_fibrotic_scar_pattern', 'fibrotic_nsip', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=16.0, confidence=1.0, supporting_features=['air_trapping', 'mosaic_attenuation'], opposing_features=['honeycombing'], score_breakdown={'air_trapping': 10, 'mosaic_attenuation': 10, 'honeycombing': -4}), DiagnosticScore(diagnosis='probable_uip', score=1.0, confidence=0.375, supporting_features=['reticulation', 'honeycombing'], opposing_features=['air_trapping', 'mosaic_attenuation'], score_breakdown={'air_trapping': -8, 'reticulation': 7, 'mosaic_attenuation': -8, 'honeycombing': 10}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.3333333333333333, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-6.0, confidence=0.08333333333333333, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -6}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['honeycombing'], score_breakdown={'honeycombing': -8})]}
+Syndrome: mosaic_small_airway_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'centrilobular_nodules', 'mosaic_attenuation', 'tree_in_bud'}
+===========================================
+
+PASS
+[20/30] Running CC10: Basal + subpleural + reticulation + traction... 
+========== LOCATION DEBUG ==========
+Raw findings: {'traction_bronchiectasis', 'reticulation', 'basal_predominance', 'subpleural_sparing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal=None, axial_distribution='basal', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 13.0, 'fibrotic_nsip': 10.0, 'fibrotic_hp': 1.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': -7.0}
+Evidence scores AFTER adapter: {'probable_uip': 21.0, 'fibrotic_nsip': 18.0, 'fibrotic_hp': 6.0, 'localized_fibrotic_scar_pattern': -8.0, 'organizing_pneumonia': -7.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['traction_bronchiectasis', 'reticulation', 'basal_predominance']}, 'conflicting_findings': {'probable_uip': ['subpleural_sparing']}, 'recommended_checks': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=21.0, confidence=1.0, supporting_features=['traction_bronchiectasis', 'reticulation', 'basal_predominance'], opposing_features=['subpleural_sparing'], score_breakdown={'traction_bronchiectasis': 8, 'reticulation': 7, 'basal_predominance': 8, 'subpleural_sparing': -10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=18.0, confidence=0.85, supporting_features=['subpleural_sparing'], opposing_features=[], score_breakdown={'subpleural_sparing': 10}), DiagnosticScore(diagnosis='fibrotic_hp', score=6.0, confidence=0.4, supporting_features=['subpleural_sparing'], opposing_features=['basal_predominance'], score_breakdown={'basal_predominance': -8, 'subpleural_sparing': 9}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.35, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-7.0, confidence=0.0, supporting_features=[], opposing_features=['traction_bronchiectasis'], score_breakdown={'traction_bronchiectasis': -7})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'traction_bronchiectasis', 'reticulation', 'basal_predominance', 'subpleural_sparing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality='bilateral', cranio_caudal=None, axial_distribution='basal', extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'probable_uip': ['traction_bronchiectasis', 'reticulation', 'basal_predominance']}, 'conflicting_findings': {'probable_uip': ['subpleural_sparing']}, 'recommended_checks': ['fibrotic_nsip', 'fibrotic_hp', 'organizing_pneumonia', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=21.0, confidence=1.0, supporting_features=['traction_bronchiectasis', 'reticulation', 'basal_predominance'], opposing_features=['subpleural_sparing'], score_breakdown={'traction_bronchiectasis': 8, 'reticulation': 7, 'basal_predominance': 8, 'subpleural_sparing': -10}), DiagnosticScore(diagnosis='fibrotic_nsip', score=18.0, confidence=0.85, supporting_features=['subpleural_sparing'], opposing_features=[], score_breakdown={'subpleural_sparing': 10}), DiagnosticScore(diagnosis='fibrotic_hp', score=6.0, confidence=0.4, supporting_features=['subpleural_sparing'], opposing_features=['basal_predominance'], score_breakdown={'basal_predominance': -8, 'subpleural_sparing': 9}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=-8.0, confidence=0.35, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=-7.0, confidence=0.0, supporting_features=[], opposing_features=['traction_bronchiectasis'], score_breakdown={'traction_bronchiectasis': -7})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[21/30] Running DD1: Consolidation + cavity + pleural effusion... 
+========== LOCATION DEBUG ==========
+Raw findings: {'cavitation', 'consolidation', 'pleural_effusion'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['consolidation'], opposing_features=[], score_breakdown={'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'cavitation', 'consolidation', 'pleural_effusion'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['consolidation'], opposing_features=[], score_breakdown={'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[22/30] Running DD2: Consolidation + no cavity + lobar + air bronchogram... 
+========== LOCATION DEBUG ==========
+Raw findings: {'air_bronchogram', 'consolidation', 'lobar', 'no_cavitation'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 15.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 15.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['air_bronchogram', 'consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=15.0, confidence=1.0, supporting_features=['air_bronchogram', 'consolidation'], opposing_features=[], score_breakdown={'air_bronchogram': 7, 'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'air_bronchogram', 'consolidation', 'lobar', 'no_cavitation'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['air_bronchogram', 'consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=15.0, confidence=1.0, supporting_features=['air_bronchogram', 'consolidation'], opposing_features=[], score_breakdown={'air_bronchogram': 7, 'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[23/30] Running DD3: Consolidation + nodule + halo + ground glass... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'halo_sign', 'consolidation', 'nodule'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 13.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 13.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=13.0, confidence=1.0, supporting_features=['ground_glass', 'consolidation'], opposing_features=[], score_breakdown={'ground_glass': 5, 'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'halo_sign', 'consolidation', 'nodule'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass', 'consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=13.0, confidence=1.0, supporting_features=['ground_glass', 'consolidation'], opposing_features=[], score_breakdown={'ground_glass': 5, 'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+FAIL
+  Error: Expected syndrome ['acute_infection'], got ['organizing_pneumonia']...
+[24/30] Running DD4: Tree-in-bud + centrilobular (no consolidation)... 
+========== LOCATION DEBUG ==========
+Raw findings: {'tree_in_bud', 'no_consolidation', 'centrilobular_nodules'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 8.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -7.0, 'probable_uip': -10.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 8.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -7.0, 'probable_uip': -10.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: airway_centered_syndrome
+Confidence: 0.78
+Allowed question domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+Suppressed features: {'basal_predominance', 'cavity', 'consolidation', 'honeycombing'}
+Reasoning: Syndrome airway_centered_syndrome: score=0.78 (required met, 1/3 supporting)
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=8.0, confidence=1.0, supporting_features=['centrilobular_nodules'], opposing_features=[], score_breakdown={'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-7.0, confidence=0.16666666666666666, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-10.0, confidence=0.0, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -10})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'tree_in_bud', 'no_consolidation', 'centrilobular_nodules'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['centrilobular_nodules']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=8.0, confidence=1.0, supporting_features=['centrilobular_nodules'], opposing_features=[], score_breakdown={'centrilobular_nodules': 8}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.5555555555555556, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-7.0, confidence=0.16666666666666666, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -7}), DiagnosticScore(diagnosis='probable_uip', score=-10.0, confidence=0.0, supporting_features=[], opposing_features=['centrilobular_nodules'], score_breakdown={'centrilobular_nodules': -10})]}
+Syndrome: airway_centered_syndrome
+Allowed domains: {'air_trapping', 'bronchial_wall', 'mosaic', 'tree_in_bud', 'centrilobular'}
+===========================================
+
+FAIL
+  Error: Expected syndrome ['acute_infection'], got []...
+[25/30] Running DD5: Cavitation (no consolidation)... 
+========== LOCATION DEBUG ==========
+Raw findings: {'cavitation', 'no_consolidation'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': []}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'cavitation', 'no_consolidation'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': []}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[26/30] Running EE1: Ground glass + no reticulation... 
+========== LOCATION DEBUG ==========
+Raw findings: {'ground_glass', 'no_reticulation'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 5.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 5.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=5.0, confidence=1.0, supporting_features=['ground_glass'], opposing_features=[], score_breakdown={'ground_glass': 5}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'ground_glass', 'no_reticulation'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['ground_glass']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=5.0, confidence=1.0, supporting_features=['ground_glass'], opposing_features=[], score_breakdown={'ground_glass': 5}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[27/30] Running EE2: Reticulation + no honeycombing... 
+========== LOCATION DEBUG ==========
+Raw findings: {'reticulation', 'no_honeycombing'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 7.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 7.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'reticulation', 'no_honeycombing'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[28/30] Running EE3: Consolidation + no cavity + no pleural effusion... 
+========== LOCATION DEBUG ==========
+Raw findings: {'no_pleural_effusion', 'consolidation', 'no_cavitation'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+Evidence scores AFTER adapter: {'organizing_pneumonia': 8.0, 'probable_uip': 0.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: organizing_pneumonia
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['consolidation'], opposing_features=[], score_breakdown={'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: organizing_pneumonia
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'no_pleural_effusion', 'consolidation', 'no_cavitation'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'organizing_pneumonia', 'alternative_candidates': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'supporting_findings': {'organizing_pneumonia': ['consolidation']}, 'conflicting_findings': {'organizing_pneumonia': []}, 'recommended_checks': ['probable_uip', 'fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern'], 'evidence_scores_list': [DiagnosticScore(diagnosis='organizing_pneumonia', score=8.0, confidence=1.0, supporting_features=['consolidation'], opposing_features=[], score_breakdown={'consolidation': 8}), DiagnosticScore(diagnosis='probable_uip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[29/30] Running EE4: Contradiction check: air trapping + no air trapping... 
+========== LOCATION DEBUG ==========
+Raw findings: {'air_trapping', 'no_air_trapping'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'fibrotic_hp': 10.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -6.0, 'probable_uip': -8.0}
+Evidence scores AFTER adapter: {'fibrotic_hp': 10.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0, 'fibrotic_nsip': -6.0, 'probable_uip': -8.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: fibrotic_hp
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=10.0, confidence=1.0, supporting_features=['air_trapping'], opposing_features=[], score_breakdown={'air_trapping': 10}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-6.0, confidence=0.1111111111111111, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -6}), DiagnosticScore(diagnosis='probable_uip', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -8})]}
+Top diagnosis: fibrotic_hp
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'air_trapping', 'no_air_trapping'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'fibrotic_hp', 'alternative_candidates': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'supporting_findings': {'fibrotic_hp': ['air_trapping']}, 'conflicting_findings': {'fibrotic_hp': []}, 'recommended_checks': ['localized_fibrotic_scar_pattern', 'organizing_pneumonia', 'fibrotic_nsip', 'probable_uip'], 'evidence_scores_list': [DiagnosticScore(diagnosis='fibrotic_hp', score=10.0, confidence=1.0, supporting_features=['air_trapping'], opposing_features=[], score_breakdown={'air_trapping': 10}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.4444444444444444, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=-6.0, confidence=0.1111111111111111, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -6}), DiagnosticScore(diagnosis='probable_uip', score=-8.0, confidence=0.0, supporting_features=[], opposing_features=['air_trapping'], score_breakdown={'air_trapping': -8})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+[30/30] Running EE5: Contradiction check: reticulation + no reticulation... 
+========== LOCATION DEBUG ==========
+Raw findings: {'reticulation', 'no_reticulation'}
+Location context: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Evidence scores BEFORE adapter: {'probable_uip': 7.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+Evidence scores AFTER adapter: {'probable_uip': 7.0, 'fibrotic_hp': 0.0, 'fibrotic_nsip': 0.0, 'localized_fibrotic_scar_pattern': 0.0, 'organizing_pneumonia': 0.0}
+====================================
+
+
+========== SYNDROME FORMATION ==========
+Primary syndrome: None
+Confidence: 0.00
+Allowed question domains: set()
+Suppressed features: set()
+Reasoning: No syndrome detected
+========================================
+
+FINAL LEADER: probable_uip
+
+========== QUESTION ENGINE INPUT ==========
+Differential passed: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Top diagnosis: probable_uip
+===========================================
+
+
+========== QUESTION ENGINE TRACE ==========
+Findings: {'reticulation', 'no_reticulation'}
+Location state: LocationState(answered_fields=set(), location_context=LocationContext(laterality=None, cranio_caudal=None, axial_distribution=None, extent=None, symmetry=None, subpleural_sparing=None, source='user_input', confidence=0.0))
+Differential: {'primary_candidate': 'probable_uip', 'alternative_candidates': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'supporting_findings': {'probable_uip': ['reticulation']}, 'conflicting_findings': {'probable_uip': []}, 'recommended_checks': ['fibrotic_hp', 'fibrotic_nsip', 'localized_fibrotic_scar_pattern', 'organizing_pneumonia'], 'evidence_scores_list': [DiagnosticScore(diagnosis='probable_uip', score=7.0, confidence=1.0, supporting_features=['reticulation'], opposing_features=[], score_breakdown={'reticulation': 7}), DiagnosticScore(diagnosis='fibrotic_hp', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='fibrotic_nsip', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='localized_fibrotic_scar_pattern', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={}), DiagnosticScore(diagnosis='organizing_pneumonia', score=0.0, confidence=0.0, supporting_features=[], opposing_features=[], score_breakdown={})]}
+Syndrome: None
+Allowed domains: set()
+===========================================
+
+PASS
+
+====================================================================================================
+TEST SUMMARY: 17 PASSED, 13 FAILED
+====================================================================================================
+
+GROUP A: 0/5 passed
+GROUP B: 1/5 passed
+GROUP C: 8/10 passed
+GROUP D: 3/5 passed
+GROUP E: 5/5 passed
+
+====================================================================================================
+FAILURES:
+====================================================================================================
+
+
+Test A1: Focal ground glass + central distribution
+  Findings: ['ground_glass', 'central_distribution', 'focal_process']
+  Expected: syndrome=['localized_inflammatory'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['localized_inflammatory'], got []
+
+Test A2: Focal ground glass + no reticulation
+  Findings: ['ground_glass', 'no_honeycombing', 'no_reticulation', 'focal_process']
+  Expected: syndrome=['localized_inflammatory'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['localized_inflammatory'], got []
+
+Test A3: Ground glass + consolidation + focal
+  Findings: ['ground_glass', 'consolidation', 'focal_process']
+  Expected: syndrome=['acute_infection'], diagnosis=None
+  Actual:   syndrome=['organizing_pneumonia'], diagnosis=organizing_pneumonia
+  Error: Expected syndrome ['acute_infection'], got ['organizing_pneumonia']
+
+Test A4: Ground glass + focal + nodule + halo
+  Findings: ['ground_glass', 'halo_sign', 'nodule', 'focal_process']
+  Expected: syndrome=['acute_infection'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['acute_infection'], got []
+
+Test A5: Ground glass + focal + cavitation + pleural effusion
+  Findings: ['ground_glass', 'cavitation', 'pleural_effusion', 'focal_process']
+  Expected: syndrome=['necrotizing_infection'], diagnosis=None
+  Actual:   syndrome=['necrotizing_infection_pattern', 'simple_pleural_effusion'], diagnosis=None
+  Error: Expected syndrome ['necrotizing_infection'], got ['necrotizing_infection_pattern', 'simple_pleural_effusion']
+
+Test B1: Centrilobular nodules + tree-in-bud + air trapping
+  Findings: ['air_trapping', 'tree_in_bud', 'centrilobular_nodules']
+  Expected: syndrome=['fibrotic_hp'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['fibrotic_hp'], got []
+
+Test B2: Air trapping + mosaic + upper lobe
+  Findings: ['air_trapping', 'mosaic_attenuation', 'upper_lobe']
+  Expected: syndrome=['fibrotic_hp'], diagnosis=fibrotic_hp
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['fibrotic_hp'], got []
+
+Test B3: Centrilobular nodules + no reticulation
+  Findings: ['no_honeycombing', 'no_reticulation', 'centrilobular_nodules']
+  Expected: syndrome=['fibrotic_hp'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['fibrotic_hp'], got []
+
+Test B4: Tree-in-bud + bronchiolitis pattern
+  Findings: ['tree_in_bud', 'bronchiolitis_pattern']
+  Expected: syndrome=['acute_infection'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['acute_infection'], got []
+
+Test C3: Reticulation + ground glass + bilateral (no honeycombing)
+  Findings: ['ground_glass', 'reticulation', 'bilateral', 'no_honeycombing']
+  Expected: syndrome=['fibrotic_nsip'], diagnosis=fibrotic_nsip
+  Actual:   syndrome=['indeterminate_uip'], diagnosis=indeterminate_uip_pattern
+  Error: Expected syndrome ['fibrotic_nsip'], got ['indeterminate_uip']
+
+Test C5: Reticulation + focal + upper lobe (no traction, no honeycombing)
+  Findings: ['no_honeycombing', 'focal_process', 'no_traction', 'reticulation', 'upper_lobe']
+  Expected: syndrome=['localized_fibrotic_scar_pattern'], diagnosis=localized_fibrotic_scar_pattern
+  Actual:   syndrome=['indeterminate_uip'], diagnosis=indeterminate_uip_pattern
+  Error: Expected syndrome ['localized_fibrotic_scar_pattern'], got ['indeterminate_uip']
+
+Test D3: Consolidation + nodule + halo + ground glass
+  Findings: ['ground_glass', 'halo_sign', 'consolidation', 'nodule']
+  Expected: syndrome=['acute_infection'], diagnosis=None
+  Actual:   syndrome=['organizing_pneumonia'], diagnosis=organizing_pneumonia
+  Error: Expected syndrome ['acute_infection'], got ['organizing_pneumonia']
+
+Test D4: Tree-in-bud + centrilobular (no consolidation)
+  Findings: ['tree_in_bud', 'no_consolidation', 'centrilobular_nodules']
+  Expected: syndrome=['acute_infection'], diagnosis=None
+  Actual:   syndrome=[], diagnosis=None
+  Error: Expected syndrome ['acute_infection'], got []
+
+
+Detailed results saved to: /Users/dr.murzalin/Projects/OGK-CT-Expert-Navigator/clinical_qa_results.json

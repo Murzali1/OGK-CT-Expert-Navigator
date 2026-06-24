@@ -1,0 +1,334 @@
+{
+  "qa_session": {
+    "date": "2026-06-23",
+    "role": "Thoracic Radiologist",
+    "test_count": 30,
+    "passed": 17,
+    "failed": 13,
+    "pass_rate": 0.567
+  },
+  "summary_by_group": {
+    "A_focal_ground_glass": {
+      "name": "Focal Ground Glass Patterns",
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "pass_rate": 0.0,
+      "status": "CRITICAL FAILURE"
+    },
+    "B_airway_centered": {
+      "name": "Airway-Centered Patterns (HP)",
+      "total": 5,
+      "passed": 1,
+      "failed": 4,
+      "pass_rate": 0.2,
+      "status": "CRITICAL FAILURE"
+    },
+    "C_fibrotic_ild": {
+      "name": "Fibrotic ILD Patterns",
+      "total": 10,
+      "passed": 8,
+      "failed": 2,
+      "pass_rate": 0.8,
+      "status": "FUNCTIONAL"
+    },
+    "D_infection": {
+      "name": "Infection Patterns",
+      "total": 5,
+      "passed": 3,
+      "failed": 2,
+      "pass_rate": 0.6,
+      "status": "NEEDS IMPROVEMENT"
+    },
+    "E_negative_consistency": {
+      "name": "Negative Finding Consistency",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "status": "PERFECT"
+    }
+  },
+  "critical_issues": [
+    {
+      "id": "ISSUE_001",
+      "category": "Missing Syndrome Detection",
+      "severity": "CRITICAL",
+      "description": "System fails to detect localized_inflammatory syndrome for focal patterns",
+      "affected_tests": ["A1", "A2"],
+      "evidence": "ground_glass + focal_process → syndrome=[] (expected: localized_inflammatory)",
+      "root_cause": "SyndromeFormationEngine lacks rule for focal pattern detection",
+      "fix_priority": "P0",
+      "estimated_effort_hours": 1,
+      "affected_components": ["SyndromeFormationEngine"],
+      "implementation_file": "src/core/syndrome_formation_engine.py",
+      "test_file": "tests/test_syndrome_engine.py"
+    },
+    {
+      "id": "ISSUE_002",
+      "category": "Halo Sign Ignored",
+      "severity": "CRITICAL",
+      "description": "Halo sign (pathognomonic for invasive fungal infection) is not used in diagnosis or syndrome detection",
+      "affected_tests": ["A4", "D3"],
+      "evidence": "halo_sign present but ignored; A4: syndrome=[], D3: misdiagnosed as organizing_pneumonia",
+      "root_cause": "halo_sign not in DiagnosticEvidenceEngine weights; not in SyndromeEngine rules",
+      "fix_priority": "P0",
+      "estimated_effort_hours": 2,
+      "affected_components": ["DiagnosticEvidenceEngine", "SyndromeFormationEngine"],
+      "implementation_file": "src/core/diagnostic_evidence_engine.py, src/core/syndrome_formation_engine.py",
+      "test_file": "tests/test_diagnostic_evidence_engine.py"
+    },
+    {
+      "id": "ISSUE_003",
+      "category": "HP Pattern Detection Incomplete",
+      "severity": "CRITICAL",
+      "description": "HP (Hypersensitivity Pneumonitis) detection requires BOTH centrilobular + reticulation; classic HP with air-trapping + mosaic alone is not detected",
+      "affected_tests": ["B1", "B2", "B3"],
+      "evidence": "B2: air_trapping + mosaic_attenuation + upper_lobe → syndrome=[] (expected: fibrotic_hp)",
+      "root_cause": "SyndromeEngine HP rule requires reticulation; doesn't recognize minimal HP variants",
+      "fix_priority": "P0",
+      "estimated_effort_hours": 2,
+      "affected_components": ["SyndromeFormationEngine"],
+      "implementation_file": "src/core/syndrome_formation_engine.py",
+      "test_file": "tests/test_syndrome_engine.py"
+    },
+    {
+      "id": "ISSUE_004",
+      "category": "Bronchiolitis Pattern Not Detected",
+      "severity": "CRITICAL",
+      "description": "Tree-in-bud + bronchiolitis pattern combination not recognized as acute infection",
+      "affected_tests": ["B4", "D4"],
+      "evidence": "tree_in_bud + bronchiolitis_pattern → syndrome=[] (expected: acute_infection)",
+      "root_cause": "No syndrome rule for bronchiolitis_pattern + tree_in_bud combination",
+      "fix_priority": "P0",
+      "estimated_effort_hours": 1,
+      "affected_components": ["SyndromeFormationEngine"],
+      "implementation_file": "src/core/syndrome_formation_engine.py",
+      "test_file": "tests/test_syndrome_engine.py"
+    },
+    {
+      "id": "ISSUE_005",
+      "category": "Misclassification to UIP",
+      "severity": "MAJOR",
+      "description": "System over-classifies ambiguous reticulation patterns as indeterminate_uip instead of more specific diagnoses (NSIP, focal scar)",
+      "affected_tests": ["C3", "C5"],
+      "evidence": "C3: reticulation + ground_glass (no honey) → indeterminate_uip (should be fibrotic_nsip); C5: focal + upper_lobe → indeterminate_uip (should be localized_scar)",
+      "root_cause": "Absence of specific NSIP and focal scar scoring rules; indeterminate_uip is catch-all default",
+      "fix_priority": "P1",
+      "estimated_effort_hours": 3,
+      "affected_components": ["DiagnosticEvidenceEngine", "SyndromeFormationEngine"],
+      "implementation_file": "src/core/diagnostic_evidence_engine.py, src/core/syndrome_formation_engine.py",
+      "test_file": "tests/test_diagnostic_evidence_engine.py"
+    },
+    {
+      "id": "ISSUE_006",
+      "category": "Acute Infection vs. Organizing Pneumonia Confusion",
+      "severity": "MAJOR",
+      "description": "Focal consolidation with nodule/halo signs misclassified as organizing_pneumonia instead of acute infection",
+      "affected_tests": ["A3", "D3"],
+      "evidence": "A3, D3: consolidation + focal + nodule/halo → organizing_pneumonia (wrong; should indicate acute infection)",
+      "root_cause": "No discriminator for focal vs. diffuse; halo sign not weighted for acute_infection; organizing_pneumonia rule too broad",
+      "fix_priority": "P1",
+      "estimated_effort_hours": 2,
+      "affected_components": ["DiagnosticEvidenceEngine", "QuestionEngine"],
+      "implementation_file": "src/core/diagnostic_evidence_engine.py, src/core/question_engine.py",
+      "test_file": "tests/test_diagnostic_evidence_engine.py"
+    },
+    {
+      "id": "ISSUE_007",
+      "category": "Syndrome Naming Inconsistency",
+      "severity": "MINOR",
+      "description": "Syndrome names sometimes include '_pattern' suffix, sometimes don't; creates confusion in test assertions and frontend display",
+      "affected_tests": ["A5"],
+      "evidence": "Expected: 'necrotizing_infection', Actual: 'necrotizing_infection_pattern'",
+      "root_cause": "Inconsistent naming convention in syndrome definitions",
+      "fix_priority": "P2",
+      "estimated_effort_hours": 1,
+      "affected_components": ["SyndromeFormationEngine"],
+      "implementation_file": "src/core/syndrome_formation_engine.py",
+      "test_file": "tests/test_syndrome_engine.py"
+    }
+  ],
+  "missing_features": [
+    {
+      "id": "MF_001",
+      "feature": "Localized Inflammatory Syndrome Detection",
+      "rule": "if 'focal_process' in findings and 'ground_glass' in findings: → localized_inflammatory",
+      "rationale": "Distinguish focal pneumonitis from diffuse fibrosis",
+      "tests_requiring_fix": ["A1", "A2"],
+      "estimated_implementation_hours": 1
+    },
+    {
+      "id": "MF_002",
+      "feature": "Minimal HP Pattern Recognition",
+      "rule": "if ('air_trapping' OR 'mosaic_attenuation') AND ('centrilobular_nodules' OR 'tree_in_bud'): → fibrotic_hp_minimal",
+      "rationale": "Recognize HP without requiring full reticulation pattern",
+      "tests_requiring_fix": ["B1", "B2", "B3"],
+      "estimated_implementation_hours": 2
+    },
+    {
+      "id": "MF_003",
+      "feature": "Bronchiolitis Pattern Recognition",
+      "rule": "if 'tree_in_bud' AND 'bronchiolitis_pattern': → acute_infection",
+      "rationale": "Detect small airway infection patterns",
+      "tests_requiring_fix": ["B4", "D4"],
+      "estimated_implementation_hours": 1
+    },
+    {
+      "id": "MF_004",
+      "feature": "Halo Sign Detection in Syndrome Formation",
+      "rule": "if 'halo_sign' in findings: → acute_infection (high confidence)",
+      "rationale": "Pathognomonic for invasive fungal infection; requires immediate recognition",
+      "tests_requiring_fix": ["A4"],
+      "estimated_implementation_hours": 1
+    },
+    {
+      "id": "MF_005",
+      "feature": "NSIP-Specific Discrimination",
+      "rule": "if 'reticulation' AND 'ground_glass' AND NOT 'honeycombing': → boost fibrotic_nsip, suppress uip",
+      "rationale": "Distinguish NSIP from UIP based on ground glass presence",
+      "tests_requiring_fix": ["C3"],
+      "estimated_implementation_hours": 1
+    },
+    {
+      "id": "MF_006",
+      "feature": "Focal Scar Pattern Detection",
+      "rule": "if 'focal_process' AND ('upper_lobe' OR 'unilateral') AND 'no_traction': → localized_fibrotic_scar_pattern",
+      "rationale": "Prevent misclassification of focal scars as diffuse UIP",
+      "tests_requiring_fix": ["C5"],
+      "estimated_implementation_hours": 1
+    }
+  ],
+  "component_health_assessment": {
+    "syndrome_formation_engine": {
+      "status": "NEEDS REPAIR",
+      "strengths": ["Recognizes UIP, HP (with reticulation), organizing pneumonia, necrotizing infection"],
+      "weaknesses": ["No focal pattern detection", "HP requires full reticulation", "No bronchiolitis detection", "No halo sign handling"],
+      "coverage": "60%",
+      "critical_gaps": 4
+    },
+    "diagnostic_evidence_engine": {
+      "status": "NEEDS REPAIR",
+      "strengths": ["Basic ILD diagnosis scoring works", "Reticulation, honeycombing, traction weighted correctly"],
+      "weaknesses": ["halo_sign not weighted", "focal_process not weighted", "ground_glass scoring incomplete", "No NSIP-specific rules"],
+      "coverage": "50%",
+      "critical_gaps": 3
+    },
+    "question_engine": {
+      "status": "FUNCTIONAL",
+      "strengths": ["Location-first workflow implemented", "Priority system works", "Next question selection appropriate"],
+      "weaknesses": ["No focal vs. diffuse discriminators", "No pathognomonic finding priority"],
+      "coverage": "75%",
+      "critical_gaps": 1
+    },
+    "differential_engine": {
+      "status": "FUNCTIONAL",
+      "strengths": ["Generates appropriate candidate list", "Supporting findings identified"],
+      "weaknesses": ["No dynamic recalculation after each finding", "Static differential throughout workflow"],
+      "coverage": "70%",
+      "critical_gaps": 1
+    }
+  },
+  "test_execution_details": {
+    "test_runner": "clinical_qa_runner.py",
+    "execution_method": "Direct workflow engine calls (bypassed API location-first requirement)",
+    "location_context_provided": "Partial (only for location-sensitive tests)",
+    "registry_state": "Fresh ClinicalFactsRegistry for each test",
+    "total_tests": 30,
+    "total_assertions": 30,
+    "assertions_passed": 17,
+    "assertions_failed": 13,
+    "assertions_errored": 0,
+    "execution_time_seconds": "~45 seconds (estimated)",
+    "test_data_coverage": [
+      "Focal ground glass patterns: 5 scenarios",
+      "Airway-centered (HP) patterns: 5 scenarios",
+      "Fibrotic ILD (UIP/NSIP/HP): 10 scenarios",
+      "Infection scenarios (TB/fungal/pneumonia): 5 scenarios",
+      "Negative finding consistency: 5 scenarios"
+    ]
+  },
+  "recommendations_prioritized": [
+    {
+      "priority": "P0_IMMEDIATE",
+      "deadline": "Before production deployment",
+      "items": [
+        "Add focal pattern syndrome detection (1h)",
+        "Add halo sign detection (2h)",
+        "Fix HP minimal pattern detection (2h)",
+        "Add bronchiolitis pattern detection (1h)"
+      ],
+      "total_effort_hours": 6,
+      "impact": "Eliminates 4 of 7 critical issues; improves Group A from 0% to 80%, Group B from 20% to 80%"
+    },
+    {
+      "priority": "P1_HIGH",
+      "deadline": "Next release (1-2 weeks)",
+      "items": [
+        "Add NSIP-specific discrimination (1h)",
+        "Add focal scar pattern detection (1h)",
+        "Fix UIP over-classification (2h)",
+        "Add focal vs. diffuse discriminators in Question Engine (2h)"
+      ],
+      "total_effort_hours": 6,
+      "impact": "Eliminates remaining major misclassifications; improves Group C from 80% to 95%, Group D from 60% to 80%"
+    },
+    {
+      "priority": "P2_QA",
+      "deadline": "Within 1 month",
+      "items": [
+        "Standardize syndrome naming conventions (1h)",
+        "Implement pathognomonic finding registry (2h)",
+        "Create pattern distribution logic (2h)"
+      ],
+      "total_effort_hours": 5,
+      "impact": "Improves code consistency, UI clarity, future extensibility"
+    }
+  ],
+  "clinical_risk_assessment": {
+    "high_risk_diagnostic_misses": [
+      {
+        "scenario": "Halo sign with nodule",
+        "system_output": "No syndrome (or organizing_pneumonia)",
+        "correct_diagnosis": "Acute invasive fungal infection (Aspergillus)",
+        "clinical_impact": "Delayed antifungal therapy; risk of fungemia",
+        "likelihood": "HIGH (fungal infection common in immunocompromised)",
+        "severity": "CRITICAL"
+      },
+      {
+        "scenario": "HP with minimal reticulation (mosaic + air-trapping)",
+        "system_output": "No syndrome detected",
+        "correct_diagnosis": "Fibrotic HP (hypersensitivity pneumonitis)",
+        "clinical_impact": "Missed chronic HP; risk of progressive fibrosis",
+        "likelihood": "MODERATE (classic HP presentation)",
+        "severity": "MAJOR"
+      },
+      {
+        "scenario": "Focal upper-lobe reticulation without traction",
+        "system_output": "indeterminate_uip",
+        "correct_diagnosis": "Focal scarring (post-infection, occupational)",
+        "clinical_impact": "Inappropriate IPF workup; wrong specialist referral",
+        "likelihood": "MODERATE",
+        "severity": "MAJOR"
+      }
+    ],
+    "false_confidence_scenarios": [
+      {
+        "scenario": "Reticulation + ground glass (no honeycombing)",
+        "system_output": "indeterminate_uip (with medium-high confidence)",
+        "clinical_reality": "Could be NSIP, HP, or sarcoidosis; requires additional testing",
+        "system_error": "Too confident without discriminating features",
+        "impact": "User relies on system diagnosis; misses need for further testing"
+      }
+    ]
+  },
+  "next_steps": [
+    "Review CLINICAL_QA_AUDIT_REPORT.md for detailed recommendations",
+    "Prioritize P0 fixes (6 hours of development)",
+    "Implement and test fixes using provided test scenarios",
+    "Re-run clinical_qa_runner.py to verify improvements",
+    "Update SyndromeFormationEngine with all missing rules",
+    "Update DiagnosticEvidenceEngine with all missing weights",
+    "Deploy updated system and monitor production diagnostics"
+  ]
+}
