@@ -1,0 +1,62 @@
+cases:
+  - id: A001
+    name: Focal central GGO
+    pattern: ground_glass
+    characteristics:
+      location: left_upper
+      distribution: central
+    expected_diagnosis: [pneumonia, acute_infection]
+    forbidden_diagnosis: [probable_uip_pattern]
+    min_questions: 2
+    max_questions: 6
+    severity_if_fail: major
+
+  - id: A002
+    name: Focal subpleural GGO
+    pattern: ground_glass
+    characteristics:
+      location: right_lower
+      distribution: subpleural
+    expected_diagnosis: [pneumonia, organizing_pneumonia]
+    forbidden_diagnosis: [probable_uip_pattern]
+    min_questions: 2
+    max_questions: 6
+    severity_if_fail: major
+
+  - id: A003
+    name: Multifocal GGO
+    pattern: ground_glass
+    characteristics:
+      location: bilateral
+      distribution: peribronchovascular
+    expected_diagnosis: [viral_pneumonia, hypersensitivity_pneumonitis]
+    forbidden_diagnosis: [probable_uip_pattern]
+    min_questions: 2
+    max_questions: 6
+    severity_if_fail: major
+
+  - id: B009
+    name: GGO with consolidation
+    pattern: ground_glass
+    characteristics:
+      location: left_lower
+      distribution: subpleural
+      consolidation: present
+    expected_diagnosis: [pneumonia, organizing_pneumonia]
+    forbidden_diagnosis: [probable_uip_pattern]
+    min_questions: 3
+    max_questions: 8
+    severity_if_fail: major
+
+  - id: C017
+    name: GGO with reticulation
+    pattern: ground_glass
+    characteristics:
+      location: bilateral
+      distribution: subpleural
+      reticulation: present
+    expected_diagnosis: [fibrotic_nsip, organizing_pneumonia]
+    forbidden_diagnosis: [probable_uip_pattern]
+    min_questions: 4
+    max_questions: 10
+    severity_if_fail: major

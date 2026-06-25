@@ -6,9 +6,9 @@ cases:
     description: Small focal ground glass opacity in central zone, left upper lobe
     pattern: ground_glass
     characteristics:
-      - location: left_upper
-      - distribution: central
-      - extent: focal
+      location: left_upper
+      distribution: central
+      extent: focal
     expected_diagnosis: [pneumonia, acute_infection, organizing_pneumonia]
     forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp, fibrotic_nsip]
     forbidden_questions: [traction_bronchiectasis, reticulation, honeycombing, architectural_distortion]

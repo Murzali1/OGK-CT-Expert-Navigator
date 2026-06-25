@@ -1,0 +1,21 @@
+{
+  "case_id": "A001",
+  "step": 1,
+  "timestamp": "2026-06-25T03:50:26.443Z",
+  "active_finding_id": "",
+  "structured_findings_count": 0,
+  "current_question_text": "👈 Select a starting pattern to begin",
+  "current_question_target_feature": "",
+  "answer_buttons_text": [
+    "Diffuse"
+  ],
+  "answer_buttons_visible": true,
+  "visible_report_text": "",
+  "completion_card_visible": false,
+  "completion_card_text": "",
+  "console_errors": [],
+  "network_errors": [],
+  "page_errors": [],
+  "http_status": 500,
+  "url": "http://localhost:8080/"
+}
