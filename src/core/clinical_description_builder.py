@@ -37,28 +37,13 @@ class ClinicalDescriptionBuilder:
 
         Returns:
             Professional clinical description in Russian
-
-        Example:
-            findings = {
-                "honeycombing",
-                "traction_bronchiectasis",
-                "basal_predominance",
-                "subpleural_distribution",
-                "bilateral_symmetric",
-                "location_distribution_lower",
-                "location_laterality_bilateral",
-            }
-            location_context = {
-                "laterality": "bilateral",
-                "distribution": "lower",
-                "axial_distribution": "subpleural",
-            }
-
-            Returns:
-            "В обоих лёгких преимущественно в нижних долях в субплевральных
-            отделах определяются ретикулярные изменения, тракционные бронхоэктазы
-            и участки сотовой перестройки лёгочной ткани с деформацией архитектоники."
         """
+        # ===== CRITICAL SAFETY AUDIT =====
+        print(f'\n{"="*100}')
+        print(f'[SAFETY AUDIT] ClinicalDescriptionBuilder.build_description ENTRY')
+        print(f'[SAFETY AUDIT] INPUT findings ({len(findings)}): {sorted(findings)}')
+        print(f'[SAFETY AUDIT] INPUT location_context: {location_context}')
+        print(f'{"="*100}\n')
         self.findings = findings
         self.location_context = location_context or {}
         self.syndromes = syndromes or []

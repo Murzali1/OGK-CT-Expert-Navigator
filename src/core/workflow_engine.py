@@ -69,6 +69,14 @@ class WorkflowEngine:
         if not structured_findings:
             return {}
 
+        print(f'\n{"="*100}')
+        print(f'[SAFETY AUDIT] _run_per_finding_diagnostics called with {len(structured_findings)} findings')
+        print(f'[SAFETY AUDIT] WARNING: Registry state at entry (PERSISTENT across findings):')
+        if registry and hasattr(registry, 'facts'):
+            print(f'  Registry facts count: {len(registry.facts)}')
+            print(f'  Registry facts keys: {list(registry.facts.keys())[:5]}...')
+        print(f'{"="*100}\n')
+
         per_track_results = {}
 
         for finding in structured_findings:
@@ -94,22 +102,54 @@ class WorkflowEngine:
                     elif status == 'absent':
                         local_findings.add(f'no_{feature}')
 
+            # ===== CRITICAL INSTRUMENTATION =====
+            print(f'\n{"="*100}')
+            print(f'[SAFETY AUDIT] PROCESSING TRACK: {finding_id}')
+            print(f'{"="*100}')
+            print(f'[SAFETY AUDIT] Pattern: {getattr(finding, "pattern", None)}')
+            print(f'[SAFETY AUDIT] Location Context: {getattr(finding, "location_context", None)}')
+            print(f'[SAFETY AUDIT] Characteristics keys: {list(getattr(finding, "characteristics", {}).keys())}')
+            print(f'[SAFETY AUDIT] LOCAL FINDINGS (for Description Builder): {sorted(local_findings)}')
+            print(f'[SAFETY AUDIT] ↓ These findings will be passed to Syndrome Engine\n')
+
             logger.info(f'[SPRINT 6] Per-track diagnostics for {finding_id}:')
             logger.info(f'  Local findings: {local_findings}')
+
+            # ===== CRITICAL FIX: Ensure findings are ISOLATED per track =====
+            # MUST NOT use registry-accumulated findings
+            # MUST use ONLY the local_findings extracted from this specific finding
+            isolated_findings = set(local_findings)  # Create explicit isolated copy
+
+            print(f'[SAFETY AUDIT] ✓ ISOLATED findings for Track {finding_id}: {sorted(isolated_findings)}')
+            print(f'[SAFETY AUDIT] (NOT using registry - registry has {len(registry.facts) if registry else 0} accumulated facts)\n')
 
             # Run diagnostic pipeline per finding
             try:
                 # Syndrome detection for this finding
-                local_syndrome_result = self.syndrome_engine.detect_syndromes(local_findings)
+                local_syndrome_result = self.syndrome_engine.detect_syndromes(isolated_findings)
                 local_syndromes = local_syndrome_result.get('detected_syndromes', [])
+
+                print(f'[SAFETY AUDIT] Syndrome Engine input: {sorted(isolated_findings)}')
+                print(f'[SAFETY AUDIT] Syndrome Engine output: {local_syndromes}')
+                print(f'[SAFETY AUDIT] ↓ These syndromes will be passed to Differential Engine\n')
 
                 # Differential diagnosis for this finding
                 local_location_context = getattr(finding, 'location_context', None)
                 local_location_dict = local_location_context.__dict__ if local_location_context and hasattr(local_location_context, '__dict__') else None
-                local_differential = self.differential_engine.generate_differential(local_findings, local_syndromes, location_context=local_location_dict, structured_finding=finding)
+
+                print(f'[SAFETY AUDIT] Differential Engine input (findings): {sorted(isolated_findings)}')
+                print(f'[SAFETY AUDIT] Differential Engine input (syndromes): {local_syndromes}')
+
+                local_differential = self.differential_engine.generate_differential(isolated_findings, local_syndromes, location_context=local_location_dict, structured_finding=finding)
+
+                print(f'[SAFETY AUDIT] Differential Engine output (primary): {local_differential.get("primary_candidate")}')
+                print(f'[SAFETY AUDIT] ↓ These findings will be passed to Report/Description Builder\n')
 
                 # Report generation for this finding
-                local_report = self.report_engine.generate_report(local_findings, local_syndromes, local_differential)
+                # CRITICAL: Pass ISOLATED findings, NOT registry-accumulated findings
+                print(f'[SAFETY AUDIT] Description Builder input (findings): {sorted(isolated_findings)}')
+                local_report = self.report_engine.generate_report(isolated_findings, local_syndromes, local_differential)
+                print(f'[SAFETY AUDIT] Description Builder output: {local_report.get("description", "")[:100]}...\n')
 
                 # Store per-track result
                 per_track_results[finding_id] = {
