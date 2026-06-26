@@ -86,9 +86,11 @@ class ClinicalDescriptionBuilder:
             "air_trapping",
             "mosaic_attenuation",
             "ground_glass_predominance",
+            "ground_glass",  # FIX: Also accept ground_glass (not just ground_glass_predominance)
             "reticulation",
             "consolidation",
             "centrilobular_nodules",
+            "air_bronchogram",  # FIX: Add air_bronchogram to core features
         ]
         return [f for f in core if f in self.findings]
 

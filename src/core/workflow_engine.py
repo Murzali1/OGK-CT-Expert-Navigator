@@ -233,19 +233,48 @@ class WorkflowEngine:
                 'impression': local_impression
             })
 
-        # Aggregate description (remove duplicate headers)
+        # Aggregate description with separate numbered paragraphs per track
         descriptions = []
-        for track_result in per_track_results.values():
+
+        for idx, (track_id, track_result) in enumerate(per_track_results.items(), 1):
             if 'error' not in track_result:
+                # Get location context for this track
+                location_context = track_result.get('location_context', {})
+
+                # Format location string from location_context
+                location_parts = []
+                if location_context:
+                    if location_context.get('laterality') == 'bilateral':
+                        location_parts.append('в обоих лёгких')
+                    elif location_context.get('laterality') == 'left':
+                        location_parts.append('в левом лёгком')
+                    elif location_context.get('laterality') == 'right':
+                        location_parts.append('в правом лёгком')
+
+                    if location_context.get('cranio_caudal') == 'upper':
+                        location_parts.append('верхняя доля')
+                    elif location_context.get('cranio_caudal') == 'lower':
+                        location_parts.append('нижняя доля')
+                    elif location_context.get('cranio_caudal') == 'middle':
+                        location_parts.append('средняя доля')
+
+                location_str = ', '.join(location_parts) if location_parts else 'в лёгких'
+
+                # Get description and clean it
                 desc = track_result.get('local_description', '')
                 if desc:
-                    # Strip "КТ-данные легких:" prefix if present (avoid duplicate headers in multi-track)
+                    # Strip "КТ-данные легких:" prefix if present
                     if desc.startswith('КТ-данные легких:'):
                         desc = desc.replace('КТ-данные легких:', '', 1).strip()
-                    descriptions.append(desc)
 
-        # Join descriptions with single header
-        aggregated_description = 'КТ-данные легких: ' + ' '.join(descriptions) if descriptions else 'Multiple findings analyzed'
+                    # Add numbered paragraph with location
+                    descriptions.append(f"{idx}. {location_str}:\n{desc}")
+
+        # Join with proper line breaks to create separate paragraphs
+        if descriptions:
+            aggregated_description = 'КТ-данные легких:\n\n' + '\n\n'.join(descriptions)
+        else:
+            aggregated_description = 'Multiple findings analyzed'
 
         # Build hierarchical conclusion
         if len(track_impressions) > 1:

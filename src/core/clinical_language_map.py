@@ -25,6 +25,7 @@ CLINICAL_LANGUAGE_MAP = {
 
     # NSIP Features
     "ground_glass_predominance": "участки матового стекла",
+    "ground_glass": "участки матового стекла",  # FIX: Add ground_glass synonym
     "symmetric_distribution": "симметричное распределение",
     "subpleural_sparing": "сохранность субплевральной зоны",
 
@@ -39,6 +40,7 @@ CLINICAL_LANGUAGE_MAP = {
     "lobar_segmental": "долевое/сегментарное распределение",
     "bronchocentric": "перибронхиальное распределение",
     "peribronchovascular": "перибронховаскулярное распределение",
+    "air_bronchogram": "воздушная бронхограмма",  # FIX: Add air_bronchogram translation
 
     # Associated/Safety Features
     "pleural_effusion": "плевральный выпот",
