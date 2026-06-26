@@ -1207,7 +1207,34 @@ function addAnotherFinding() {
 
 function showReportModal(data) {
     const report = data.report || {};
-    const findings = Array.from(state.selectedFindings).sort();
+
+    // CRITICAL FIX: Build findings from ALL structured_findings, not just state.selectedFindings
+    // state.selectedFindings only contains LAST track because it gets cleared when "Add Another Finding" is clicked
+    const allFindings = new Set();
+
+    if (state.structuredFindings && state.structuredFindings.length > 0) {
+        // Collect findings from all structured findings (all tracks)
+        for (const sf of state.structuredFindings) {
+            if (sf.pattern) {
+                allFindings.add(sf.pattern);
+            }
+            // Also add characteristics that are marked as 'present'
+            if (sf.characteristics) {
+                for (const [feature, charData] of Object.entries(sf.characteristics)) {
+                    if (typeof charData === 'object' && charData.status === 'present') {
+                        allFindings.add(feature);
+                    }
+                }
+            }
+        }
+    } else {
+        // Fallback to state.selectedFindings if no structured findings
+        state.selectedFindings.forEach(f => allFindings.add(f));
+    }
+
+    const findings = Array.from(allFindings).sort();
+
+    console.log('[MULTITRACK FIX] Report modal findings from structured_findings:', findings);
 
     let reportHtml = '';
 
