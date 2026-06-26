@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-06-25T06:00:00.956Z",
+  "url": "http://localhost:8080/",
+  "question_text": "Is консолидация present?Помогает подтвердить или исключить некоторые диагнозы\n                            \n                                Нет\n                            \n                        \n                            \n                                Есть\n                            \n                        \n                            \n                                Сомневаюсь",
+  "answer_options": [
+    "Uncertain",
+    "Нет",
+    "Есть",
+    "Сомневаюсь"
+  ],
+  "structured_findings_count": 0,
+  "completion_card_visible": false,
+  "completion_card_text": "",
+  "report_visible": false,
+  "report_text": "",
+  "console_errors": [],
+  "page_errors": []
+}

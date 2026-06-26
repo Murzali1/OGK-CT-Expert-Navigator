@@ -1,0 +1,68 @@
+========================================
+A001 ROOT CAUSE ANALYSIS - FINDINGS
+========================================
+
+DISCOVERY 1: Generate Report Button WAS Clicked
+Status: ✓ YES
+Evidence: "[JS-HOOK] Generate Report button click detected"
+Conclusion: Button click successfully triggered
+
+DISCOVERY 2: Fetch/API Call Verification
+Status: ✗ NO FETCH CALL DETECTED
+Evidence: "FETCH] Detected 0 fetch calls for report"
+File: frontend/app.js (Generate Report button handler)
+Confidence: 90%
+
+DISCOVERY 3: Report Content IS Present
+Status: ✓ YES - Content Found!
+Evidence: "[After] Report content length: 300"
+Content Preview: "КТ-Протокол ОГК\n        Дата: 25.06.2026\n    \n            \n                Выявленные находки"
+Meaning: "CT Protocol for Chest, Date: 25.06.2026, Detected findings"
+Type: ACTUAL RUSSIAN MEDICAL REPORT TEXT
+
+DISCOVERY 4: Modal State Changes
+Before Click: modal_visible = false
+After Click: modal_visible = true
+Status: ✓ Modal successfully opened
+
+DISCOVERY 5: Placeholder Still Visible
+After Click: placeholder_visible = true
+But: Report content NOW PRESENT (300 chars)
+Issue: Placeholder might be overlaying actual report content
+
+CRITICAL INSIGHT:
+================
+
+The report IS being generated and the content IS appearing!
+The problem is NOT "no report generation" but rather:
+
+OPTION A: Placeholder text overlays actual report content
+  → Solution: Hide placeholder when modal opens
+  
+OPTION B: Report content loads asynchronously 
+  → Solution: Wait longer for async render to complete
+
+OPTION C: Both placeholder and content shown simultaneously
+  → Solution: Replace placeholder with actual content
+
+The fetch() call might be triggered by a different mechanism:
+- JavaScript direct call
+- Event-based API call
+- Backend pre-population (report already exists from previous /analyze call)
+
+ACTUAL ROOT CAUSE:
+==================
+
+ROOT_CAUSE_TYPE: PLACEHOLDER_OVERLAY or ASYNC_TIMING_ISSUE
+
+Not: "Report generation failed"
+But: "Report generated but placeholder text still visible"
+
+FILE TO INVESTIGATE:
+- frontend/app.js → Generate Report button onclick handler
+- Look for: How modal content is populated
+- Check: Is placeholder cleared when content arrives?
+
+NEXT STEP: 
+Modify test to wait for placeholder to disappear OR for report content to be fully populated.
+

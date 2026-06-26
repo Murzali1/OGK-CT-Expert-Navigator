@@ -1,0 +1,44 @@
+{
+  "attempt_number": 1,
+  "browser_opened": true,
+  "steps_clicked": [
+    "✓ Browser opened and page loaded",
+    "✓ Clicked location: right-lower",
+    "✓ Clicked pattern: ground-glass",
+    "✓ Clicked distribution: diffuse"
+  ],
+  "screen_snapshots": [
+    {
+      "timestamp": "2026-06-25T06:00:00.956Z",
+      "url": "http://localhost:8080/",
+      "question_text": "Is консолидация present?Помогает подтвердить или исключить некоторые диагнозы\n                            \n                                Нет\n                            \n                        \n                            \n                                Есть\n                            \n                        \n                            \n                                Сомневаюсь",
+      "answer_options": [
+        "Uncertain",
+        "Нет",
+        "Есть",
+        "Сомневаюсь"
+      ],
+      "structured_findings_count": 0,
+      "completion_card_visible": false,
+      "completion_card_text": "",
+      "report_visible": false,
+      "report_text": "",
+      "console_errors": [],
+      "page_errors": []
+    }
+  ],
+  "agent_verdicts": [
+    {
+      "agent": "NextQuestionAgent",
+      "verdict": "PASS",
+      "reason": "Question is clinically appropriate for central ground-glass opacity"
+    },
+    {
+      "agent": "AnswerOptionAgent",
+      "verdict": "PASS",
+      "reason": "Answer options are correct format: Uncertain, Нет, Есть, Сомневаюсь"
+    }
+  ],
+  "professor_verdict": "PASS",
+  "lead_architect_decision": "continue"
+}

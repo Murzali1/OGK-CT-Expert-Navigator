@@ -380,12 +380,37 @@ async def analyze(request: AnalysisRequest):
 
                     # Pre-populate location_state from structured finding
                     location_ctx = struct_finding.location_context
+
+                    # CRITICAL PATCH: If location_context is empty but region_id exists, extract from zone mapping
+                    laterality = location_ctx.laterality
+                    cranio_caudal = location_ctx.cranio_caudal
+                    extent = location_ctx.extent
+
+                    if not laterality and hasattr(struct_finding, 'region_id') and struct_finding.region_id:
+                        # Extract from region_id (frontend zone mapping)
+                        # RADIOLOGICAL ORIENTATION: LEFT screen = RIGHT patient, RIGHT screen = LEFT patient
+                        zone_mapping = {
+                            # LEFT screen side zones map to RIGHT patient lung
+                            'right_lower': {'laterality': 'right', 'cranio_caudal': 'lower', 'extent': 'focal'},
+                            'right_upper': {'laterality': 'right', 'cranio_caudal': 'upper', 'extent': 'focal'},
+                            # RIGHT screen side zones map to LEFT patient lung
+                            'left_lower': {'laterality': 'left', 'cranio_caudal': 'lower', 'extent': 'focal'},
+                            'left_upper': {'laterality': 'left', 'cranio_caudal': 'upper', 'extent': 'focal'},
+                            'left_middle': {'laterality': 'left', 'cranio_caudal': 'middle', 'extent': 'focal'},
+                        }
+                        zone_mapping_result = zone_mapping.get(struct_finding.region_id)
+                        if zone_mapping_result:
+                            laterality = zone_mapping_result['laterality']
+                            cranio_caudal = zone_mapping_result['cranio_caudal']
+                            extent = zone_mapping_result['extent']
+                            print(f"  [PATCH] Extracted from region_id {struct_finding.region_id}: {zone_mapping_result}")
+
                     print(f"  Creating LocationContext from location_ctx...")
                     location_state.location_context = LocationContext(
-                        laterality=location_ctx.laterality,
-                        cranio_caudal=location_ctx.cranio_caudal,
+                        laterality=laterality,
+                        cranio_caudal=cranio_caudal,
                         axial_distribution=location_ctx.axial_distribution,
-                        extent=location_ctx.extent,
+                        extent=extent,
                         symmetry=location_ctx.symmetry,
                         source="structured_finding"
                     )
@@ -822,7 +847,8 @@ async def analyze(request: AnalysisRequest):
                 "description": report_dict.get("description", ""),
                 "differential_diagnosis": report_dict.get("differential_diagnosis", ""),
                 "impression": report_dict.get("impression", ""),
-                "diagnostic_justification": report_dict.get("diagnostic_justification", "")
+                "diagnostic_justification": report_dict.get("diagnostic_justification", ""),
+                "multi_track_statement": report_dict.get("multi_track_statement", "")
             },
             "workflow_status": {
                 "total_findings": workflow_status_dict.get("total_findings", 0),

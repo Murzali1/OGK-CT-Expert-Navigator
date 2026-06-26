@@ -13,6 +13,7 @@ export default defineConfig({
     screenshot: 'on',
     video: 'on',
     headless: false,
+    slowMo: 3000,
   },
 
   projects: [
@@ -24,19 +25,20 @@ export default defineConfig({
         video: 'on',
         screenshot: 'on',
         trace: 'on',
+        slowMo: 3000,
       },
     },
   ],
 
   webServer: [
     {
-      // Frontend server (developer starts manually with: python3 -m http.server 8080 --directory frontend)
+      command: 'python3 -m http.server 8080 --directory frontend',
       url: 'http://localhost:8080',
       reuseExistingServer: true,
       timeout: 30000,
     },
     {
-      // Backend API server (developer starts manually with: uvicorn src.api.main:app --host localhost --port 8000)
+      command: 'uvicorn src.api.main:app --host localhost --port 8000',
       url: 'http://localhost:8000/docs',
       reuseExistingServer: true,
       timeout: 30000,

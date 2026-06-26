@@ -329,8 +329,6 @@ class SemanticLayer:
 
             if has_ground_glass and not has_no_ground_glass:
                 parts.append('ретикулярно-матовые изменения')
-            elif has_consolidation:
-                parts.append('консолидативные изменения с ретикулярным компонентом')
             else:
                 parts.append('ретикулярно-фиброзные изменения')
 

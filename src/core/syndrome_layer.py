@@ -1,22 +1,23 @@
-"""Syndrome Layer - Pattern-based syndrome detection.
+"""Syndrome Layer - Pattern-based syndrome detection with safety gates.
 
 Bridges imaging findings to clinical syndromes with realistic criteria.
 
-Problem: Old logic assigned "indeterminate_uip" based only on reticulation presence.
-Solution: Analyze pattern (distribution, severity, associated findings) to detect
-          actual syndrome (definite UIP, probable UIP, localized scar, fibrotic HP, etc.)
+Problem: Old logic assigned UIP diagnosis without checking distribution constraints.
+Solution: Analyze pattern (distribution, severity, associated findings) AND apply
+          distribution safety gates to prevent inappropriate UIP diagnosis.
 
 Architecture:
   Findings (raw imaging features)
     ↓
-  SyndromeLayer.identify_syndrome()
+  SyndromeLayer.identify_syndrome() [with location context + safety gates]
     ↓
   Syndrome ID (pattern name)
     ↓
   SyndromeEngine.detect_syndromes() (returns syndrome objects)
 """
 
-from typing import Set, Optional
+from typing import Set, Optional, Dict, Any
+from .uip_distribution_safety_gate import uip_safety_gate
 
 
 class SyndromeLayer:
@@ -26,7 +27,12 @@ class SyndromeLayer:
         """Initialize syndrome detection logic."""
         pass
 
-    def identify_syndrome(self, findings: Set[str]) -> Optional[str]:
+    def identify_syndrome(
+        self,
+        findings: Set[str],
+        location_context: Optional[Dict[str, Any]] = None,
+        structured_finding: Optional[Any] = None,
+    ) -> Optional[str]:
         """Identify which syndrome pattern findings match.
 
         Analyzes distribution, severity, and key findings to determine
@@ -36,6 +42,8 @@ class SyndromeLayer:
 
         Args:
             findings: Set of confirmed imaging findings
+            location_context: Optional dict with location info (laterality, distribution, etc)
+            structured_finding: Optional StructuredFinding object with location data
 
         Returns:
             Syndrome pattern ID or None if unclassifiable
@@ -55,8 +63,8 @@ class SyndromeLayer:
         if self._matches_localized_fibrotic_scar(findings):
             return 'localized_fibrotic_scar_pattern'
 
-        # 3. PROBABLE UIP PATTERN
-        if self._matches_probable_uip(findings):
+        # 3. PROBABLE UIP PATTERN - with distribution safety gate
+        if self._matches_probable_uip(findings, location_context, structured_finding):
             return 'probable_uip'
 
         # 4. FIBROTIC HP PATTERN
@@ -142,8 +150,17 @@ class SyndromeLayer:
             not self._has_uip_exclusions(findings)
         )
 
-    def _matches_probable_uip(self, findings: Set[str]) -> bool:
-        """Probable UIP: bilateral, basal, reticulation, traction (no honeycombing req'd)."""
+    def _matches_probable_uip(
+        self,
+        findings: Set[str],
+        location_context: Optional[Dict[str, Any]] = None,
+        structured_finding: Optional[Any] = None,
+    ) -> bool:
+        """Probable UIP: bilateral, basal, reticulation, traction (no honeycombing req'd).
+
+        CRITICAL: Apply distribution safety gate to prevent inappropriate UIP diagnosis.
+        """
+        # Check base UIP criteria
         required = {
             'reticulation',
             'traction_bronchiectasis',
@@ -159,11 +176,20 @@ class SyndromeLayer:
         if self._is_extensive_ground_glass(findings):
             return False
 
-        return (
+        base_match = (
             has_bilateral and
             required.issubset(findings) and
             not self._has_uip_exclusions(findings)
         )
+
+        if not base_match:
+            return False
+
+        # SAFETY GATE: Check distribution constraints (especially for honeycombing cases)
+        allow_uip, _ = uip_safety_gate.should_allow_probable_uip(
+            findings, location_context, structured_finding
+        )
+        return allow_uip
 
     def _matches_indeterminate_uip(self, findings: Set[str]) -> bool:
         """Indeterminate UIP: reticulation present but pattern unclear."""

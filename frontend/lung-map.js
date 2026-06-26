@@ -76,51 +76,53 @@ class LungMapComponent {
     }
 
     addLeftLung(svg) {
+        // RADIOLOGICAL ORIENTATION FIX: LEFT side of image = PATIENT'S RIGHT LUNG
         const leftX = 80;
         const topY = 80;
 
-        // Upper lobe
+        // Upper lobe (LEFT screen side = RIGHT patient lung)
         const upperRect = this.createZoneRect(
             leftX, topY, 120, 150,
-            'left_upper',
-            'Left Upper'
+            'right_upper',
+            'Right Upper (Screen Left)'
         );
         svg.appendChild(upperRect);
 
-        // Lower lobe
+        // Lower lobe (LEFT screen side = RIGHT patient lung)
         const lowerRect = this.createZoneRect(
             leftX, topY + 160, 120, 150,
-            'left_lower',
-            'Left Lower'
+            'right_lower',
+            'Right Lower (Screen Left)'
         );
         svg.appendChild(lowerRect);
     }
 
     addRightLung(svg) {
+        // RADIOLOGICAL ORIENTATION FIX: RIGHT side of image = PATIENT'S LEFT LUNG
         const rightX = 350;
         const topY = 80;
 
-        // Upper lobe
+        // Upper lobe (RIGHT screen side = LEFT patient lung)
         const upperRect = this.createZoneRect(
             rightX, topY, 120, 130,
-            'right_upper',
-            'Right Upper'
+            'left_upper',
+            'Left Upper (Screen Right)'
         );
         svg.appendChild(upperRect);
 
-        // Middle lobe
+        // Middle lobe (RIGHT screen side = LEFT patient lung)
         const middleRect = this.createZoneRect(
             rightX, topY + 140, 120, 80,
-            'right_middle',
-            'Right Middle'
+            'left_middle',
+            'Left Middle (Screen Right)'
         );
         svg.appendChild(middleRect);
 
-        // Lower lobe
+        // Lower lobe (RIGHT screen side = LEFT patient lung)
         const lowerRect = this.createZoneRect(
             rightX, topY + 220, 120, 140,
-            'right_lower',
-            'Right Lower'
+            'left_lower',
+            'Left Lower (Screen Right)'
         );
         svg.appendChild(lowerRect);
     }
@@ -195,20 +197,8 @@ class LungMapComponent {
 
     zoneToLocationContext(zoneId) {
         const mapping = {
-            'left_upper': {
-                laterality: 'left',
-                cranio_caudal: 'upper',
-                axial_distribution: null,
-                extent: 'focal',
-                symmetry: 'asymmetric'
-            },
-            'left_lower': {
-                laterality: 'left',
-                cranio_caudal: 'lower',
-                axial_distribution: null,
-                extent: 'focal',
-                symmetry: 'asymmetric'
-            },
+            // RADIOLOGICAL ORIENTATION FIX:
+            // LEFT screen side = PATIENT'S RIGHT LUNG
             'right_upper': {
                 laterality: 'right',
                 cranio_caudal: 'upper',
@@ -216,15 +206,30 @@ class LungMapComponent {
                 extent: 'focal',
                 symmetry: 'asymmetric'
             },
-            'right_middle': {
+            'right_lower': {
                 laterality: 'right',
+                cranio_caudal: 'lower',
+                axial_distribution: null,
+                extent: 'focal',
+                symmetry: 'asymmetric'
+            },
+            // RIGHT screen side = PATIENT'S LEFT LUNG
+            'left_upper': {
+                laterality: 'left',
+                cranio_caudal: 'upper',
+                axial_distribution: null,
+                extent: 'focal',
+                symmetry: 'asymmetric'
+            },
+            'left_middle': {
+                laterality: 'left',
                 cranio_caudal: 'middle',
                 axial_distribution: null,
                 extent: 'focal',
                 symmetry: 'asymmetric'
             },
-            'right_lower': {
-                laterality: 'right',
+            'left_lower': {
+                laterality: 'left',
                 cranio_caudal: 'lower',
                 axial_distribution: null,
                 extent: 'focal',

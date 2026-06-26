@@ -440,20 +440,31 @@ debugAnalyzeBtn.addEventListener('click', () => {
     analyzeFindings();
 });
 
+function handleGenerateReportClick() {
+    console.log('[Report Handler] Generate Report clicked');
+    console.log('[Report Handler] state.lastResponse exists:', !!state.lastResponse);
+    if (state.lastResponse) {
+        console.log('[Report Handler] Calling showReportModal');
+        showReportModal(state.lastResponse);
+    } else {
+        console.error('[Report Handler] ERROR: lastResponse undefined');
+    }
+}
+
 if (generateReportBtn) {
-    generateReportBtn.addEventListener('click', () => {
-        if (state.lastResponse) {
-            showReportModal(state.lastResponse);
-        }
-    });
+    console.log('[LIFECYCLE] Setting up Generate Report button handlers');
+    // Primary handler via addEventListener (works with native clicks)
+    generateReportBtn.addEventListener('click', handleGenerateReportClick);
+    // Fallback via onclick (ensures compatibility with automated testing like Playwright)
+    generateReportBtn.onclick = handleGenerateReportClick;
+} else {
+    console.log('[LIFECYCLE] ERROR: generateReportBtn NOT FOUND in DOM');
 }
 
 if (generateReportFromCompleteBtn) {
-    generateReportFromCompleteBtn.addEventListener('click', () => {
-        if (state.lastResponse) {
-            showReportModal(state.lastResponse);
-        }
-    });
+    console.log('[LIFECYCLE] Setting up Generate Report From Complete button handlers');
+    generateReportFromCompleteBtn.addEventListener('click', handleGenerateReportClick);
+    generateReportFromCompleteBtn.onclick = handleGenerateReportClick;
 }
 
 if (closeReportBtn) {
@@ -560,6 +571,43 @@ function updateFindingsLog() {
 }
 
 function formatFindingName(finding) {
+    const clinicalMap = {
+        'honeycombing': 'Сотовое лёгкое',
+        'reticulation': 'Ретикулярные изменения',
+        'traction_bronchiectasis': 'Тракционные бронхоэктазы',
+        'consolidation': 'Консолидация',
+        'ground_glass_predominance': 'Матовое стекло',
+        'air_trapping': 'Воздушная ловушка',
+        'mosaic_attenuation': 'Мозаичная атenuация',
+        'centrilobular_nodules': 'Центрилобулярные узелки',
+        'architectural_distortion': 'Деформация архитектоники',
+        'basal_predominance': 'Базальное преобладание',
+        'bilateral_distribution': 'Двусторонняя локализация',
+        'bilateral_symmetric': 'Двусторонняя симметричная',
+        'subpleural_distribution': 'Субплевральное распределение',
+        'upper_mid_predominance': 'Преобладание в верхних отделах',
+        'upper_lobe': 'Верхние доли',
+        'lower_lobe': 'Нижние доли',
+        'focal_distribution': 'Очаговая локализация',
+        'unilateral': 'Односторонняя',
+        'peribronchovascular': 'Перибронхиальное распределение',
+        'scar_like_opacity': 'Рубцовое затемнение',
+        'pleural_thickening': 'Утолщение плевры',
+        'lobar_segmental': 'Долевое/сегментарное',
+        'symmetric_distribution': 'Симметричное распределение',
+        'subpleural_sparing': 'Сохранность субплевральной зоны',
+        'diffuse': 'Диффузное распределение',
+        'extensive_ground_glass': 'Обширное матовое стекло',
+        'cavitation': 'Кавитация',
+        'no_honeycombing': 'Отсутствие сотового лёгкого',
+        'no_reticulation': 'Отсутствие ретикуляции',
+        'no_traction_bronchiectasis': 'Отсутствие тракционных бронхоэктазов',
+    };
+
+    if (clinicalMap[finding]) {
+        return clinicalMap[finding];
+    }
+
     return finding
         .split('_')
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -688,7 +736,10 @@ async function analyzeFindings() {
         }
 
         const data = await response.json();
+        console.log('[LIFECYCLE] API response received, assigning to state.lastResponse');
+        console.log('[LIFECYCLE] Response keys:', Object.keys(data).join(', '));
         state.lastResponse = data;
+        console.log('[LIFECYCLE] state.lastResponse assigned:', !!state.lastResponse);
 
         // Update registry and location state from response
         if (data.registry_state) {
@@ -732,6 +783,9 @@ async function analyzeFindings() {
 // ===================================
 
 function displayResults(data) {
+    console.log('[LIFECYCLE] displayResults START');
+    console.log('[LIFECYCLE] displayResults data exists:', !!data);
+    console.log('[LIFECYCLE] state.lastResponse BEFORE assignment:', !!state.lastResponse);
     console.log('displayResults called with:', data);
 
     if (!data) {
@@ -900,6 +954,8 @@ function displayResults(data) {
         resultsElements.differential.innerHTML = '<p class="empty-state">Error</p>';
     }
 
+    console.log('[LIFECYCLE] displayResults END');
+    console.log('[LIFECYCLE] state.lastResponse AFTER display:', !!state.lastResponse);
     console.log('displayResults completed');
 }
 
@@ -1048,6 +1104,51 @@ function showAnalysisComplete(data) {
     }
 }
 
+// Mark current finding as complete and ready for report generation
+function markFindingComplete() {
+    console.log('[LIFECYCLE] markFindingComplete CALLED');
+    console.log('[LIFECYCLE] state.lastResponse at mark complete:', !!state.lastResponse);
+    console.log('[Complete] User marked finding as complete');
+
+    // CRITICAL: Hide the completion card overlay that blocks clicks
+    const overlay = document.querySelector('.completion-card-overlay');
+    if (overlay) {
+        overlay.style.display = 'none';
+        console.log('[Complete] Completion card overlay hidden');
+    }
+
+    // Hide the completion card itself
+    const completionCard = document.querySelector('[data-testid="completion-card"]');
+    if (completionCard) {
+        completionCard.style.display = 'none';
+        console.log('[Complete] Completion card hidden');
+    }
+
+    // Hide the results summary to clean up UI
+    hideElement('resultsSummary');
+
+    // Ensure Generate Report button is visible and enabled
+    if (generateReportBtn) {
+        generateReportBtn.disabled = false;
+        generateReportBtn.style.display = 'block';
+        generateReportBtn.style.zIndex = '1000';  // Ensure it's clickable
+        console.log('[Complete] Generate Report button enabled');
+    }
+
+    // Show a completion message
+    const analysisSection = document.getElementById('analysisCompleteSection');
+    if (analysisSection) {
+        const messageDiv = document.createElement('div');
+        messageDiv.style.textAlign = 'center';
+        messageDiv.style.padding = '20px';
+        messageDiv.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+        messageDiv.style.borderRadius = '4px';
+        messageDiv.style.marginBottom = '20px';
+        messageDiv.innerHTML = '<p style="margin: 0; color: var(--success); font-weight: 500;">✓ Finding marked complete. Ready to generate report.</p>';
+        analysisSection.insertBefore(messageDiv, analysisSection.firstChild);
+    }
+}
+
 // SPRINT 4: Add another finding WITHOUT resetting workflow
 function addAnotherFinding() {
     console.log('\n[SPRINT 4] addAnotherFinding: START');
@@ -1180,8 +1281,29 @@ function showReportModal(data) {
         `;
     }
 
-    setHTML('reportContent', reportHtml);
+    // Multi-track independence statement (if applicable)
+    if (report.multi_track_statement) {
+        reportHtml += `
+            <div class="report-section" style="border-left: 3px solid #4a90e2;">
+                <div class="report-section-title">🔀 Многоочаговые процессы</div>
+                <p class="report-text" style="font-size: 12px; font-style: italic;">${escapeHtml(report.multi_track_statement)}</p>
+            </div>
+        `;
+    }
+
+    // Clear any existing placeholder and set new content
+    const reportContentEl = document.getElementById('reportContent');
+    if (reportContentEl) {
+        reportContentEl.innerHTML = '';  // Clear first
+        reportContentEl.innerHTML = reportHtml;  // Then populate
+        console.log('[Report Modal] Content populated:', reportHtml.length, 'chars');
+    }
+
     setElementDisplay('reportModal', 'flex');
+
+    // Ensure placeholder is removed
+    const placeholders = document.querySelectorAll('.empty-state');
+    placeholders.forEach(p => p.style.display = 'none');
 }
 
 // ===================================

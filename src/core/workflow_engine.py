@@ -104,7 +104,9 @@ class WorkflowEngine:
                 local_syndromes = local_syndrome_result.get('detected_syndromes', [])
 
                 # Differential diagnosis for this finding
-                local_differential = self.differential_engine.generate_differential(local_findings, local_syndromes)
+                local_location_context = getattr(finding, 'location_context', None)
+                local_location_dict = local_location_context.__dict__ if local_location_context and hasattr(local_location_context, '__dict__') else None
+                local_differential = self.differential_engine.generate_differential(local_findings, local_syndromes, location_context=local_location_dict, structured_finding=finding)
 
                 # Report generation for this finding
                 local_report = self.report_engine.generate_report(local_findings, local_syndromes, local_differential)
@@ -503,23 +505,33 @@ class WorkflowEngine:
                 logger.info(f"  Reason: {next_question.get('reason')}")
             logger.info("="*70 + "\n")
 
-        # Step 2: Syndrome Engine - Detect clinical syndromes
-        syndrome_result = self.syndrome_engine.detect_syndromes(findings)
+        # Step 2: Syndrome Engine - Detect clinical syndromes (with location context for distribution safety)
+        location_context_dict = location_state.location_context.__dict__ if location_state and location_state.location_context else None
+        syndrome_result = self.syndrome_engine.detect_syndromes(
+            findings,
+            location_context=location_context_dict,
+            structured_finding=structured_findings[0] if structured_findings else None,
+        )
         detected_syndromes = syndrome_result.get('detected_syndromes', [])
 
         # Step 3: Differential Engine - Generate final differential diagnoses (with syndromes)
         # Note: Still using old differential_engine for report compatibility
         # In future, we'll replace this completely with evidence_engine
         differential_result = self.differential_engine.generate_differential(
-            findings, detected_syndromes
+            findings, detected_syndromes, location_context=location_context_dict,
+            structured_finding=structured_findings[0] if structured_findings else None
         )
 
         # TEMPORARY: Merge evidence scores into differential result for transparency
         differential_result['evidence_scores'] = self.evidence_engine.format_for_api()
 
-        # Step 4: Report Engine - Generate comprehensive report
+        # Step 4: Report Engine - Generate comprehensive report (with multi-track info)
         report_result = self.report_engine.generate_report(
-            findings, detected_syndromes, differential_result, location_context=location_state.location_context.__dict__ if location_state else {}
+            findings,
+            detected_syndromes,
+            differential_result,
+            location_context=location_state.location_context.__dict__ if location_state else {},
+            structured_findings=structured_findings,
         )
 
         # Step 5: Validate report

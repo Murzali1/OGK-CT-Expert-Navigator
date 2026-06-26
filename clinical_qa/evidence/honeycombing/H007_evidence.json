@@ -1,0 +1,12 @@
+{
+  "case_id": "H007",
+  "case_num": 7,
+  "total_cases": 10,
+  "status": "PASS",
+  "questions": 4,
+  "diagnosis": "",
+  "report_valid": true,
+  "forbidden_questions_found": [],
+  "repairs": 0,
+  "execution_time": 13261
+}

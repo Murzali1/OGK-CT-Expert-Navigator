@@ -76,7 +76,12 @@ class SyndromeEngine:
         if not self.rules:
             raise ValueError(f"No rules loaded from {self.rules_dir}")
 
-    def detect_syndromes(self, current_findings: Set[str]) -> Dict[str, any]:
+    def detect_syndromes(
+        self,
+        current_findings: Set[str],
+        location_context=None,
+        structured_finding=None,
+    ) -> Dict[str, any]:
         """Detect which syndromes match the current findings.
 
         Algorithm:
@@ -88,7 +93,8 @@ class SyndromeEngine:
 
         Args:
             current_findings: Set of finding IDs that have been confirmed.
-                             Example: {'reticulation', 'traction_bronchiectasis'}
+            location_context: Optional dict with location info (laterality, distribution)
+            structured_finding: Optional StructuredFinding object with location data
 
         Returns:
             Dictionary with:
@@ -99,6 +105,10 @@ class SyndromeEngine:
             - pattern_identified: Primary syndrome pattern detected by SyndromeLayer
         """
         current_findings = set(current_findings) if current_findings else set()
+
+        # Store context for use in identify_syndrome
+        self.location_context = location_context
+        self.structured_finding = structured_finding
 
         # Normalize all findings to canonical form
         current_findings = {self._normalize_finding(f) for f in current_findings}
@@ -112,7 +122,12 @@ class SyndromeEngine:
 
         # STEP 1: Use SyndromeLayer to identify primary pattern
         # This prevents over-diagnosis of UIP for localized scarring findings
-        pattern = self.syndrome_layer.identify_syndrome(current_findings)
+        # Pass location_context for distribution-aware UIP gating
+        pattern = self.syndrome_layer.identify_syndrome(
+            current_findings,
+            location_context=getattr(self, 'location_context', None),
+            structured_finding=getattr(self, 'structured_finding', None),
+        )
         all_supporting = set()
         all_missing = set()
         all_conflicting = set()
@@ -190,6 +205,17 @@ class SyndromeEngine:
             # For certain patterns that have strong clinical meaning, add them as detected syndromes
             if pattern in ['localized_fibrotic_scar_pattern', 'fibrotic_hp', 'fibrotic_nsip']:
                 detected.append(pattern)
+
+        # STEP 4: Apply UIP distribution safety gate (post-processing)
+        # Remove UIP diagnoses that don't meet distribution requirements
+        if 'honeycombing' in current_findings:
+            from .uip_distribution_safety_gate import uip_safety_gate
+            allow_uip, block_reason = uip_safety_gate.should_allow_probable_uip(
+                current_findings, self.location_context, self.structured_finding
+            )
+            if not allow_uip:
+                # Remove all UIP variants
+                detected = [s for s in detected if not any(uip_variant in s.lower() for uip_variant in ['uip', 'probable_uip', 'definite_uip', 'indeterminate_uip'])]
 
         return {
             "detected_syndromes": detected,

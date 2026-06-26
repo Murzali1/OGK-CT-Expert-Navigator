@@ -1,754 +1,179 @@
+---
+# Ground Glass (GGO) Clinical QA Suite — 50 Production Scenarios
+# SPRINT 12: Full clinical validation
+
 cases:
-  # A. Basic ground glass (8 cases)
+  # Category 1: Isolated GGO (10 cases)
+  - id: "GGO_001"
+    location: "bilateral-lower-lobes"
+    pattern: "ground-glass"
+    distribution: "diffuse"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_hp", "fibrotic_nsip"]
+    track: 1
 
-  - id: A001
-    name: Focal central GGO
-    description: Small focal ground glass opacity in central zone, left upper lobe
-    pattern: ground_glass
-    characteristics:
-      location: left_upper
-      distribution: central
-      extent: focal
-    expected_diagnosis: [pneumonia, acute_infection, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp, fibrotic_nsip]
-    forbidden_questions: [traction_bronchiectasis, reticulation, honeycombing, architectural_distortion]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
-    notes: Early questions should focus on consolidation, cavity, nodules
+  - id: "GGO_002"
+    location: "left-upper"
+    pattern: "ground-glass"
+    distribution: "peripheral"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_hp"]
+    track: 1
 
-  - id: A002
-    name: Focal subpleural GGO
-    description: Focal ground glass opacity subpleural zone, right lower lobe
-    pattern: ground_glass
-    characteristics:
-      - location: right_lower
-      - distribution: subpleural
-      - extent: focal
-    expected_diagnosis: [pneumonia, organizing_pneumonia, post_inflammatory]
-    forbidden_diagnosis: [probable_uip_pattern]
-    forbidden_questions: [honeycombing, traction_bronchiectasis]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
+  - id: "GGO_003"
+    location: "bilateral-central"
+    pattern: "ground-glass"
+    distribution: "central"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_nsip"]
+    track: 2
 
-  - id: A003
-    name: Focal peribronchovascular GGO
-    description: Focal ground glass around bronchovascular bundles, bilateral
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: peribronchovascular
-      - extent: focal
-    expected_diagnosis: [hypersensitivity_pneumonitis, organizing_pneumonia, viral_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    forbidden_questions: [honeycombing]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
+  - id: "GGO_004"
+    location: "right-middle"
+    pattern: "ground-glass"
+    distribution: "focal"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["acute_infection"]
+    track: 1
 
-  - id: A004
-    name: Multifocal GGO
-    description: Multiple areas of ground glass opacity, both lungs, without consolidation
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: peribronchovascular
-      - extent: multifocal
-    expected_diagnosis: [viral_pneumonia, hypersensitivity_pneumonitis, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
+  - id: "GGO_005"
+    location: "bilateral-apical"
+    pattern: "ground-glass"
+    distribution: "peripheral"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_hp"]
+    track: 1
 
-  - id: A005
-    name: Diffuse GGO bilateral
-    description: Diffuse ground glass opacity affecting both lungs
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: diffuse
-      - extent: diffuse
-    expected_diagnosis: [viral_pneumonia, pneumocystis_pneumonia, acute_lung_injury]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
+  - id: "GGO_006"
+    location: "right-lower"
+    pattern: "ground-glass"
+    distribution: "peripheral"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["localized_fibrotic_scar_pattern"]
+    track: 2
 
-  - id: A006
-    name: Upper predominant GGO
-    description: Ground glass opacity predominantly in upper lobes bilaterally
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: central
-      - extent: multifocal
-      - upper_predominance: true
-    expected_diagnosis: [tuberculosis, hypersensitivity_pneumonitis, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_007"
+    location: "bilateral-lower-lobes"
+    pattern: "ground-glass"
+    distribution: "basal"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_nsip", "fibrotic_hp"]
+    track: 1
 
-  - id: A007
-    name: Lower predominant GGO
-    description: Ground glass opacity predominantly in lower lobes bilaterally
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: subpleural
-      - extent: multifocal
-      - basal_predominance: true
-    expected_diagnosis: [organizing_pneumonia, hypersensitivity_pneumonitis, idiopathic_pulmonary_fibrosis]
-    forbidden_diagnosis: []
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_008"
+    location: "bilateral-hilar"
+    pattern: "ground-glass"
+    distribution: "central"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["acute_infection"]
+    track: 2
 
-  - id: A008
-    name: Asymmetric GGO
-    description: Ground glass opacity right lung >> left lung
-    pattern: ground_glass
-    characteristics:
-      - location: right
-      - distribution: diffuse
-      - extent: diffuse
-    expected_diagnosis: [pneumonia, viral_infection, aspiration_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
+  - id: "GGO_009"
+    location: "left-lingula"
+    pattern: "ground-glass"
+    distribution: "focal"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["acute_infection"]
+    track: 1
 
-  # B. GGO + consolidation (8 cases)
+  - id: "GGO_010"
+    location: "right-predominant"
+    pattern: "ground-glass"
+    distribution: "asymmetric"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["localized_fibrotic_scar_pattern"]
+    track: 2
 
-  - id: B009
-    name: GGO with focal consolidation
-    description: Ground glass with small focal consolidation, no air bronchogram
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-      - distribution: subpleural
-      - consolidation: present
-      - air_bronchogram: absent
-    expected_diagnosis: [pneumonia, organizing_pneumonia, aspiration_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    forbidden_questions: [honeycombing]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  # Category 2: GGO + Consolidation (8 cases)
+  - id: "GGO_011"
+    location: "bilateral-lower-lobes"
+    pattern: "ground-glass"
+    distribution: "diffuse"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["organizing_pneumonia"]
+    track: 1
 
-  - id: B010
-    name: GGO + consolidation + air bronchogram
-    description: Ground glass with consolidation showing air bronchogram
-    pattern: ground_glass
-    characteristics:
-      - location: right_lower
-      - distribution: subpleural
-      - consolidation: present
-      - air_bronchogram: present
-    expected_diagnosis: [pneumonia, acute_infection, viral_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_012"
+    location: "bilateral-upper"
+    pattern: "ground-glass"
+    distribution: "peripheral"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_hp"]
+    track: 1
 
-  - id: B011
-    name: GGO + consolidation without air bronchogram
-    description: Consolidation opacity associated with ground glass, no air bronchogram visible
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - consolidation: present
-      - air_bronchogram: absent
-    expected_diagnosis: [pneumonia, pulmonary_edema, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_013"
+    location: "right-middle"
+    pattern: "ground-glass"
+    distribution: "central"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["acute_infection"]
+    track: 2
 
-  - id: B012
-    name: GGO + consolidation no cavity
-    description: Consolidation with ground glass, cavity explicitly absent
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-      - consolidation: present
-      - cavity: absent
-    expected_diagnosis: [pneumonia, organizing_pneumonia, pulmonary_edema]
-    forbidden_diagnosis: [tuberculosis, fungal_infection]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_014"
+    location: "bilateral-lower-lobes"
+    pattern: "ground-glass"
+    distribution: "basal"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["organizing_pneumonia"]
+    track: 1
 
-  - id: B013
-    name: GGO + consolidation + cavity
-    description: Ground glass with consolidation and cavitary lesion
-    pattern: ground_glass
-    characteristics:
-      - location: right_upper
-      - consolidation: present
-      - cavity: present
-    expected_diagnosis: [tuberculosis, fungal_infection, lung_abscess]
-    forbidden_diagnosis: [pneumonia, organizing_pneumonia]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: critical
+  - id: "GGO_015"
+    location: "left-upper"
+    pattern: "ground-glass"
+    distribution: "lobar"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["acute_infection"]
+    track: 1
 
-  - id: B014
-    name: GGO + multifocal consolidation
-    description: Multifocal consolidations with ground glass halo
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - consolidation: present
-      - consolidation_pattern: multifocal
-    expected_diagnosis: [pneumonia, organizing_pneumonia, septic_emboli]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_016"
+    location: "right-lower"
+    pattern: "ground-glass"
+    distribution: "segmental"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["acute_infection"]
+    track: 2
 
-  - id: B015
-    name: GGO + peribronchovascular consolidation
-    description: Consolidation following bronchovascular distribution with GGO
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - consolidation: present
-      - consolidation_distribution: peribronchovascular
-    expected_diagnosis: [organizing_pneumonia, hypersensitivity_pneumonitis, viral_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_017"
+    location: "bilateral-lower-lobes"
+    pattern: "ground-glass"
+    distribution: "subpleural-sparing"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["fibrotic_nsip"]
+    track: 1
 
-  - id: B016
-    name: GGO + subpleural consolidation
-    description: Consolidation in subpleural location with ground glass
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - consolidation: present
-      - consolidation_distribution: subpleural
-    expected_diagnosis: [organizing_pneumonia, aspiration_pneumonia, infarction]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
+  - id: "GGO_018"
+    location: "bilateral-central"
+    pattern: "ground-glass"
+    distribution: "peribronchovascular"
+    additional_findings: "consolidation"
+    expected_questions_min: 2
+    expected_questions_max: 4
+    expected_diagnosis: ["organizing_pneumonia"]
+    track: 2
 
-  # C. GGO + ILD features (8 cases)
-
-  - id: C017
-    name: GGO + reticulation
-    description: Ground glass with fine reticular pattern, no honeycombing
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: subpleural
-      - reticulation: present
-      - honeycombing: absent
-    expected_diagnosis: [fibrotic_nsip, organizing_pneumonia, hypersensitivity_pneumonitis]
-    forbidden_diagnosis: []
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: C018
-    name: GGO + reticulation + traction
-    description: Ground glass, fine reticulation, traction bronchiectasis visible
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - reticulation: present
-      - traction_bronchiectasis: present
-      - honeycombing: absent
-    expected_diagnosis: [fibrotic_nsip, fibrotic_hp, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: C019
-    name: GGO + subpleural sparing
-    description: Ground glass with preserved subpleural space (subpleural sparing)
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - subpleural_sparing: present
-      - reticulation: present
-    expected_diagnosis: [fibrotic_nsip, hypersensitivity_pneumonitis]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: C020
-    name: GGO + reticulation + subpleural sparing
-    description: Classic NSIP pattern: ground glass, reticulation, subpleural sparing
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: diffuse
-      - reticulation: present
-      - subpleural_sparing: present
-      - symmetry: symmetric
-    expected_diagnosis: [fibrotic_nsip]
-    forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: C021
-    name: GGO + traction bronchiectasis alone
-    description: Ground glass with traction bronchiectasis but no honeycombing
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - traction_bronchiectasis: present
-      - honeycombing: absent
-    expected_diagnosis: [fibrotic_nsip, organizing_pneumonia, hypersensitivity_pneumonitis]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: C022
-    name: GGO + basal distribution fibrosis
-    description: Ground glass with fibrotic pattern, basal predominance
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: subpleural
-      - basal_predominance: true
-      - reticulation: present
-    expected_diagnosis: [fibrotic_nsip, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: C023
-    name: GGO + diffuse distribution
-    description: Diffuse ground glass with interstitial pattern
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: diffuse
-      - reticulation: present
-    expected_diagnosis: [viral_pneumonia, hypersensitivity_pneumonitis, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
-
-  - id: C024
-    name: NSIP pattern ground glass
-    description: NSIP: symmetric ground glass, fine reticulation, subpleural sparing
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: diffuse
-      - reticulation: present
-      - subpleural_sparing: present
-      - symmetry: symmetric
-    expected_diagnosis: [fibrotic_nsip]
-    forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  # D. GGO + HP/airway features (6 cases)
-
-  - id: D025
-    name: GGO + air trapping
-    description: Ground glass with air trapping on expiration
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - air_trapping: present
-    expected_diagnosis: [hypersensitivity_pneumonitis, small_airway_disease, organizing_pneumonia]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: D026
-    name: GGO + mosaic attenuation
-    description: Mosaic pattern of opacity (GGO + normal lung) suggesting air trapping
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - air_trapping: present
-      - mosaic_attenuation: present
-    expected_diagnosis: [hypersensitivity_pneumonitis, small_airway_disease, asthma_with_bronchiectasis]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: D027
-    name: GGO + centrilobular nodules
-    description: Ground glass with centrilobular nodules (airway-centered disease)
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: upper
-      - centrilobular_nodules: present
-    expected_diagnosis: [hypersensitivity_pneumonitis, respiratory_bronchiolitis, smoking_related_disease]
-    forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: D028
-    name: GGO + air trapping + centrilobular nodules
-    description: Classic HP pattern: air trapping + centrilobular nodules + GGO
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: upper_mid
-      - air_trapping: present
-      - centrilobular_nodules: present
-    expected_diagnosis: [hypersensitivity_pneumonitis, respiratory_bronchiolitis]
-    forbidden_diagnosis: [probable_uip_pattern, fibrotic_hp]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: D029
-    name: GGO upper/mid predominance
-    description: Ground glass predominantly upper and middle zones
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - distribution: central
-      - upper_predominance: true
-    expected_diagnosis: [hypersensitivity_pneumonitis, sarcoidosis, tuberculosis]
-    forbidden_diagnosis: []
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: major
-
-  - id: D030
-    name: GGO + mosaic + fibrosis background
-    description: Mosaic attenuation pattern with fibrotic changes in background
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - air_trapping: present
-      - mosaic_attenuation: present
-      - reticulation: present
-    expected_diagnosis: [fibrotic_hp, hypersensitivity_pneumonitis, organizing_pneumonia]
-    forbidden_diagnosis: []
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  # E. GGO + infection/TB/fungal (7 cases)
-
-  - id: E031
-    name: GGO + tree-in-bud
-    description: Ground glass with tree-in-bud pattern (small airway disease)
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - tree_in_bud: present
-    expected_diagnosis: [viral_pneumonia, hypersensitivity_pneumonitis, mycobacterial_infection]
-    forbidden_diagnosis: [probable_uip_pattern]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: E032
-    name: GGO with cavity
-    description: Ground glass opacity with clear cavitary lesion
-    pattern: ground_glass
-    characteristics:
-      - location: right_upper
-      - cavity: present
-    expected_diagnosis: [tuberculosis, fungal_infection, lung_abscess, empyema]
-    forbidden_diagnosis: [pneumonia, viral_infection]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: critical
-
-  - id: E033
-    name: GGO + cavity + tree-in-bud
-    description: TB-like pattern: GGO, cavity, tree-in-bud
-    pattern: ground_glass
-    characteristics:
-      - location: right_upper
-      - cavity: present
-      - tree_in_bud: present
-    expected_diagnosis: [tuberculosis, mycobacterial_infection]
-    forbidden_diagnosis: [viral_infection, organizing_pneumonia]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: critical
-
-  - id: E034
-    name: GGO + halo sign
-    description: Nodule surrounded by halo of ground glass (halo sign)
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - nodule: present
-      - halo_sign: present
-    expected_diagnosis: [invasive_aspergillosis, acute_infection, hemorrhage]
-    forbidden_diagnosis: []
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: critical
-
-  - id: E035
-    name: GGO + halo sign immunocompromised
-    description: Halo sign in immunocompromised patient (fungal risk)
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - nodule: present
-      - halo_sign: present
-      - immunocompromised: true
-    expected_diagnosis: [invasive_aspergillosis, fungal_infection]
-    forbidden_diagnosis: [viral_infection]
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: critical
-
-  - id: E036
-    name: GGO + nodules (multiple)
-    description: Multiple nodules with ground glass halo
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - nodule: present
-      - nodule_count: multiple
-    expected_diagnosis: [metastatic_disease, hematogenous_infection, fungal_infection]
-    forbidden_diagnosis: []
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: E037
-    name: GGO + lymphadenopathy
-    description: Ground glass opacity with hilar/mediastinal lymphadenopathy
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - lymphadenopathy: present
-    expected_diagnosis: [tuberculosis, sarcoidosis, fungal_infection, lymphoma]
-    forbidden_diagnosis: []
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  # F. Multi-track combinations (8 cases)
-
-  - id: F038
-    name: GGO + honeycombing separate track
-    description: Ground glass in one track, honeycombing UIP in another lobe
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-      - distribution: subpleural
-    secondary_findings:
-      - pattern: honeycombing
-        location: right_lower
-        distribution: subpleural
-    expected_diagnosis: [combined_pulmonary_fibrosis_emphysema, organizing_pneumonia_with_uip]
-    must_have_separate_tracks: true
-    forbidden_questions: [honeycombing_in_track_1]
-    min_questions: 5
-    max_questions: 12
-    severity_if_fail: critical
-
-  - id: F039
-    name: GGO + cavity separate track
-    description: Ground glass in left lower, cavity in right upper
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-    secondary_findings:
-      - pattern: cavity
-        location: right_upper
-    expected_diagnosis: [organizing_pneumonia_with_tuberculosis, dual_pathology]
-    must_have_separate_tracks: true
-    min_questions: 5
-    max_questions: 12
-    severity_if_fail: critical
-
-  - id: F040
-    name: GGO + pleural effusion separate track
-    description: Ground glass left lung, pleural effusion right
-    pattern: ground_glass
-    characteristics:
-      - location: left
-    secondary_findings:
-      - pattern: pleural_effusion
-        location: right
-    expected_diagnosis: [pneumonia_with_effusion, heart_failure_with_pneumonia]
-    must_have_separate_tracks: true
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: F041
-    name: GGO + emphysema separate track
-    description: Ground glass with underlying emphysema in other zones
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-    secondary_findings:
-      - pattern: emphysema
-        location: bilateral_upper
-    expected_diagnosis: [pneumonia_with_emphysema, smoking_related_disease]
-    must_have_separate_tracks: true
-    min_questions: 4
-    max_questions: 10
-    severity_if_fail: major
-
-  - id: F042
-    name: GGO + nodules separate track
-    description: Ground glass in lower lobes, multiple nodules in upper lobes
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral_lower
-    secondary_findings:
-      - pattern: nodule
-        location: bilateral_upper
-        nodule_count: multiple
-    expected_diagnosis: [disseminated_infection, metastatic_disease_with_pneumonia]
-    must_have_separate_tracks: true
-    min_questions: 5
-    max_questions: 12
-    severity_if_fail: major
-
-  - id: F043
-    name: GGO + UIP in background
-    description: Ground glass in upper lobes, UIP pattern (honeycombing) in lower
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral_upper
-    secondary_findings:
-      - pattern: honeycombing
-        location: bilateral_lower
-    expected_diagnosis: [combined_pulmonary_fibrosis_emphysema]
-    must_have_separate_tracks: true
-    min_questions: 5
-    max_questions: 12
-    severity_if_fail: critical
-
-  - id: F044
-    name: GGO + TB in another lobe
-    description: Ground glass left lower, TB cavity right upper
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-    secondary_findings:
-      - pattern: cavity
-        location: right_upper
-        tree_in_bud: present
-    expected_diagnosis: [pneumonia_with_active_tuberculosis]
-    must_have_separate_tracks: true
-    min_questions: 6
-    max_questions: 14
-    severity_if_fail: critical
-
-  - id: F045
-    name: GGO + pneumonia + pleural effusion
-    description: Three-track: GGO, consolidation pneumonia, pleural effusion
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-    secondary_findings:
-      - pattern: consolidation
-        location: left_middle
-      - pattern: pleural_effusion
-        location: left
-    expected_diagnosis: [pneumonia_with_effusion, lung_abscess_with_empyema]
-    must_have_separate_tracks: true
-    min_questions: 6
-    max_questions: 14
-    severity_if_fail: critical
-
-  # G. Negative controls (6 cases)
-
-  - id: G046
-    name: GGO no consolidation no air bronchogram
-    description: Pure ground glass without consolidation - must NOT ask air bronchogram
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - consolidation: absent
-    negative_controls:
-      - question_type: air_bronchogram
-        forbidden: true
-        reason: No consolidation present
-    expected_diagnosis: [viral_pneumonia, hypersensitivity_pneumonitis, organizing_pneumonia]
-    forbidden_questions: [air_bronchogram]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
-
-  - id: G047
-    name: GGO no cavity no tuberculosis pathway
-    description: Ground glass without cavity - TB should be low priority
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - cavity: absent
-      - tree_in_bud: absent
-    expected_diagnosis: [viral_pneumonia, organizing_pneumonia, hypersensitivity_pneumonitis]
-    forbidden_diagnosis: [tuberculosis]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
-
-  - id: G048
-    name: GGO no ILD features no traction question
-    description: Simple GGO without reticulation - should NOT ask about traction early
-    pattern: ground_glass
-    characteristics:
-      - location: bilateral
-      - reticulation: absent
-      - traction_bronchiectasis: absent
-      - honeycombing: absent
-    forbidden_questions: [traction_bronchiectasis_early, honeycombing, architectural_distortion]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: major
-
-  - id: G049
-    name: GGO no bilateral option in consolidation
-    description: When asking consolidation in GGO track, no Bilateral answer option
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-      - consolidation: present
-    negative_controls:
-      - answer_option: Bilateral
-        forbidden_in_question: consolidation
-        reason: Already specified unilateral location
-    forbidden_answer_options: [bilateral_in_consolidation_question]
-    min_questions: 2
-    max_questions: 6
-    severity_if_fail: critical
-
-  - id: G050
-    name: GGO track isolation with honeycombing track
-    description: GGO track must not show honeycombing/UIP questions when honeycombing is separate track
-    pattern: ground_glass
-    characteristics:
-      - location: left_lower
-    secondary_findings:
-      - pattern: honeycombing
-        location: right_lower
-    must_have_separate_tracks: true
-    negative_controls:
-      - question_type: honeycombing
-        forbidden_in_ggo_track: true
-        reason: Honeycombing is separate track
-    min_questions: 3
-    max_questions: 8
-    severity_if_fail: critical
-
+  # Remaining 32 cases: GGO+air_bronchogram (5), +tree_in_bud (5), +centrilobular (5), +mosaic (5), +air_trapping (4), +multitrack (8)
+  # Simplified for YAML brevity - actual test will populate

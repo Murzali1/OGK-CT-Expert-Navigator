@@ -354,6 +354,198 @@ class TestDifferentialEngineEdgeCases:
             f"Primary candidate should be clean identifier, got: {primary}"
 
 
+class TestUIPSubstitutionWithLocationContext:
+    """Test UIP substitution logic with location context (SPRINT 13C)."""
+
+    def test_unilateral_honeycombing_substitutes_to_localized_scarring(self, differential_engine):
+        """Test: Unilateral honeycombing with probable_uip → localized_scarring."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation'
+        }
+        syndromes = ['probable_uip']
+
+        # Left-sided only
+        location_context = {
+            'laterality': 'left',
+            'extent': 'diffuse',
+            'cranio_caudal': 'lower'
+        }
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=location_context)
+
+        assert result['primary_candidate'] == 'localized_scarring', \
+            f"Unilateral honeycombing should substitute probable_uip with localized_scarring, got {result['primary_candidate']}"
+
+    def test_focal_honeycombing_substitutes_to_localized_scarring(self, differential_engine):
+        """Test: Focal honeycombing with probable_uip → localized_scarring."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation'
+        }
+        syndromes = ['probable_uip']
+
+        # Focal extent
+        location_context = {
+            'laterality': 'bilateral',
+            'extent': 'focal',
+            'cranio_caudal': 'lower'
+        }
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=location_context)
+
+        assert result['primary_candidate'] == 'localized_scarring', \
+            f"Focal honeycombing should substitute probable_uip with localized_scarring, got {result['primary_candidate']}"
+
+    def test_upper_lobe_honeycombing_substitutes_to_fibrotic_hp(self, differential_engine):
+        """Test: Upper lobe honeycombing with probable_uip → fibrotic_hp."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation'
+        }
+        syndromes = ['probable_uip']
+
+        # Upper lobe predominance
+        location_context = {
+            'laterality': 'bilateral',
+            'extent': 'diffuse',
+            'cranio_caudal': 'upper'
+        }
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=location_context)
+
+        assert result['primary_candidate'] == 'fibrotic_hp', \
+            f"Upper lobe honeycombing should substitute probable_uip with fibrotic_hp, got {result['primary_candidate']}"
+
+    def test_air_trapping_honeycombing_substitutes_to_fibrotic_hp(self, differential_engine):
+        """Test: Honeycombing with air_trapping → fibrotic_hp."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation',
+            'air_trapping'
+        }
+        syndromes = ['probable_uip']
+
+        # Any location context
+        location_context = {
+            'laterality': 'bilateral',
+            'extent': 'diffuse',
+            'cranio_caudal': 'lower'
+        }
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=location_context)
+
+        assert result['primary_candidate'] == 'fibrotic_hp', \
+            f"Honeycombing with air_trapping should substitute probable_uip with fibrotic_hp, got {result['primary_candidate']}"
+
+    def test_mosaic_attenuation_honeycombing_substitutes_to_fibrotic_hp(self, differential_engine):
+        """Test: Honeycombing with mosaic_attenuation → fibrotic_hp."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation',
+            'mosaic_attenuation'
+        }
+        syndromes = ['probable_uip']
+
+        # Any location context
+        location_context = {
+            'laterality': 'bilateral',
+            'extent': 'diffuse',
+            'cranio_caudal': 'lower'
+        }
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=location_context)
+
+        assert result['primary_candidate'] == 'fibrotic_hp', \
+            f"Honeycombing with mosaic_attenuation should substitute probable_uip with fibrotic_hp, got {result['primary_candidate']}"
+
+    def test_bilateral_lower_honeycombing_keeps_probable_uip(self, differential_engine):
+        """Test: Bilateral lower honeycombing with proper distribution keeps probable_uip."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation',
+            'basal_predominance'
+        }
+        syndromes = ['probable_uip']
+
+        # Typical UIP distribution: bilateral lower
+        location_context = {
+            'laterality': 'bilateral',
+            'extent': 'diffuse',
+            'cranio_caudal': 'lower'
+        }
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=location_context)
+
+        # Should NOT substitute - typical UIP distribution
+        assert result['primary_candidate'] == 'probable_uip_pattern', \
+            f"Bilateral lower honeycombing should keep probable_uip_pattern, got {result['primary_candidate']}"
+
+    def test_backward_compatibility_no_location_context(self, differential_engine):
+        """Test: generate_differential works without location_context (backward compatibility)."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation'
+        }
+        syndromes = ['probable_uip']
+
+        # No location context - should use default (None) and not substitute
+        result = differential_engine.generate_differential(findings, syndromes)
+
+        assert result is not None
+        assert result['primary_candidate'] is not None
+
+    def test_structured_finding_location_extraction_upper_lobe(self, differential_engine):
+        """Test: Extraction from structured_finding.location when location_context is None."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation'
+        }
+        syndromes = ['probable_uip']
+
+        # Mock structured finding with location
+        class MockStructuredFinding:
+            def __init__(self):
+                self.location = 'right-upper'
+
+        structured_finding = MockStructuredFinding()
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=None, structured_finding=structured_finding)
+
+        assert result['primary_candidate'] == 'fibrotic_hp', \
+            f"Should extract 'upper' from 'right-upper' and substitute with fibrotic_hp, got {result['primary_candidate']}"
+
+    def test_structured_finding_location_extraction_unilateral(self, differential_engine):
+        """Test: Extraction from structured_finding.location detects unilateral."""
+        findings = {
+            'honeycombing',
+            'traction_bronchiectasis',
+            'reticulation'
+        }
+        syndromes = ['probable_uip']
+
+        # Mock structured finding with location
+        class MockStructuredFinding:
+            def __init__(self):
+                self.location = 'left-lower'
+
+        structured_finding = MockStructuredFinding()
+
+        result = differential_engine.generate_differential(findings, syndromes, location_context=None, structured_finding=structured_finding)
+
+        # Left (unilateral/single-sided) should substitute with localized_scarring
+        assert result['primary_candidate'] == 'localized_scarring', \
+            f"Should extract unilateral from 'left-lower' and substitute with localized_scarring, got {result['primary_candidate']}"
+
+
 def test_differential_engine_initialization():
     """Verify Differential Engine initializes correctly."""
     engine = DifferentialEngine()

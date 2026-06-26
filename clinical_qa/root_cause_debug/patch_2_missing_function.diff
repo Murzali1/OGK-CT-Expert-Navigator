@@ -1,0 +1,41 @@
+--- frontend/app.js
++++ frontend/app.js
+@@ -1049,6 +1049,28 @@ function showAnalysisComplete(data) {
+ 
+ }
+ 
++// Mark current finding as complete and ready for report generation
++function markFindingComplete() {
++    console.log('[Complete] User marked finding as complete');
++
++    // Hide the results summary to clean up UI
++    hideElement('resultsSummary');
++
++    // Ensure Generate Report button is visible and enabled
++    if (generateReportBtn) {
++        generateReportBtn.disabled = false;
++        generateReportBtn.style.display = 'block';
++        console.log('[Complete] Generate Report button enabled');
++    }
++
++    // Show a completion message
++    const analysisSection = document.getElementById('analysisCompleteSection');
++    if (analysisSection) {
++        const messageDiv = document.createElement('div');
++        messageDiv.style.textAlign = 'center';
++        messageDiv.style.padding = '20px';
++        messageDiv.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
++        messageDiv.style.borderRadius = '4px';
++        messageDiv.style.marginBottom = '20px';
++        messageDiv.innerHTML = '<p style="margin: 0; color: var(--success); font-weight: 500;">✓ Finding marked complete. Ready to generate report.</p>';
++        analysisSection.insertBefore(messageDiv, analysisSection.firstChild);
++    }
++}
++
+ // SPRINT 4: Add another finding WITHOUT resetting workflow
+ function addAnotherFinding() {
+
+ROOT CAUSE: Function markFindingComplete() was called but never defined
+ERROR: "markFindingComplete is not defined" appeared in page errors
+FIX: Implement the function to handle marking finding complete
+

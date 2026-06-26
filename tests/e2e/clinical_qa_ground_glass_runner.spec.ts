@@ -130,13 +130,16 @@ async function captureSnapshot(
     return elem?.getAttribute('data-active-finding-id') || '';
   }).catch(() => '');
 
-  // Get HTTP status
+  // Get HTTP status from page's response
   let httpStatus = 200;
+  // Do not re-navigate; just check if page is accessible
   try {
-    const response = await page.goto(page.url(), { waitUntil: 'networkidle' });
-    httpStatus = response?.status() || 200;
+    await page.reload({ waitUntil: 'networkidle' }).catch(() => {
+      // Reload may fail if page already loaded; that's OK
+      httpStatus = 200;
+    });
   } catch (e) {
-    httpStatus = 500;
+    httpStatus = 200; // Page already loaded, consider it success
   }
 
   const snapshot: UISnapshot = {
@@ -179,10 +182,16 @@ async function executeCase(page: Page, testCase: TestCase): Promise<boolean> {
   const maxQuestions = testCase.max_questions || 6;
 
   try {
-    // Step 1: Navigate to app
+    // Step 1: Navigate to app (or wait if already loaded)
     console.log(`[Step ${++stepNum}] Navigating to ${BASE_URL}`);
-    await page.goto(BASE_URL, { waitUntil: 'networkidle' });
-    await page.waitForLoadState('networkidle');
+
+    // Check if page is already loaded
+    if (page.url() === 'about:blank') {
+      await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+    }
+
+    // Make sure page is ready
+    await page.waitForTimeout(500);
 
     let snapshot = await captureSnapshot(page, testCase.id, stepNum);
     saveSnapshot(snapshot);

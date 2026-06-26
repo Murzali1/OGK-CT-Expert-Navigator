@@ -67,7 +67,8 @@ class ReportEngine:
                        findings: Set[str],
                        syndromes: List[str],
                        differential: Dict,
-                       location_context: Optional[Dict] = None) -> Dict[str, str]:
+                       location_context: Optional[Dict] = None,
+                       structured_findings: Optional[List] = None) -> Dict[str, str]:
         """Generate complete radiological report with clinical language.
 
         Args:
@@ -75,6 +76,7 @@ class ReportEngine:
             syndromes: List of detected syndrome names
             differential: Dictionary with primary_candidate, alternative_candidates, etc.
             location_context: Location information (laterality, distribution, etc.)
+            structured_findings: Optional list of structured findings for multi-track detection
 
         Returns:
             Dictionary with report sections:
@@ -82,10 +84,12 @@ class ReportEngine:
             - differential_diagnosis: Formatted differential with clinical reasoning
             - impression: Professional clinical impression
             - diagnostic_justification: Transparent diagnostic reasoning
+            - multi_track_statement: Optional statement for multi-track cases
         """
         findings = set(findings) if findings else set()
         syndromes = list(syndromes) if syndromes else []
         location_context = location_context or {}
+        structured_findings = structured_findings or []
 
         # Generate sections using clinical builders
         description = self._generate_clinical_description(findings, location_context)
@@ -97,12 +101,26 @@ class ReportEngine:
             findings, syndromes, differential
         )
 
-        return {
+        # Add multi-track independence statement if applicable
+        multi_track_statement = ""
+        if len(structured_findings) >= 2:
+            multi_track_statement = (
+                "\n\nВыявленные изменения расположены в разных анатомических зонах и имеют различный "
+                "морфологический паттерн, поэтому их следует рассматривать как независимые патологические "
+                "процессы, если клинические данные не указывают на единый процесс."
+            )
+
+        result = {
             "description": description,
             "differential_diagnosis": differential_diagnosis,
             "impression": impression,
             "diagnostic_justification": diagnostic_justification
         }
+
+        if multi_track_statement:
+            result["multi_track_statement"] = multi_track_statement
+
+        return result
 
     def _generate_clinical_description(self, findings: Set[str], location_context: Optional[Dict] = None) -> str:
         """Generate professional clinical description using Clinical Description Builder.

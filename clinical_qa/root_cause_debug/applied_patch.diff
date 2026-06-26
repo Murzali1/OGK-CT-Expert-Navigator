@@ -1,0 +1,28 @@
+--- frontend/app.js
++++ frontend/app.js
+@@ -1181,8 +1181,19 @@ function showReportModal(data) {
+         }
+     }
+ 
+-    setHTML('reportContent', reportHtml);
++    // Clear any existing placeholder and set new content
++    const reportContentEl = document.getElementById('reportContent');
++    if (reportContentEl) {
++        reportContentEl.innerHTML = '';  // Clear first
++        reportContentEl.innerHTML = reportHtml;  // Then populate
++        console.log('[Report Modal] Content populated:', reportHtml.length, 'chars');
++    }
++
+     setElementDisplay('reportModal', 'flex');
++
++    // Ensure placeholder is removed
++    const placeholders = document.querySelectorAll('.empty-state');
++    placeholders.forEach(p => p.style.display = 'none');
+ }
+ 
+ // ===================================
+
+ROOT CAUSE: Placeholder element "Report will appear here" was not being explicitly hidden
+SEVERITY: MEDIUM - Content was being populated but placeholder could overlay it
+FIX: Explicitly clear innerHTML, then populate, then hide all .empty-state elements
+

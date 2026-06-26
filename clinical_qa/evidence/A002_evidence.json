@@ -1,0 +1,15 @@
+{
+  "case_id": "A002",
+  "status": "PASS",
+  "questions_answered": 2,
+  "steps": [
+    "✓ Page loaded",
+    "✓ Location clicked: right-lower",
+    "✓ Pattern clicked: ground-glass",
+    "✓ Distribution clicked: diffuse",
+    "[Q1] Is консолидация present?Помогает подтвердить или исключить н",
+    "[Q2] Is воздушная бронхограмма present?Focal inflammatory pathway",
+    "✓ Completion card appeared after 2 questions"
+  ],
+  "timestamp": "2026-06-25T05:35:55.385Z"
+}

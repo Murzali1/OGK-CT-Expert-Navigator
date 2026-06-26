@@ -108,9 +108,13 @@ class ClinicalDescriptionBuilder:
         return [f for f in core if f in self.findings]
 
     def _extract_supporting_features(self) -> List[str]:
-        """Extract supporting/characteristic features."""
+        """Extract supporting/characteristic features.
+
+        CRITICAL: Only include features that were explicitly selected.
+        Do NOT auto-generate architectural_distortion - it must be explicitly confirmed.
+        """
         supporting = [
-            "architectural_distortion",
+            # REMOVED: architectural_distortion — MUST be explicitly selected, never auto-derived
             "basal_predominance",
             "upper_mid_predominance",
             "subpleural_distribution",
@@ -126,7 +130,14 @@ class ClinicalDescriptionBuilder:
             "centrilobular_distribution",
             "focal_distribution",
         ]
-        return [f for f in supporting if f in self.findings]
+        base_features = [f for f in supporting if f in self.findings]
+
+        # EXPLICIT ARCHITECTURAL_DISTORTION: Only include if explicitly in findings
+        # Never auto-generate this finding - physician must confirm it
+        if "architectural_distortion" in self.findings:
+            base_features.append("architectural_distortion")
+
+        return base_features
 
     def _extract_negative_findings(self) -> List[str]:
         """Extract important negative findings (what's NOT present)."""

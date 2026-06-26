@@ -1,0 +1,88 @@
+{
+  "total_cases": 10,
+  "passed": 10,
+  "failed": 0,
+  "critical_defects": 0,
+  "success_rate": "100.0",
+  "avg_questions": 4,
+  "report_validity_rate": "100.0",
+  "track_contamination_rate": "0.0",
+  "execution_time_minutes": "7.4",
+  "evidence_audit": {
+    "json_files": 10,
+    "screenshot_files": 80,
+    "video_files": 0
+  },
+  "case_details": [
+    {
+      "case_id": "H001",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 30557
+    },
+    {
+      "case_id": "H002",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 30802
+    },
+    {
+      "case_id": "H003",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31263
+    },
+    {
+      "case_id": "H004",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31296
+    },
+    {
+      "case_id": "H005",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31263
+    },
+    {
+      "case_id": "H006",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31296
+    },
+    {
+      "case_id": "H007",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31288
+    },
+    {
+      "case_id": "H008",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31229
+    },
+    {
+      "case_id": "H009",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31319
+    },
+    {
+      "case_id": "H010",
+      "status": "PASS",
+      "questions_asked": 4,
+      "report_valid": true,
+      "execution_time_ms": 31263
+    }
+  ]
+}

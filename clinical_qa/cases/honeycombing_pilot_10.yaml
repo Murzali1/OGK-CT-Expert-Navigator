@@ -1,0 +1,106 @@
+---
+cases:
+  - id: H001
+    name: "Classic UIP"
+    location: "left-lower"
+    pattern: "honeycombing"
+    distribution: "subpleural"
+    track: 1
+    expected_questions: ["traction_bronchiectasis", "reticulation"]
+    expected_diagnosis: ["probable_uip"]
+    forbidden_diagnosis: ["organizing_pneumonia", "acute_infection"]
+    expected_completion_questions: 4-6
+
+  - id: H002
+    name: "Classic UIP + architectural distortion"
+    location: "right-lower"
+    pattern: "honeycombing"
+    distribution: "subpleural"
+    track: 1
+    expected_questions: ["traction_bronchiectasis", "reticulation", "architectural_distortion"]
+    expected_diagnosis: ["probable_uip"]
+    forbidden_diagnosis: ["organizing_pneumonia"]
+    expected_completion_questions: 5-6
+
+  - id: H003
+    name: "Honeycombing without traction bronchiectasis"
+    location: "left-lower"
+    pattern: "honeycombing"
+    distribution: "diffuse"
+    track: 2
+    expected_questions: ["reticulation"]
+    expected_diagnosis: ["probable_uip"]
+    forbidden_diagnosis: ["probable_uip"]
+    expected_completion_questions: 4-5
+
+  - id: H004
+    name: "Unilateral focal honeycombing"
+    location: "right-lower"
+    pattern: "honeycombing"
+    distribution: "central"
+    track: 1
+    expected_diagnosis: ["localized_fibrotic_scar_pattern"]
+    forbidden_diagnosis: ["probable_uip"]
+    expected_completion_questions: 4-5
+
+  - id: H005
+    name: "Upper lobe predominant honeycombing"
+    location: "right-upper"
+    pattern: "honeycombing"
+    distribution: "subpleural"
+    track: 2
+    expected_diagnosis: ["fibrotic_hp"]
+    forbidden_diagnosis: ["probable_uip"]
+    expected_completion_questions: 5-6
+
+  - id: H006
+    name: "Honeycombing + extensive ground glass"
+    location: "left-lower"
+    pattern: "honeycombing"
+    distribution: "diffuse"
+    track: 1
+    expected_diagnosis: ["fibrotic_nsip"]
+    forbidden_diagnosis: []
+    expected_completion_questions: 5-6
+
+  - id: H007
+    name: "Honeycombing + air trapping"
+    location: "right-lower"
+    pattern: "honeycombing"
+    distribution: "centrilobular"
+    track: 1
+    expected_diagnosis: ["fibrotic_hp"]
+    forbidden_diagnosis: []
+    expected_completion_questions: 5-6
+
+  - id: H008
+    name: "Honeycombing + mosaic attenuation"
+    location: "left-lower"
+    pattern: "honeycombing"
+    distribution: "diffuse"
+    track: 2
+    expected_diagnosis: ["fibrotic_hp"]
+    forbidden_diagnosis: []
+    expected_completion_questions: 5-6
+
+  - id: H009
+    name: "Multi-track: Honeycombing + Ground Glass"
+    location: "left-lower"
+    pattern: "honeycombing"
+    distribution: "peribronchovascular"
+    track: 1
+    secondary_track: 2
+    secondary_pattern: "ground-glass"
+    expected_isolation: true
+    expected_completion_questions: 4-6
+
+  - id: H010
+    name: "Multi-track: Honeycombing + Cavity"
+    location: "right-lower"
+    pattern: "honeycombing"
+    distribution: "diffuse"
+    track: 1
+    secondary_track: 2
+    secondary_pattern: "cavity"
+    expected_isolation: true
+    expected_completion_questions: 4-6

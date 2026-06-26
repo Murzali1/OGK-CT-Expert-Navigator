@@ -10,7 +10,10 @@ Enhanced with:
 - Semantic layer integration: understands clinical significance of patterns
 """
 
+import logging
 from typing import Dict, List, Optional, Set
+
+logger = logging.getLogger(__name__)
 
 
 class DifferentialEngine:
@@ -233,7 +236,9 @@ class DifferentialEngine:
 
     def generate_differential(self,
                             current_findings: Set[str],
-                            detected_syndromes: List[str]) -> Dict[str, any]:
+                            detected_syndromes: List[str],
+                            location_context=None,
+                            structured_finding=None) -> Dict[str, any]:
         """Generate differential diagnoses based on findings and syndromes.
 
         Algorithm:
@@ -247,6 +252,8 @@ class DifferentialEngine:
         Args:
             current_findings: Set of finding IDs confirmed on imaging
             detected_syndromes: List of syndrome names detected (e.g., ['definite_uip'])
+            location_context: Optional dict with location info (laterality, cranio_caudal, extent, etc)
+            structured_finding: Optional StructuredFinding object with location data
 
         Returns:
             Dictionary with:
@@ -265,9 +272,10 @@ class DifferentialEngine:
         # Step 1: Determine primary candidate from syndromes
         primary = self._get_primary_from_syndromes(detected_syndromes)
 
-        # Step 1a: FALLBACK - If no syndromes, generate preliminary diagnosis from findings
+        # Step 1a: FALLBACK - If no primary diagnosis from syndromes, generate from findings
         # This enables differential-driven question selection BEFORE full syndrome detection
-        if not primary and not detected_syndromes:
+        # Fallback applies when: (1) no syndromes detected, OR (2) syndromes detected but don't map to a diagnosis
+        if not primary:
             primary = self._get_preliminary_differential_from_findings(current_findings)
 
         # Step 1b: Override primary if strong post-inflammatory pattern detected
@@ -276,6 +284,20 @@ class DifferentialEngine:
         # 2. No primary detected (None) but post-inflammatory pattern is detected (use as primary)
         if post_inflammatory and (primary is None or primary in ['indeterminate_uip_pattern', 'probable_uip_pattern']):
             primary = post_inflammatory
+
+        # Step 1c: ABSOLUTE UIP PRESERVATION - Protect classic UIP patterns
+        # Gold standard UIP must NEVER be downgraded regardless of distribution anomalies
+        is_classic_uip = self._is_classic_uip_pattern(current_findings, location_context, structured_finding)
+
+        # Step 1d: DIAGNOSTIC SUBSTITUTION - Handle UIP removal by safety gate
+        # If UIP would be primary but honeycombing has distribution anomalies,
+        # AND it's NOT a classic UIP pattern, substitute with appropriate alternative diagnosis
+        if (primary in ['uip', 'probable_uip_pattern', 'indeterminate_uip_pattern', 'definite_uip'] and
+            'honeycombing' in current_findings and
+            not is_classic_uip):
+            replacement = self._get_uip_replacement_diagnosis(current_findings, location_context, structured_finding)
+            if replacement:
+                primary = replacement
 
         # Step 2: Generate alternative candidates based on findings
         # Note: Always generate alternatives to enable differential-driven question selection
@@ -307,6 +329,131 @@ class DifferentialEngine:
             "conflicting_findings": conflicting_by_dx,
             "recommended_checks": recommended
         }
+
+    def _is_classic_uip_pattern(self, current_findings: Set[str], location_context=None, structured_finding=None) -> bool:
+        """
+        Check if this is a CLASSIC/TYPICAL UIP pattern that must be preserved.
+
+        Gold standard UIP requires ALL of:
+        1. honeycombing - present
+        2. traction_bronchiectasis - present
+        3. reticulation - present
+        4. architectural_distortion - present
+        5. bilateral distribution
+        6. basal/lower lobe predominance
+        7. subpleural distribution
+
+        Returns: True only if ALL criteria met (never downgrade this UIP)
+        """
+        # Core histopathological features must all be present
+        required_findings = {'honeycombing', 'traction_bronchiectasis', 'reticulation', 'architectural_distortion'}
+        if not required_findings.issubset(current_findings):
+            return False  # Missing core UIP features
+
+        # Extract location context from either parameter or structured_finding
+        if not location_context:
+            location_context = self._extract_location_from_finding(structured_finding)
+
+        if not location_context:
+            return False  # No location context to verify distribution
+
+        # Check distribution criteria
+        cranio_caudal = (location_context.get('cranio_caudal') or '').lower()
+        axial_dist = (location_context.get('axial_distribution') or '').lower()
+
+        # Lobe must be basal/lower
+        is_basal_lower = cranio_caudal in ['lower', 'basal', 'diffuse']
+
+        # Distribution must be subpleural
+        is_subpleural = axial_dist in ['subpleural', 'peripheral']
+
+        # For classic UIP: all 4 core features + lower/basal + subpleural
+        # (bilateral requirement relaxed - even unilateral with all features should be UIP)
+        return is_basal_lower and is_subpleural
+
+    def _extract_location_from_finding(self, structured_finding) -> Optional[dict]:
+        """Extract location_context dict from structured_finding object."""
+        if not structured_finding:
+            return None
+
+        location_context = getattr(structured_finding, 'location_context', None)
+        if location_context:
+            if hasattr(location_context, '__dict__'):
+                return location_context.__dict__
+            elif isinstance(location_context, dict):
+                return location_context
+
+        return None
+
+    def _get_uip_replacement_diagnosis(self, current_findings: Set[str], location_context=None, structured_finding=None) -> Optional[str]:
+        """Provide alternative diagnosis when UIP is inappropriate for honeycombing.
+
+        Substitution rules (in priority order):
+        1. Unilateral/focal distribution → localized_fibrotic_scar_pattern
+        2. Upper lobe predominance → fibrotic_hp
+        3. Air trapping present → fibrotic_hp
+        4. Mosaic attenuation present → fibrotic_hp
+
+        Args:
+            current_findings: Set of confirmed findings
+            location_context: Optional dict with location info (laterality, cranio_caudal, extent, symmetry)
+            structured_finding: Optional StructuredFinding object with location data
+
+        Returns:
+            Replacement diagnosis ID if substitution is needed, None otherwise
+        """
+        # Extract laterality and cranio_caudal from either location_context or structured_finding
+        laterality = ''
+        cranio_caudal = ''
+
+        # First try location_context if available
+        if location_context:
+            laterality = location_context.get('laterality') or ''
+            cranio_caudal = location_context.get('cranio_caudal') or ''
+
+        # If not populated, try to extract from structured_finding.region_id or location
+        if not laterality or not cranio_caudal:
+            # Try region_id first (e.g., 'left_upper', 'right-lower')
+            region_id = getattr(structured_finding, 'region_id', '') if structured_finding else ''
+            location_str = getattr(structured_finding, 'location', '') if structured_finding else ''
+            id_str = region_id or location_str
+
+            if id_str:
+                # Parse region/location string like "right-lower", "right_lower", or "left-upper"
+                id_lower = id_str.lower()
+                if 'right' in id_lower:
+                    laterality = laterality or 'right'
+                elif 'left' in id_lower:
+                    laterality = laterality or 'left'
+
+                if 'upper' in id_lower:
+                    cranio_caudal = cranio_caudal or 'upper'
+                elif 'lower' in id_lower:
+                    cranio_caudal = cranio_caudal or 'lower'
+                elif 'middle' in id_lower:
+                    cranio_caudal = cranio_caudal or 'middle'
+
+        # Rule 1: Check for upper lobe predominance (takes priority)
+        if cranio_caudal.lower() == 'upper':
+            return 'fibrotic_hp'
+
+        # Rule 2 & 3: Check for air trapping or mosaic attenuation (before unilateral check)
+        if 'air_trapping' in current_findings or 'mosaic_attenuation' in current_findings:
+            return 'fibrotic_hp'
+
+        # Rule 4: Check for unilateral/focal distribution
+        extent = location_context.get('extent', '') or '' if location_context else ''
+        symmetry = location_context.get('symmetry', '') or '' if location_context else ''
+
+        # Unilateral/focal: single-sided (right or left, not bilateral)
+        if laterality.lower() in ['left', 'right']:
+            return 'localized_scarring'
+        if extent.lower() == 'focal':
+            return 'localized_scarring'
+        if symmetry.lower() == 'unilateral':
+            return 'localized_scarring'
+
+        return None
 
     def _check_post_inflammatory_pattern(self, current_findings: Set[str]) -> Optional[str]:
         """Check if findings suggest post-inflammatory fibrosis rather than progressive UIP.
