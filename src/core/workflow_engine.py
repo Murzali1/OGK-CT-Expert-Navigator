@@ -146,9 +146,16 @@ class WorkflowEngine:
                 print(f'[SAFETY AUDIT] ↓ These findings will be passed to Report/Description Builder\n')
 
                 # Report generation for this finding
-                # CRITICAL: Pass ISOLATED findings, NOT registry-accumulated findings
+                # CRITICAL FIX: Pass location_context to report_engine so Description Builder receives it
+                # Previously: location_context was extracted but never passed, causing empty descriptions
                 print(f'[SAFETY AUDIT] Description Builder input (findings): {sorted(isolated_findings)}')
-                local_report = self.report_engine.generate_report(isolated_findings, local_syndromes, local_differential)
+                print(f'[SAFETY AUDIT] Description Builder input (location_context): {local_location_dict}')
+                local_report = self.report_engine.generate_report(
+                    isolated_findings,
+                    local_syndromes,
+                    local_differential,
+                    location_context=local_location_dict  # ← CRITICAL: Pass location context
+                )
                 print(f'[SAFETY AUDIT] Description Builder output: {local_report.get("description", "")[:100]}...\n')
 
                 # Store per-track result
