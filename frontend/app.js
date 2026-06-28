@@ -709,11 +709,11 @@ async function analyzeFindings() {
         }
 
         // CRITICAL: Log REQUEST BODY before sending to API
-        console.log('\n' + '='*100);
+        console.log('\n' + '='.repeat(100));
         console.log('REQUEST BODY SENT TO API:');
-        console.log('='*100);
+        console.log('='.repeat(100));
         console.log(JSON.stringify(requestPayload, null, 2));
-        console.log('='*100 + '\n');
+        console.log('='.repeat(100) + '\n');
 
         // Check what we're actually sending
         if (!requestPayload.structured_findings || requestPayload.structured_findings.length === 0) {
