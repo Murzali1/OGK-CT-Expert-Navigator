@@ -805,7 +805,8 @@ function displayResults(data) {
     // Check if workflow is complete
     const isWorkflowComplete = !data.next_question ||
                                data.next_question.type === 'complete' ||
-                               (data.next_question && !data.next_question.question);
+                               (data.next_question && (!data.next_question.question ||
+                                                       data.next_question.question.includes('Unable to determine')));
 
     console.log('[MULTITRACK DEBUG] isWorkflowComplete:', isWorkflowComplete, 'completion_offered:', data.completion_offered, 'next_question:', data.next_question);
 
