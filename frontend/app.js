@@ -1053,23 +1053,58 @@ function showAnalysisComplete(data) {
     // SPRINT 4: Add multi-finding navigation buttons
     console.log('[SPRINT 4] showAnalysisComplete: Adding multi-finding navigation');
 
-    // Create action buttons container
+    // Ensure the Add Another Finding button in HTML is visible and clickable
+    const existingAddAnotherBtn = document.getElementById('addAnotherFindingBtn');
+    if (existingAddAnotherBtn) {
+        existingAddAnotherBtn.style.display = 'block';
+        existingAddAnotherBtn.style.opacity = '1';
+        existingAddAnotherBtn.style.pointerEvents = 'auto';
+        existingAddAnotherBtn.disabled = false;
+        existingAddAnotherBtn.style.zIndex = '10';
+
+        // Ensure click handler is attached
+        existingAddAnotherBtn.removeEventListener('click', addAnotherFinding);
+        existingAddAnotherBtn.addEventListener('click', addAnotherFinding);
+
+        console.log('[SPRINT 4] ✓ Add Another Finding button enabled');
+    }
+
+    // Also ensure Mark Complete button is visible
+    const existingMarkCompleteBtn = document.getElementById('markCompleteBtn');
+    if (existingMarkCompleteBtn) {
+        existingMarkCompleteBtn.style.display = 'block';
+        existingMarkCompleteBtn.style.opacity = '1';
+        existingMarkCompleteBtn.style.pointerEvents = 'auto';
+        existingMarkCompleteBtn.disabled = false;
+        existingMarkCompleteBtn.style.zIndex = '10';
+
+        // Ensure click handler is attached
+        existingMarkCompleteBtn.removeEventListener('click', () => {});
+        existingMarkCompleteBtn.addEventListener('click', () => {
+            console.log('[SPRINT 4] Mark Complete: Workflow finished');
+            updateStatus('✓ Workflow complete. Report ready.', 'success');
+        });
+
+        console.log('[SPRINT 4] ✓ Mark Complete button enabled');
+    }
+
+    // Create action buttons container as backup (if they don't exist in HTML)
     const actionButtonsHtml = `
         <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
-            <button id="addAnotherFindingBtn" class="btn" style="background-color: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+            <button id="addAnotherFindingBtn" class="btn" style="background-color: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; display: block; opacity: 1; z-index: 10;">
                 + Add Another Finding
             </button>
-            <button id="markCompleteBtn" class="btn" style="background-color: var(--success); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+            <button id="markCompleteBtn" class="btn" style="background-color: var(--success); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; display: block; opacity: 1; z-index: 10;">
                 ✓ Mark Complete
             </button>
         </div>
     `;
 
-    // Append to results summary
-    if (resultsSummary) {
+    // Append to results summary if not already present
+    if (resultsSummary && !existingAddAnotherBtn) {
         resultsSummary.innerHTML += actionButtonsHtml;
 
-        // Attach event listeners
+        // Attach event listeners to backup buttons
         const addAnotherBtn = document.getElementById('addAnotherFindingBtn');
         const markCompleteBtn = document.getElementById('markCompleteBtn');
 
