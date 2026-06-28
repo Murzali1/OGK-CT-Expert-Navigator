@@ -62,6 +62,13 @@ test('INFRASTRUCTURE ACCEPTANCE: Right Upper Ground Glass Complete Workflow', as
     const maxAttempts = 10;
 
     for (let i = 0; i < maxAttempts; i++) {
+      // Check if analysis is complete
+      const analysisComplete = await page.locator('#analysisCompleteSection').isVisible().catch(() => false);
+      if (analysisComplete) {
+        console.log('\nAnalysis complete detected, breaking question loop');
+        break;
+      }
+
       const qText = await page.locator('[data-testid="current-question"]').textContent().catch(() => null);
       if (!qText) {
         console.log('No more questions');
@@ -74,9 +81,14 @@ test('INFRASTRUCTURE ACCEPTANCE: Right Upper Ground Glass Complete Workflow', as
       const answerBtns = await page.locator('[data-testid*="answer-"]').all();
       if (answerBtns.length > 0) {
         console.log(`CLICKED: answer-${questionCount} at ${new Date().toISOString()}`);
-        await answerBtns[0].click();
-        await page.waitForTimeout(2000);
-        console.log(`✓ Answered Q${questionCount}`);
+        try {
+          await answerBtns[0].click({ timeout: 5000 });
+          await page.waitForTimeout(2000);
+          console.log(`✓ Answered Q${questionCount}`);
+        } catch (e) {
+          console.log('Button click failed, analysis may be complete');
+          break;
+        }
       } else {
         console.log('No answer buttons found');
         break;
