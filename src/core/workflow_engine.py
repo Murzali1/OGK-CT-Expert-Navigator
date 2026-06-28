@@ -241,21 +241,30 @@ class WorkflowEngine:
                 # Get location context for this track
                 location_context = track_result.get('location_context', {})
 
+                # Helper to handle both dict and Pydantic objects
+                def get_attr(obj, key, default=None):
+                    if isinstance(obj, dict):
+                        return obj.get(key, default)
+                    else:
+                        return getattr(obj, key, default)
+
                 # Format location string from location_context
                 location_parts = []
                 if location_context:
-                    if location_context.get('laterality') == 'bilateral':
+                    laterality = get_attr(location_context, 'laterality')
+                    if laterality == 'bilateral':
                         location_parts.append('в обоих лёгких')
-                    elif location_context.get('laterality') == 'left':
+                    elif laterality == 'left':
                         location_parts.append('в левом лёгком')
-                    elif location_context.get('laterality') == 'right':
+                    elif laterality == 'right':
                         location_parts.append('в правом лёгком')
 
-                    if location_context.get('cranio_caudal') == 'upper':
+                    cranio = get_attr(location_context, 'cranio_caudal')
+                    if cranio == 'upper':
                         location_parts.append('верхняя доля')
-                    elif location_context.get('cranio_caudal') == 'lower':
+                    elif cranio == 'lower':
                         location_parts.append('нижняя доля')
-                    elif location_context.get('cranio_caudal') == 'middle':
+                    elif cranio == 'middle':
                         location_parts.append('средняя доля')
 
                 location_str = ', '.join(location_parts) if location_parts else 'в лёгких'
