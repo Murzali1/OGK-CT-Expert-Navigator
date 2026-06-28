@@ -1251,6 +1251,7 @@ body {
     justify-content: center;
     z-index: 1000;
     animation: fadeIn 0.2s ease;
+    pointer-events: none; /* Allow clicks to pass through overlay */
 }
 
 @keyframes fadeIn {
@@ -1274,6 +1275,7 @@ body {
     flex-direction: column;
     gap: 16px;
     animation: slideUp 0.3s ease;
+    pointer-events: auto; /* Card itself is interactive */
 }
 
 @keyframes slideUp {
