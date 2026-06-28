@@ -198,11 +198,7 @@ for test in "${VALIDATION_TESTS[@]}"; do
   # Run test with visible browser
   cd "$PROJECT_ROOT"
 
-  if npx playwright test "$test_file" \
-    --reporter=list \
-    --reporter=json \
-    --reporter=html="$test_result_dir/report.html" \
-    --output-dir="$test_result_dir/artifacts"; then
+  if npx playwright test "$test_file"; then
 
     echo -e "${GREEN}✓ $test_name PASSED${NC}"
     PASSED_TESTS=$((PASSED_TESTS + 1))

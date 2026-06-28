@@ -244,21 +244,29 @@ def build_clinical_description_with_location(
     # Build location clause
     location_parts = []
 
-    if location_context.get("laterality") == "bilateral":
+    # Handle both dict and Pydantic model
+    def safe_get(obj, key, default=None):
+        if obj is None:
+            return default
+        if isinstance(obj, dict):
+            return obj.get(key, default)
+        return getattr(obj, key, default)
+
+    if safe_get(location_context, "laterality") == "bilateral":
         location_parts.append("в обоих лёгких")
-    elif location_context.get("laterality") == "unilateral":
+    elif safe_get(location_context, "laterality") == "unilateral":
         location_parts.append("в одном из лёгких")
 
-    if location_context.get("distribution") == "lower":
+    if safe_get(location_context, "distribution") == "lower":
         location_parts.append("преимущественно в нижних долях")
-    elif location_context.get("distribution") == "upper":
+    elif safe_get(location_context, "distribution") == "upper":
         location_parts.append("преимущественно в верхних долях")
-    elif location_context.get("distribution") == "upper_mid":
+    elif safe_get(location_context, "distribution") == "upper_mid":
         location_parts.append("в верхних и средних отделах")
 
-    if location_context.get("axial_distribution") == "subpleural":
+    if safe_get(location_context, "axial_distribution") == "subpleural":
         location_parts.append("в субплевральных отделах")
-    elif location_context.get("axial_distribution") == "centrilobular":
+    elif safe_get(location_context, "axial_distribution") == "centrilobular":
         location_parts.append("в центрилобулярном распределении")
 
     location_clause = ", ".join(location_parts)

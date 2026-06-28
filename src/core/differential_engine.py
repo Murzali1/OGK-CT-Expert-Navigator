@@ -16,6 +16,15 @@ from typing import Dict, List, Optional, Set
 logger = logging.getLogger(__name__)
 
 
+def safe_get(obj, key, default=None):
+    """Safely get attribute from dict or Pydantic model."""
+    if obj is None:
+        return default
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
 class DifferentialEngine:
     """Generates differential diagnoses based on clinical findings and syndromes."""
 

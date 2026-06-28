@@ -1,9 +1,14 @@
 # E2E Tests
 test-results/
 playwright-report/
+playwright-report-fresh/
 .playwright/
 tests/e2e/**/*.js
 tests/e2e/**/*.js.map
+
+# Playwright artifacts
+*.webm
+playwright-report-fresh/data/
 
 # Node modules
 node_modules/
@@ -16,6 +21,15 @@ __pycache__
 .pytest_cache
 .venv
 venv/
+
+# Runtime logs
+logs/
+*.log
+
+# QA artifacts
+clinical_qa/screenshots/
+clinical_qa/evidence/
+clinical_qa/**/*.png
 
 # IDE
 .vscode

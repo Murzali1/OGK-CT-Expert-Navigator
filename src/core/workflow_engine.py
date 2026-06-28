@@ -243,6 +243,8 @@ class WorkflowEngine:
 
                 # Helper to handle both dict and Pydantic objects
                 def get_attr(obj, key, default=None):
+                    if obj is None:
+                        return default
                     if isinstance(obj, dict):
                         return obj.get(key, default)
                     else:
@@ -250,7 +252,8 @@ class WorkflowEngine:
 
                 # Format location string from location_context
                 location_parts = []
-                if location_context:
+                if location_context and location_context != {}:
+                    # Safely extract location attributes using helper
                     laterality = get_attr(location_context, 'laterality')
                     if laterality == 'bilateral':
                         location_parts.append('в обоих лёгких')
