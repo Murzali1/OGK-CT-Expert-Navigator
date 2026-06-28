@@ -783,11 +783,6 @@ async function analyzeFindings() {
 // ===================================
 
 function displayResults(data) {
-    console.log('[LIFECYCLE] displayResults START');
-    console.log('[LIFECYCLE] displayResults data exists:', !!data);
-    console.log('[LIFECYCLE] state.lastResponse BEFORE assignment:', !!state.lastResponse);
-    console.log('displayResults called with:', data);
-
     if (!data) {
         console.warn('No data provided to displayResults');
         displayError('No data received from API');
@@ -808,19 +803,15 @@ function displayResults(data) {
                                (data.next_question && (!data.next_question.question ||
                                                        data.next_question.question.includes('Unable to determine')));
 
-    console.log('[MULTITRACK DEBUG] isWorkflowComplete:', isWorkflowComplete, 'completion_offered:', data.completion_offered, 'next_question:', data.next_question);
-
     // SPRINT 7: Check if completion is offered during active questioning
     if (data.completion_offered && completionCard && !isWorkflowComplete) {
         // Hide completion card during active questioning to prevent UI blocking
-        console.log('[SPRINT 7] Completion offered but questions remain, hiding card');
         if (completionCard.hide) {
             completionCard.hide();
         }
     }
 
     if (isWorkflowComplete) {
-        console.log('[MULTITRACK DEBUG] Calling showAnalysisComplete()');
         hideAnalysisComplete();
         showAnalysisComplete(data);
         updateStatus('✓ Анализ завершён. Можно сформировать протокол.', 'success');

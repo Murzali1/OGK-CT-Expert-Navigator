@@ -101,9 +101,13 @@ test('MULTITRACK: Two-Finding Workflow (GGO + Honeycombing)', async ({ page, con
     }).catch(() => null);
 
     if (lastResponse) {
-      console.log('Last response next_question:', lastResponse.next_question);
+      console.log('Last response next_question:', JSON.stringify(lastResponse.next_question, null, 2));
       console.log('Last response completion_offered:', lastResponse.completion_offered);
       console.log('Last response syndromes:', lastResponse.syndromes);
+      console.log('Last response workflow complete check:',
+        `!next_question=${!lastResponse.next_question}, ` +
+        `type==='complete'=${lastResponse.next_question?.type === 'complete'}, ` +
+        `!question=${!lastResponse.next_question?.question}`);
     }
 
     // Scroll to bottom to ensure buttons are visible
