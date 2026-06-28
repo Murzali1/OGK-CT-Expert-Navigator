@@ -807,26 +807,12 @@ function displayResults(data) {
                                data.next_question.type === 'complete' ||
                                (data.next_question && !data.next_question.question);
 
-    // SPRINT 7: Check if completion is offered
-    if (data.completion_offered && completionCard) {
-        if (isWorkflowComplete) {
-            // Show completion card ONLY when workflow is truly complete (all questions answered)
-            console.log('[SPRINT 7] Completion offered and workflow complete, showing completion card');
-            state.completionOffered = true;
-            state.completionData = data.completion_data;
-
-            completionCard.show(
-                data.completion_data,
-                onCompletionComplete,
-                onCompletionAddAnother,
-                onCompletionContinue
-            );
-            return;
-        } else {
-            // Hide completion card during active questioning to prevent UI blocking
-            if (completionCard.hide) {
-                completionCard.hide();
-            }
+    // SPRINT 7: Check if completion is offered during active questioning
+    if (data.completion_offered && completionCard && !isWorkflowComplete) {
+        // Hide completion card during active questioning to prevent UI blocking
+        console.log('[SPRINT 7] Completion offered but questions remain, hiding card');
+        if (completionCard.hide) {
+            completionCard.hide();
         }
     }
 
@@ -834,7 +820,7 @@ function displayResults(data) {
         hideAnalysisComplete();
         showAnalysisComplete(data);
         updateStatus('✓ Анализ завершён. Можно сформировать протокол.', 'success');
-        console.log('Workflow complete - showing analysis complete section');
+        console.log('Workflow complete - showing analysis complete section with Add Another Finding');
         // Display minimal results below
         displayMinimalResults(data);
         return;
