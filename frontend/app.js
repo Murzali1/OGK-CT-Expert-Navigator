@@ -807,6 +807,8 @@ function displayResults(data) {
                                data.next_question.type === 'complete' ||
                                (data.next_question && !data.next_question.question);
 
+    console.log('[MULTITRACK DEBUG] isWorkflowComplete:', isWorkflowComplete, 'completion_offered:', data.completion_offered, 'next_question:', data.next_question);
+
     // SPRINT 7: Check if completion is offered during active questioning
     if (data.completion_offered && completionCard && !isWorkflowComplete) {
         // Hide completion card during active questioning to prevent UI blocking
@@ -817,6 +819,7 @@ function displayResults(data) {
     }
 
     if (isWorkflowComplete) {
+        console.log('[MULTITRACK DEBUG] Calling showAnalysisComplete()');
         hideAnalysisComplete();
         showAnalysisComplete(data);
         updateStatus('✓ Анализ завершён. Можно сформировать протокол.', 'success');
