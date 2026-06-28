@@ -4,8 +4,6 @@
 # Run before any test to ensure infrastructure is ready
 # Usage: bash scripts/verify_env.sh
 
-set -e
-
 echo ""
 echo "================================================"
 echo "OGK CT Expert Navigator — Environment Check"
