@@ -804,23 +804,9 @@ function displayResults(data) {
 
     // SPRINT 7: Check if completion is offered
     if (data.completion_offered && completionCard) {
-        // Skip showing completion card if user just clicked "Continue" or "Add Another"
-        if (state.completionSkipNextDisplay) {
-            console.log('[SPRINT 7] Completion offered, but skipping display (user dismissed)');
-            state.completionSkipNextDisplay = false;
-            // Fall through to show next question instead
-        } else {
-            console.log('[SPRINT 7] Completion offered, showing completion card');
-            state.completionOffered = true;
-            state.completionData = data.completion_data;
-
-            completionCard.show(
-                data.completion_data,
-                onCompletionComplete,
-                onCompletionAddAnother,
-                onCompletionContinue
-            );
-            return;
+        // Hide completion card during active questioning to prevent UI blocking
+        if (completionCard.hide) {
+            completionCard.hide();
         }
     }
 
