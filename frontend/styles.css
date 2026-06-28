@@ -1239,21 +1239,29 @@ body {
    Completion Card Component
    =================================== */
 
+#completionCardContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
 .completion-card-overlay {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background-color: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 100;
+    z-index: 1000;
     animation: fadeIn 0.2s ease;
-    padding: 20px;
-    border-radius: 8px;
-    pointer-events: auto !important;
-    max-width: 500px;
+    pointer-events: none;
 }
 
 @keyframes fadeIn {
@@ -1277,6 +1285,8 @@ body {
     flex-direction: column;
     gap: 16px;
     animation: slideUp 0.3s ease;
+    pointer-events: auto;
+}
     pointer-events: auto; /* Card itself is interactive */
 }
 
