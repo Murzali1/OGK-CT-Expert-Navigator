@@ -551,13 +551,27 @@ async def analyze(request: AnalysisRequest):
         else:
             print("\n[SPRINT 5] No active_finding_id - using global findings\n")
 
-        workflow_result = workflow_engine.execute_workflow(
-            per_finding_findings,  # Use per-finding findings if available
-            registry=registry,
-            location_state=location_state,
-            structured_findings=request.structured_findings,
-            active_finding_id=request.active_finding_id
-        )
+        try:
+            workflow_result = workflow_engine.execute_workflow(
+                per_finding_findings,  # Use per-finding findings if available
+                registry=registry,
+                location_state=location_state,
+                structured_findings=request.structured_findings,
+                active_finding_id=request.active_finding_id
+            )
+        except Exception as e:
+            print("\n" + "="*100)
+            print("WORKFLOW EXECUTION ERROR")
+            print("="*100)
+            print(f"Exception: {repr(e)}")
+            print(f"Exception type: {type(e).__name__}")
+            import traceback
+            traceback.print_exc()
+            print("="*100 + "\n")
+            raise HTTPException(
+                status_code=500,
+                detail=f"Workflow execution failed: {str(e)}"
+            )
 
         # Validate output
         if not workflow_engine.validate_workflow_output(workflow_result):

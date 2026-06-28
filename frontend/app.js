@@ -699,12 +699,15 @@ async function analyzeFindings() {
         // Add location state if available
         if (state.locationState) {
             // CRITICAL: For multitrack, update location_state to match ACTIVE finding's location
-            if (state.structuredFindings.length > 1 && state.activeFindingId) {
-                const activeFinding = state.structuredFindings.find(sf => sf.id === state.activeFindingId);
+            if (state.structuredFindings && state.structuredFindings.length > 1 && state.activeFindingId) {
+                console.log('[MULTITRACK] BEFORE: location_state =', state.locationState.location_context);
+                console.log('[MULTITRACK] Finding active finding...');
+                const activeFinding = state.structuredFindings.find(sf => sf && sf.id === state.activeFindingId);
+                console.log('[MULTITRACK] Active finding:', activeFinding);
                 if (activeFinding && activeFinding.location_context) {
                     // Update location_state with active finding's location context
                     state.locationState.location_context = activeFinding.location_context;
-                    console.log('[MULTITRACK] Updated location_state to match active finding location');
+                    console.log('[MULTITRACK] AFTER: location_state =', state.locationState.location_context);
                 }
             }
             requestPayload.location_state = state.locationState;
