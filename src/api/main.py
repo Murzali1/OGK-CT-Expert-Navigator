@@ -525,6 +525,28 @@ async def analyze(request: AnalysisRequest):
             )
             print(f"Global findings ({len(findings_set)}): {sorted(findings_set)}")
             print(f"Per-finding findings ({len(per_finding_findings)}): {sorted(per_finding_findings)}")
+
+            # CRITICAL: Update location_state to match ACTIVE finding's location context
+            # (not the last finding that was processed in the loop)
+            print("[SPRINT 5] Updating location_state to match active finding...")
+            active_finding = None
+            for sf in request.structured_findings:
+                if hasattr(sf, 'id') and sf.id == request.active_finding_id:
+                    active_finding = sf
+                    break
+
+            if active_finding and hasattr(active_finding, 'location_context'):
+                active_loc = active_finding.location_context
+                location_state.location_context = LocationContext(
+                    laterality=active_loc.laterality,
+                    cranio_caudal=active_loc.cranio_caudal,
+                    axial_distribution=active_loc.axial_distribution,
+                    extent=active_loc.extent,
+                    symmetry=active_loc.symmetry,
+                    source="structured_finding"
+                )
+                print(f"[SPRINT 5] Location updated to: {active_loc.laterality} {active_loc.cranio_caudal}")
+
             print("="*100 + "\n")
         else:
             print("\n[SPRINT 5] No active_finding_id - using global findings\n")
