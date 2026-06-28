@@ -1263,6 +1263,15 @@ body {
     }
 }
 
+#completionCardContainer {
+    pointer-events: none; /* Allow clicks to pass through container */
+}
+
+#completionCardContainer .completion-card-overlay,
+#completionCardContainer .completion-card {
+    pointer-events: auto; /* Card and overlay are interactive */
+}
+
 .completion-card {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
