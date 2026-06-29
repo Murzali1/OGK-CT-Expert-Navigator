@@ -456,16 +456,24 @@ class WorkflowEngine:
         registry.register_findings(findings, source="user_input")
 
         # ARCHITECTURAL SYNC: Merge location_context-derived findings into current_findings
-        # Extract location_context from structured_findings (where frontend sends it)
-        if structured_findings:
+        # MULTITRACK ISOLATION: Process ONLY the active finding, not all findings
+        if structured_findings and active_finding_id:
             for structured_finding in structured_findings:
-                location_context = structured_finding.get("location_context")
-                pattern = structured_finding.get("pattern")
+                # Only process the active finding (multitrack isolation)
+                if getattr(structured_finding, "id", None) != active_finding_id:
+                    continue
+
+                # structured_finding is a Pydantic model, use attribute access not .get()
+                location_context = getattr(structured_finding, "location_context", None)
+                pattern = getattr(structured_finding, "pattern", None)
 
                 if location_context:
+                    # Convert location_context to dict (it's a Pydantic model)
+                    location_context_dict = location_context.dict() if hasattr(location_context, 'dict') else location_context
+
                     # Convert location_context dict to derived location findings
                     derived_findings = self.location_evidence_adapter.convert_to_evidence_findings(
-                        location_context
+                        location_context_dict
                     )
 
                     if derived_findings:
@@ -484,6 +492,32 @@ class WorkflowEngine:
 
                         findings.update(transformed_findings)
                         registry.register_findings(transformed_findings, source="location_context")
+
+        # SESSION ANSWER EXTRACTION: Convert characteristics to findings
+        # MULTITRACK ISOLATION: Process ONLY the active finding, not all findings
+        # Frontend stores answers in structured_finding.characteristics
+        # Must extract them back into findings so question_engine recognizes answered questions
+        if structured_findings and active_finding_id:
+            for structured_finding in structured_findings:
+                # Only process the active finding (multitrack isolation)
+                if getattr(structured_finding, "id", None) != active_finding_id:
+                    continue
+
+                characteristics = getattr(structured_finding, "characteristics", None)
+                if characteristics:
+                    for feature, char_data in characteristics.items():
+                        # Extract value from characteristic data
+                        # char_data is either dict or direct value
+                        value = None
+                        if isinstance(char_data, dict):
+                            value = char_data.get("value")
+                        else:
+                            value = char_data
+
+                        # Add non-empty values to findings
+                        if value:
+                            findings.add(value)
+                            registry.register_findings({value}, source="characteristics")
 
         # Step 1: Initialize pattern characterization state
         pattern_state = self.question_engine._initialize_pattern_state(findings)

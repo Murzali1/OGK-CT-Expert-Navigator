@@ -836,6 +836,7 @@ function displayResults(data) {
     // NEXT QUESTION
     try {
         let questionHtml = '';
+        let hasAnswerButtons = false;
 
         if (data.next_question) {
             const nq = data.next_question;
@@ -860,16 +861,27 @@ function displayResults(data) {
                                 ${escapeHtml(answer.label)}
                             </button>
                         `;
+                        hasAnswerButtons = true;
                     }
                 });
                 questionHtml += '</div>';
+            } else {
+                // DEFENSIVE: Log warning if next_question exists but has no answer options
+                console.warn('[DEFENSIVE] Question returned without answer options');
+                console.warn('[DEFENSIVE] next_question object:', nq);
+                questionHtml += '<p class="report-text" style="color: var(--error-color); font-weight: 500;">⚠ Question returned without answer options. This is a backend issue.</p>';
             }
         }
 
-        if (questionHtml) {
+        if (questionHtml && hasAnswerButtons) {
+            // Only attach handlers if we actually created button elements
             resultsElements.nextQuestion.innerHTML = questionHtml;
             attachAnswerButtonListeners();
-            console.log('Next Question displayed');
+            console.log('✓ Next Question displayed with answer buttons');
+        } else if (questionHtml) {
+            // Display warning message without trying to attach handlers
+            resultsElements.nextQuestion.innerHTML = questionHtml;
+            console.log('⚠ Next Question displayed but no answer buttons found');
         } else {
             resultsElements.nextQuestion.innerHTML = '<p class="empty-state">Workflow complete. Review results below.</p>';
         }

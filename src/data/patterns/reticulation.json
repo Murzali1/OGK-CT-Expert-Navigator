@@ -97,35 +97,11 @@
       ]
     },
     {
-      "id": "reticulation_extent",
-      "question": "What is the extent?",
-      "question_ru": "Какова распространённость?",
-      "type": "single_select",
-      "priority": 3,
-      "options": [
-        {
-          "value": "focal",
-          "label_ru": "Очаговая",
-          "adds_finding": "reticulation_focal"
-        },
-        {
-          "value": "multifocal",
-          "label_ru": "Мультифокальная",
-          "adds_finding": "reticulation_multifocal"
-        },
-        {
-          "value": "diffuse_extent",
-          "label_ru": "Диффузная",
-          "adds_finding": "reticulation_diffuse_extent"
-        }
-      ]
-    },
-    {
       "id": "reticulation_symmetry",
       "question": "Is the pattern bilateral and symmetric?",
       "question_ru": "Двусторонняя и симметричная?",
       "type": "single_select",
-      "priority": 4,
+      "priority": 3,
       "options": [
         {
           "value": "bilateral_symmetric",
@@ -149,7 +125,7 @@
       "question": "What is the severity?",
       "question_ru": "Какова выраженность?",
       "type": "single_select",
-      "priority": 5,
+      "priority": 4,
       "options": [
         {
           "value": "mild",
@@ -173,7 +149,7 @@
       "question": "Is there architectural distortion?",
       "question_ru": "Есть ли деформация архитектоники?",
       "type": "single_select",
-      "priority": 6,
+      "priority": 5,
       "options": [
         {
           "value": "yes_distortion",
@@ -192,7 +168,7 @@
       "question": "Are there traction changes associated?",
       "question_ru": "Есть ли тракционные изменения?",
       "type": "single_select",
-      "priority": 7,
+      "priority": 6,
       "options": [
         {
           "value": "yes_traction",
@@ -216,7 +192,7 @@
       "question": "Is ground glass opacity associated?",
       "question_ru": "Есть ли ассоциированное матовое стекло?",
       "type": "single_select",
-      "priority": 8,
+      "priority": 7,
       "options": [
         {
           "value": "yes_gg",
@@ -235,7 +211,7 @@
       "question": "Is honeycombing associated?",
       "question_ru": "Есть ли ассоциированное сотовое лёгкое?",
       "type": "single_select",
-      "priority": 9,
+      "priority": 8,
       "options": [
         {
           "value": "yes_hc",

@@ -556,9 +556,10 @@ class QuestionEngine:
                 if isinstance(priority_val, int):
                     priority_val = ["low", "medium", "high", "critical"][min(priority_val - 1, 3)]
 
-                # Target feature is the pattern being characterized (not the question ID)
-                # This allows tracking which pattern's characteristics are being asked about
-                target_feature = pattern_id
+                # Target feature must be the question ID to enable per-question storage
+                # Frontend uses target_feature as the key in characteristics object
+                # Using pattern_id caused all reticulation answers to overwrite each other
+                target_feature = q_id
 
                 # Check if allowed by syndrome
                 if not self._is_question_allowed_by_syndrome(target_feature, syndrome_result):
