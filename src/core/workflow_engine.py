@@ -455,6 +455,36 @@ class WorkflowEngine:
         # Register initial findings in registry
         registry.register_findings(findings, source="user_input")
 
+        # ARCHITECTURAL SYNC: Merge location_context-derived findings into current_findings
+        # Extract location_context from structured_findings (where frontend sends it)
+        if structured_findings:
+            for structured_finding in structured_findings:
+                location_context = structured_finding.get("location_context")
+                pattern = structured_finding.get("pattern")
+
+                if location_context:
+                    # Convert location_context dict to derived location findings
+                    derived_findings = self.location_evidence_adapter.convert_to_evidence_findings(
+                        location_context
+                    )
+
+                    if derived_findings:
+                        # SEMANTIC BRIDGE: Transform generic location findings to question-engine-expected findings
+                        transformed_findings = set(derived_findings)
+
+                        # Map generic process findings to expected question IDs (all patterns)
+                        if "bilateral_process" in derived_findings:
+                            transformed_findings.add("bilateral_distribution")
+                        if "diffuse_process" in derived_findings:
+                            transformed_findings.add("diffuse_distribution")
+
+                        # Map reticulation-specific localization findings
+                        if pattern == "reticulation" and "subpleural_distribution" in derived_findings:
+                            transformed_findings.add("reticulation_subpleural")
+
+                        findings.update(transformed_findings)
+                        registry.register_findings(transformed_findings, source="location_context")
+
         # Step 1: Initialize pattern characterization state
         pattern_state = self.question_engine._initialize_pattern_state(findings)
 
@@ -464,41 +494,8 @@ class WorkflowEngine:
         # Calculate base evidence from clinical findings
         evidence_scores = self.evidence_engine.recalculate(findings)
 
-        # NEW: Apply location-based evidence adjustments to scores
-        # Location context can suppress or boost diagnoses based on spatial distribution
-        if location_state and location_state.location_context:
-            location_context_dict = location_state.location_context.__dict__
-
-            # Get location-derived findings
-            derived_findings = self.location_evidence_adapter.convert_to_evidence_findings(
-                location_context_dict
-            )
-
-            # [NEW] Register derived findings in registry so they're tracked as "known facts"
-            # This prevents QuestionEngine from asking about features derived from location
-            if derived_findings:
-                registry.register_findings(derived_findings, source="location_context")
-
-            # Convert scores to dict, apply location adjustments, update evidence_scores
-            if evidence_scores:
-                scores_dict = {hyp.diagnosis: hyp.score for hyp in evidence_scores}
-
-                adjusted_scores = self.location_evidence_adapter.apply_location_evidence(
-                    scores_dict,
-                    location_context_dict
-                )
-
-                # Update scores in evidence_scores objects
-                for hyp in evidence_scores:
-                    hyp.score = adjusted_scores.get(hyp.diagnosis, hyp.score)
-
-                # TEMPORARY DEBUG LOGGING - After LocationEvidenceAdapter
-                print("\n========== LOCATION DEBUG ==========")
-                print(f"Raw findings: {findings}")
-                print(f"Location context: {location_state}")
-                print(f"Evidence scores BEFORE adapter: {scores_dict}")
-                print(f"Evidence scores AFTER adapter: {adjusted_scores}")
-                print("====================================\n")
+        # NOTE: Location-derived findings are now extracted and registered above
+        # via the semantic bridge. No additional evidence adjustment needed here.
 
         # NEW: Phase 5.6 - Determine active clinical syndrome(s)
         # Syndrome constrains both differential and allowed questions
