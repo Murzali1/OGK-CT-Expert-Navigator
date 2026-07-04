@@ -2,22 +2,148 @@
   "id": "ground_glass",
   "name": "Ground Glass Opacity",
   "russian_name": "Матовое стекло",
-  "core_questions": [
-    "focal_vs_multifocal_vs_diffuse",
-    "consolidation",
-    "reticulation",
-    "traction_bronchiectasis",
-    "honeycombing",
-    "air_trapping"
+
+  "characteristic_questions": [
+    {
+      "id": "ggo_extent",
+      "question": "Какова распространённость матового стекла?",
+      "question_en": "What is the extent of ground glass opacity?",
+      "type": "single_select",
+      "priority": 1,
+      "required": true,
+      "options": [
+        {
+          "label_ru": "Очаговое",
+          "label_en": "Focal",
+          "value": "focal",
+          "adds_finding": "ggo_extent_focal"
+        },
+        {
+          "label_ru": "Мультифокальное",
+          "label_en": "Multifocal",
+          "value": "multifocal",
+          "adds_finding": "ggo_extent_multifocal"
+        },
+        {
+          "label_ru": "Диффузное",
+          "label_en": "Diffuse",
+          "value": "diffuse",
+          "adds_finding": "ggo_extent_diffuse"
+        },
+        {
+          "label_ru": "Распространённое",
+          "label_en": "Widespread",
+          "value": "widespread",
+          "adds_finding": "ggo_extent_widespread"
+        }
+      ]
+    },
+    {
+      "id": "ggo_symmetry",
+      "question": "Какова симметрия процесса?",
+      "question_en": "What is the symmetry pattern?",
+      "type": "single_select",
+      "priority": 2,
+      "required": true,
+      "options": [
+        {
+          "label_ru": "Одностороннее",
+          "label_en": "Unilateral",
+          "value": "unilateral",
+          "adds_finding": "ggo_symmetry_unilateral"
+        },
+        {
+          "label_ru": "Двустороннее",
+          "label_en": "Bilateral",
+          "value": "bilateral",
+          "adds_finding": "ggo_symmetry_bilateral"
+        },
+        {
+          "label_ru": "Симметричное",
+          "label_en": "Symmetric",
+          "value": "symmetric",
+          "adds_finding": "ggo_symmetry_symmetric"
+        },
+        {
+          "label_ru": "Асимметричное",
+          "label_en": "Asymmetric",
+          "value": "asymmetric",
+          "adds_finding": "ggo_symmetry_asymmetric"
+        }
+      ]
+    },
+    {
+      "id": "ggo_intensity",
+      "question": "Какова интенсивность матового стекла?",
+      "question_en": "What is the intensity of ground glass?",
+      "type": "single_select",
+      "priority": 3,
+      "required": true,
+      "options": [
+        {
+          "label_ru": "Слабовыраженное",
+          "label_en": "Mild",
+          "value": "mild",
+          "adds_finding": "ggo_intensity_mild"
+        },
+        {
+          "label_ru": "Умеренное",
+          "label_en": "Moderate",
+          "value": "moderate",
+          "adds_finding": "ggo_intensity_moderate"
+        },
+        {
+          "label_ru": "Выраженное",
+          "label_en": "Marked",
+          "value": "marked",
+          "adds_finding": "ggo_intensity_marked"
+        }
+      ]
+    },
+    {
+      "id": "ggo_associated_features",
+      "question": "Есть ли сопутствующие признаки (кроме консолидации)?",
+      "question_en": "Are there associated features (besides consolidation)?",
+      "type": "multi_select",
+      "priority": 4,
+      "required": true,
+      "clear_on_none": true,
+      "options": [
+        {
+          "label_ru": "Ретикуляция",
+          "label_en": "Reticulation",
+          "value": "reticulation",
+          "adds_finding": "ggo_associated_reticulation"
+        },
+        {
+          "label_ru": "Тракционные бронхоэктазы",
+          "label_en": "Traction Bronchiectasis",
+          "value": "traction_bronchiectasis",
+          "adds_finding": "ggo_associated_traction"
+        },
+        {
+          "label_ru": "Воздушная ловушка",
+          "label_en": "Air Trapping",
+          "value": "air_trapping",
+          "adds_finding": "ggo_associated_air_trapping"
+        },
+        {
+          "label_ru": "Crazy paving",
+          "label_en": "Crazy Paving",
+          "value": "crazy_paving",
+          "adds_finding": "ggo_associated_crazy_paving"
+        },
+        {
+          "label_ru": "Нет сопутствующих признаков",
+          "label_en": "No Associated Features",
+          "value": "none",
+          "adds_finding": "ggo_associated_none",
+          "clears_other_in_group": true
+        }
+      ]
+    }
   ],
-  "related_findings": [
-    "reticulation",
-    "consolidation",
-    "traction_bronchiectasis",
-    "honeycombing",
-    "air_trapping",
-    "centrilobular_nodules"
-  ],
+
   "supports": [
     "fibrotic_nsip",
     "fibrotic_hp",
@@ -25,19 +151,24 @@
     "viral_infection",
     "community_acquired_pneumonia"
   ],
+
   "negative_findings": [
     "no_reticulation",
     "no_honeycombing",
     "no_air_trapping"
   ],
+
   "report_phrases": {
     "basic": "Определяются участки повышения плотности лёгочной паренхимы по типу матового стекла.",
+    "focal_mild": "Определяется локальный слабовыраженный участок повышения плотности по типу матового стекла.",
+    "focal_moderate": "Определяется локальный участок умеренного повышения плотности по типу матового стекла.",
+    "focal_marked": "Определяется локальный выраженный участок повышения плотности по типу матового стекла.",
+    "diffuse_bilateral": "В обоих лёгких определяются диффузные участки повышения плотности по типу матового стекла.",
+    "with_consolidation": "Матовое стекло в сочетании с консолидативными изменениями.",
     "with_reticulation": "Определяются участки матового стекла в сочетании с ретикулярными изменениями.",
-    "with_fibrosis": "Определяются участки матового стекла в сочетании с признаками фиброзных изменений."
-  },
-  "characteristic_labels": {
-    "basic": "Basic",
-    "with_reticulation": "With Reticulation",
-    "with_fibrosis": "With Fibrosis"
+    "with_traction": "Матовое стекло с признаками тракционных бронхоэктазов.",
+    "with_air_trapping": "Матовое стекло с признаками воздушной ловушки.",
+    "with_fibrosis": "Определяются участки матового стекла в сочетании с признаками фиброзных изменений.",
+    "safe_fallback": "Локальные участки повышения плотности по типу матового стекла, неспецифичные по своей природе."
   }
 }

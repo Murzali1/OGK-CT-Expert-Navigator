@@ -120,6 +120,9 @@ class QuestionEngine:
 
         Suppresses diffuse ILD patterns (reticulation, honeycombing, etc.)
 
+        FALLBACK: If all focal candidates answered but no diagnosis confirmed,
+        ask high-value fibrosis discriminators to avoid checklist termination.
+
         Returns:
             Next question dict or None
         """
@@ -146,6 +149,27 @@ class QuestionEngine:
                 "priority": "high",
                 "allowed_answers": self._get_allowed_answers(q_id)
             }
+
+        # FALLBACK: If all focal candidates answered, ask high-value fibrosis discriminators
+        # This prevents "stuck" state where focal GGO has no next question
+        fallback_candidates = [
+            "reticulation",      # Most common in fibrosis
+            "traction_bronchiectasis",  # UIP indicator
+            "honeycombing",      # Advanced fibrosis
+            "air_trapping",      # HP/hypersensitivity indicator
+        ]
+
+        for q_id in fallback_candidates:
+            if q_id not in findings_set and f"no_{q_id}" not in findings_set:
+                if self._should_ask_question(q_id, registry):
+                    return {
+                        "question": f"Is {self._humanize_feature(q_id)} present?",
+                        "target_feature": q_id,
+                        "type": "fibrosis_discriminator",
+                        "reason": f"Focal GGO fallback: assess fibrotic features ({q_id})",
+                        "priority": "high",
+                        "allowed_answers": self._get_allowed_answers(q_id)
+                    }
 
         return None
 
@@ -635,7 +659,30 @@ class QuestionEngine:
                     print(f"[SYNDROME FILTER] Blocking discriminating question {target_feature}: suppressed by {syndrome_result.primary_syndrome}")
 
         # PRIORITY 3b: Ask about new/related findings (pattern-based)
-        unknown_findings = self._get_unknown_related_findings(current_findings)
+        # CRITICAL SAFETY: Prevent Ground Glass from falling into checklist
+        if "ground_glass" in current_findings:
+            # Ground Glass should NOT ask generic related_findings checklist
+            # BUT it MUST ask CRITICAL discriminators for fibrosis vs inflammatory differentiation
+            print("[GGO SAFETY] Ground Glass detected - filtering to critical discriminators only")
+
+            # CRITICAL DISCRIMINATORS that define GGO pathway (regardless of pattern completion)
+            # These are essential for UIP/NSIP/HP/OP differentiation
+            critical_discriminators = {
+                "reticulation",         # Essential for ILD diagnosis
+                "traction_bronchiectasis",  # UIP-defining feature
+                "honeycombing",         # Advanced fibrosis
+                "air_trapping",         # Hypersensitivity marker
+                "architectural_distortion",  # Fibrotic distortion marker
+            }
+
+            # Get all unknown findings, then filter to critical discriminators only
+            all_unknown = self._get_unknown_related_findings(current_findings)
+            unknown_findings = all_unknown & critical_discriminators
+
+            if unknown_findings:
+                print(f"[GGO SAFETY] Allowing critical discriminators: {unknown_findings}")
+        else:
+            unknown_findings = self._get_unknown_related_findings(current_findings)
 
         if not unknown_findings:
             return {
@@ -1033,6 +1080,11 @@ class QuestionEngine:
                 )
 
                 unknown.update(truly_unknown)
+
+        # CRITICAL: Filter out GGO characteristic findings from related_findings
+        # GGO characteristics (ggo_extent_*, ggo_symmetry_*, etc) are answered via characteristic questions
+        # They should NEVER be asked again as related_findings
+        unknown = {f for f in unknown if not f.startswith("ggo_")}
 
         return unknown
 
@@ -1444,6 +1496,8 @@ class QuestionEngine:
             'reticulation_mild' → 'reticulation'
             'reticulation_subpleural' → 'reticulation'
             'no_traction_bronchiectasis' → 'traction_bronchiectasis'
+            'ggo_extent_focal' → 'ground_glass'
+            'ggo_symmetry_bilateral' → 'ground_glass'
 
         Args:
             finding: Finding ID
@@ -1451,6 +1505,11 @@ class QuestionEngine:
         Returns:
             Base pattern ID or None if not recognized
         """
+        # CRITICAL: Handle GGO characteristic findings
+        if finding.startswith("ggo_"):
+            # GGO characteristics (ggo_extent_*, ggo_symmetry_*, etc) belong to ground_glass pattern
+            return "ground_glass"
+
         # Handle negative findings
         if finding.startswith("no_"):
             finding = finding[3:]  # Remove "no_"
