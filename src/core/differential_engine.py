@@ -363,9 +363,9 @@ class DifferentialEngine:
         if not required_findings.issubset(current_findings):
             return False  # Missing core UIP features
 
-        # CRITICAL: Check findings FIRST - if findings include distribution markers, skip location_context checks
+        # CRITICAL: Check findings FIRST - if findings include distribution markers, they take priority
         # Findings have higher priority than location_context
-        has_distribution_findings = (
+        has_uip_appropriate_findings = (
             "basal_predominance" in current_findings or
             "lower_lobe" in current_findings or
             "bilateral_distribution" in current_findings or
@@ -373,11 +373,23 @@ class DifferentialEngine:
             "subpleural_distribution" in current_findings
         )
 
-        if has_distribution_findings:
+        has_uip_inappropriate_findings = (
+            "upper_predominance" in current_findings or
+            "upper_lobe" in current_findings or
+            "focal_process" in current_findings or
+            "air_trapping" in current_findings or
+            "mosaic_attenuation" in current_findings
+        )
+
+        if has_uip_appropriate_findings:
             # Findings explicitly describe UIP-appropriate distribution - this IS classic UIP
             return True
 
-        # If no explicit distribution findings, check location_context
+        if has_uip_inappropriate_findings:
+            # Findings explicitly describe UIP-INAPPROPRIATE distribution - NOT classic UIP
+            return False
+
+        # If findings are SILENT on distribution, check location_context
         # Extract location context from either parameter or structured_finding
         if not location_context:
             location_context = self._extract_location_from_finding(structured_finding)
@@ -402,7 +414,13 @@ class DifferentialEngine:
         return is_basal_lower and is_subpleural
 
     def _extract_location_from_finding(self, structured_finding) -> Optional[dict]:
-        """Extract location_context dict from structured_finding object."""
+        """Extract location_context dict from structured_finding object.
+
+        Tries multiple strategies:
+        1. location_context attribute (Pydantic model or dict)
+        2. location string (e.g., 'right-upper') - parse it into cranio_caudal
+        3. region_id string - parse it into cranio_caudal
+        """
         if not structured_finding:
             return None
 
@@ -412,6 +430,23 @@ class DifferentialEngine:
                 return location_context.__dict__
             elif isinstance(location_context, dict):
                 return location_context
+
+        # Try to extract from location or region_id string
+        location_str = getattr(structured_finding, 'location', '') or getattr(structured_finding, 'region_id', '')
+        if location_str:
+            # Parse location string like 'right-upper' or 'left_lower'
+            location_lower = location_str.lower()
+            cranio_caudal = None
+            if 'upper' in location_lower:
+                cranio_caudal = 'upper'
+            elif 'lower' in location_lower:
+                cranio_caudal = 'lower'
+            elif 'middle' in location_lower:
+                cranio_caudal = 'middle'
+
+            if cranio_caudal:
+                # Return minimal location_context for cranio_caudal checking
+                return {'cranio_caudal': cranio_caudal}
 
         return None
 
