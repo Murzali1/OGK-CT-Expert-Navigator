@@ -86,11 +86,11 @@ class UIPDistributionSafetyGate:
         Returns: True only if ALL criteria met (never block this UIP)
         """
         # Core histopathological features must all be present
+        # NOTE: architectural_distortion is OPTIONAL - it must be explicitly confirmed by user
         required_findings = {
             "honeycombing",
             "traction_bronchiectasis",
             "reticulation",
-            "architectural_distortion",
         }
         if not required_findings.issubset(findings):
             return False  # Missing core UIP features
@@ -174,17 +174,34 @@ class UIPDistributionSafetyGate:
 
         Returns: Explanation string if blocking, None if not blocked
         """
-        # Block if unilateral/focal
-        if self._is_unilateral_or_focal(location_context, structured_finding):
-            return "Унилатеральное или очаговое распределение не соответствует типичному UIP-паттерну."
+        # CRITICAL: Check findings FIRST - if findings include distribution markers, skip location_context checks
+        # Findings have higher priority than location_context from single structured finding
+        has_distribution_findings = (
+            "basal_predominance" in findings or
+            "subpleural_distribution" in findings or
+            "bilateral_distribution" in findings or
+            "diffuse_process" in findings
+        )
 
-        # Block if upper lobe predominance
-        if self._is_upper_lobe_predominant(location_context, structured_finding, findings):
-            return "Верхнедолевое преобладание изменений является нетипичным для UIP-паттерна."
+        # Only block for unilateral/focal if there are NO distribution findings to override it
+        if not has_distribution_findings:
+            if self._is_unilateral_or_focal(location_context, structured_finding):
+                return "Унилатеральное или очаговое распределение не соответствует типичному UIP-паттерну."
+
+        # Block if upper lobe predominance (but only if NO basal/distribution findings override)
+        if "basal_predominance" in findings or "lower_lobe" in findings or "diffuse_process" in findings:
+            # Findings explicitly describe appropriate UIP distribution - do not block
+            pass
+        else:
+            # No distribution findings to override - check location_context
+            if self._is_upper_lobe_predominant(location_context, structured_finding, findings):
+                return "Верхнедолевое преобладание изменений является нетипичным для UIP-паттерна."
 
         # Block if peribronchovascular-only (no subpleural)
-        if self._is_peribronchovascular_only(findings):
-            return "Перибронхиальное распределение без субплевральных изменений не типично для UIP."
+        # But NOT if findings explicitly include subpleural_distribution
+        if "subpleural_distribution" not in findings:
+            if self._is_peribronchovascular_only(findings):
+                return "Перибронхиальное распределение без субплевральных изменений не типично для UIP."
 
         # Block if air trapping present (suggests HP)
         if "air_trapping" in findings:

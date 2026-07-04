@@ -90,13 +90,13 @@
     {
       "name": "sarcoidosis_stage_3",
       "required": [
+        "hilar_lymphadenopathy",
         "reticulation",
         "traction_bronchiectasis"
       ],
       "forbidden": [
         "cavitation",
-        "massive_effusion",
-        "hilar_lymphadenopathy"
+        "massive_effusion"
       ],
       "clinical_context": "progressive_fibrosis",
       "severity": "high"
@@ -104,6 +104,7 @@
     {
       "name": "sarcoidosis_fibrotic",
       "required": [
+        "hilar_lymphadenopathy",
         "honeycombing",
         "reticulation"
       ],
