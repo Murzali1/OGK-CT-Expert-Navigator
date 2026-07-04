@@ -120,6 +120,14 @@ class ReportEngine:
         if multi_track_statement:
             result["multi_track_statement"] = multi_track_statement
 
+        # VALIDATION GATE: Check report content before returning
+        validation_result = self._validate_report_content(result)
+        if not validation_result["valid"]:
+            # Report failed validation - log issues but don't fail
+            print(f"[REPORT VALIDATION] Issues found: {validation_result['issues']}")
+            # Mark report with validation status for caller to decide
+            result["validation_status"] = validation_result
+
         return result
 
     def _generate_clinical_description(self, findings: Set[str], location_context: Optional[Dict] = None) -> str:
@@ -362,3 +370,70 @@ class ReportEngine:
                 return False
 
         return True
+
+    def _validate_report_content(self, report: Dict[str, str]) -> Dict:
+        """Comprehensive validation gate for report quality and safety.
+
+        Checks for:
+        - Forbidden phrases and hallucinations
+        - Raw feature IDs
+        - Nonsensical text
+        - Technical garbage
+
+        Returns:
+            Dict with 'valid': bool and 'issues': List[str]
+        """
+        issues = []
+
+        # Forbidden phrases that indicate hallucinations or errors
+        forbidden_phrases = [
+            "хи махание",
+            "промышленных",
+            "КТ-данные воздух",
+            "undefined",
+            "null",
+            "none",
+            "debug",
+            "[object Object]",
+            "рефакт",
+            "на основании-признаков",
+            "Острая_инфекция",
+            "community_acquired_pneumonia",
+            "unknown_feature",
+            "placeholder",
+            "necrotizing_infection"
+        ]
+
+        # Check all report sections
+        report_text = " ".join([str(v) for v in report.values() if v])
+
+        # Check for forbidden phrases
+        for phrase in forbidden_phrases:
+            if phrase.lower() in report_text.lower():
+                issues.append(f"Forbidden phrase found: '{phrase}'")
+
+        # Check for raw feature IDs (lowercase with underscores, not clinical terms)
+        raw_id_patterns = [
+            r"ground_glass_predominance",
+            r"traction_bronchiectasis",
+            r"centrilobular_nodules",
+            r"[a-z_]+_syndrome",
+            r"no_\w+"
+        ]
+        import re
+        for pattern in raw_id_patterns:
+            if re.search(pattern, report_text):
+                issues.append(f"Possible raw feature ID detected: '{pattern}'")
+
+        # Check for nonsensical repetition
+        if "признаков: ИСКЛЮЧЕНИЕ" in report_text:
+            issues.append("Malformed structure: признаков: ИСКЛЮЧЕНИЕ")
+
+        # Check for excessive punctuation errors
+        if "на основании-" in report_text or " - " in report_text and "анатом" in report_text:
+            issues.append("Possible punctuation error in medical terms")
+
+        return {
+            "valid": len(issues) == 0,
+            "issues": issues
+        }

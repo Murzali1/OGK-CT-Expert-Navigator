@@ -75,6 +75,11 @@ CLINICAL_LANGUAGE_MAP = {
 
 # Pattern → Clinical Description (for pattern-level descriptions)
 PATTERN_DESCRIPTIONS = {
+    # UIP Patterns
+    "uip": {
+        "name": "типичный UIP-паттерн",
+        "full_name": "типичный паттерн обычной интерстициальной пневмонии",
+    },
     "probable_uip": {
         "name": "типичный UIP-паттерн",
         "full_name": "типичный паттерн обычной интерстициальной пневмонии",
@@ -83,6 +88,16 @@ PATTERN_DESCRIPTIONS = {
         "name": "вероятный UIP-паттерн",
         "full_name": "вероятный паттерн обычной интерстициальной пневмонии",
     },
+    "indeterminate_uip_pattern": {
+        "name": "неопределённый UIP-паттерн",
+        "full_name": "неопределённый паттерн обычной интерстициальной пневмонии",
+    },
+    "definite_uip": {
+        "name": "типичный UIP-паттерн",
+        "full_name": "типичный паттерн обычной интерстициальной пневмонии",
+    },
+
+    # Interstitial Lung Diseases (ILD)
     "fibrotic_hp": {
         "name": "фиброзный гиперсенситивный пневмонит",
         "full_name": "фиброзный гиперсенситивный пневмонит",
@@ -90,6 +105,46 @@ PATTERN_DESCRIPTIONS = {
     "fibrotic_nsip": {
         "name": "фиброзная неспецифическая интерстициальная пневмония",
         "full_name": "фиброзная неспецифическая интерстициальная пневмония",
+    },
+
+    # Inflammatory/Infectious
+    "organizing_pneumonia": {
+        "name": "организующаяся пневмония",
+        "full_name": "организующаяся пневмония",
+    },
+    "acute_infection": {
+        "name": "острое инфекционное поражение лёгких",
+        "full_name": "острое инфекционное поражение лёгких",
+    },
+    "community_acquired_pneumonia": {
+        "name": "внебольничная пневмония",
+        "full_name": "внебольничная пневмония",
+    },
+    "viral_pneumonia": {
+        "name": "вирусная пневмония",
+        "full_name": "вирусная пневмония",
+    },
+    "viral_infection": {
+        "name": "вирусная инфекция",
+        "full_name": "вирусная инфекция",
+    },
+    "aspiration_pneumonia": {
+        "name": "аспирационная пневмония",
+        "full_name": "аспирационная пневмония",
+    },
+    "necrotizing_infection": {
+        "name": "некротизирующая инфекция",
+        "full_name": "некротизирующая инфекция лёгких",
+    },
+
+    # Post-inflammatory/Fibrosis
+    "post_inflammatory_fibrosis": {
+        "name": "поствоспалительный фиброз",
+        "full_name": "поствоспалительный фиброз",
+    },
+    "residual_fibrotic_changes": {
+        "name": "остаточные фиброзные изменения",
+        "full_name": "остаточные фиброзные изменения",
     },
     "localized_fibrotic_scar_pattern": {
         "name": "локальный фиброзный рубец",
@@ -99,34 +154,55 @@ PATTERN_DESCRIPTIONS = {
         "name": "локальный фиброзный рубец",
         "full_name": "локальные фиброзные изменения рубцового характера",
     },
-    "post_inflammatory_fibrosis": {
-        "name": "поствоспалительный фиброз",
-        "full_name": "поствоспалительный фиброз",
+    "scar_like_pattern": {
+        "name": "рубцовоподобное затемнение",
+        "full_name": "локальные рубцовоподобные фиброзные изменения",
     },
-    "residual_fibrotic_changes": {
-        "name": "остаточные фиброзные изменения",
-        "full_name": "остаточные фиброзные изменения",
+
+    # Generic/Fallback Patterns
+    "localized_inflammatory_pattern": {
+        "name": "локальный воспалительный процесс",
+        "full_name": "локальный воспалительный процесс",
     },
-    "organizing_pneumonia": {
-        "name": "организующаяся пневмония",
-        "full_name": "организующаяся пневмония",
+    "nonspecific_finding": {
+        "name": "неспецифичные изменения",
+        "full_name": "неспецифичные изменения",
     },
 }
 
 # Impression Templates (for final clinical impression)
 IMPRESSION_TEMPLATES = {
+    # UIP Patterns
     "uip": "КТ-картина наиболее соответствует UIP-паттерну интерстициального заболевания лёгких.",
     "probable_uip": "КТ-картина наиболее соответствует типичному UIP-паттерну интерстициального заболевания лёгких.",
     "probable_uip_pattern": "КТ-картина наиболее соответствует вероятному UIP-паттерну интерстициального заболевания лёгких.",
     "indeterminate_uip": "Выявленные изменения не позволяют достоверно отнести процесс к типичному UIP-паттерну. Требуется клиническая корреляция.",
     "indeterminate_uip_pattern": "Выявленные изменения не позволяют достоверно отнести процесс к типичному UIP-паттерну. Требуется клиническая корреляция.",
+    "definite_uip": "КТ-картина соответствует типичному UIP-паттерну интерстициального заболевания лёгких.",
+
+    # Interstitial Lung Diseases
     "fibrotic_hp": "КТ-картина наиболее соответствует фиброзному гиперсенситивному пневмониту.",
     "fibrotic_nsip": "КТ-картина наиболее соответствует фиброзной неспецифической интерстициальной пневмонии.",
-    "localized_fibrotic_scar_pattern": "Локальные фиброзные изменения рубцового характера, вероятнее поствоспалительного генеза.",
-    "localized_scarring": "Локальные фиброзные изменения рубцового характера, вероятнее поствоспалительного генеза.",
+
+    # Inflammatory/Infectious
+    "organizing_pneumonia": "КТ-картина соответствует организующейся пневмонии.",
+    "acute_infection": "Выявленные изменения соответствуют острому инфекционному поражению лёгких. Требуется клинико-лабораторная корреляция.",
+    "community_acquired_pneumonia": "КТ-картина соответствует внебольничной пневмонии.",
+    "viral_pneumonia": "КТ-картина соответствует вирусной пневмонии.",
+    "viral_infection": "Выявленные изменения соответствуют вирусной инфекции.",
+    "aspiration_pneumonia": "КТ-картина соответствует аспирационной пневмонии.",
+    "necrotizing_infection": "Выявленные изменения соответствуют некротизирующей инфекции лёгких. Требуется срочная клинико-лабораторная корреляция.",
+
+    # Post-inflammatory/Fibrosis
     "post_inflammatory_fibrosis": "Поствоспалительный фиброз. Требуется клинико-лабораторная корреляция для исключения других форм интерстициального заболевания лёгких.",
     "residual_fibrotic_changes": "Остаточные фиброзные изменения.",
-    "organizing_pneumonia": "КТ-картина соответствует организующейся пневмонии.",
+    "localized_fibrotic_scar_pattern": "Локальные фиброзные изменения рубцового характера, вероятнее поствоспалительного генеза.",
+    "localized_scarring": "Локальные фиброзные изменения рубцового характера, вероятнее поствоспалительного генеза.",
+    "scar_like_pattern": "Рубцовоподобное затемнение, вероятнее поствоспалительного или поствирусного генеза.",
+
+    # Generic/Fallback
+    "localized_inflammatory_pattern": "Локальные воспалительные или поствоспалительные изменения. Требуется клинико-лабораторная корреляция.",
+    "nonspecific_finding": "Выявленные изменения неспецифичны. Требуется клинико-лабораторная корреляция для уточнения диагноза.",
 }
 
 
@@ -164,7 +240,10 @@ def get_pattern_name(diagnosis: str, full: bool = False) -> str:
         → "типичный паттерн обычной интерстициальной пневмонии"
     """
     if diagnosis not in PATTERN_DESCRIPTIONS:
-        return diagnosis
+        # Fallback: convert snake_case ID to Russian text
+        # This prevents raw IDs from appearing in reports
+        russian_name = diagnosis.replace("_", " ")
+        return russian_name
 
     key = "full_name" if full else "name"
     return PATTERN_DESCRIPTIONS[diagnosis].get(key, diagnosis)

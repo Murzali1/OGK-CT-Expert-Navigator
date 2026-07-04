@@ -96,7 +96,7 @@ class StructuredFinding(BaseModel):
 
 class AnalysisRequest(BaseModel):
     """Request for diagnostic analysis."""
-    findings: List[str] = Field(..., description="List of confirmed finding IDs (legacy)")
+    findings: Optional[List[str]] = Field(None, description="List of confirmed finding IDs (legacy)")
     structured_findings: Optional[List[StructuredFinding]] = Field(None, description="Structured findings with location context (new)")
     registry_state: Optional[Dict[str, Dict]] = Field(None, description="Serialized Clinical Facts Registry for multi-step analysis")
     location_state: Optional[LocationStateModel] = Field(None, description="Serialized Location State for multi-step analysis")
@@ -313,13 +313,13 @@ async def analyze(request: AnalysisRequest):
     print(f"Legacy findings value: {request.findings}")
     print("="*100 + "\n")
 
-    # HARD RESET: NO FALLBACK - structured_findings is REQUIRED
-    # Do NOT silently convert legacy findings
-    if not request.structured_findings or len(request.structured_findings) == 0:
-        print("[HARD RESET FAILURE] No structured_findings provided - REJECTING REQUEST")
+    # Accept either structured_findings (new) or legacy findings
+    if (not request.structured_findings or len(request.structured_findings) == 0) and \
+       (not request.findings or len(request.findings) == 0):
+        print("[VALIDATION FAILURE] No findings provided (neither structured_findings nor legacy findings)")
         raise HTTPException(
             status_code=400,
-            detail="location_context_required: Structured findings with location context are mandatory. Frontend must send location-first request."
+            detail="findings_required: Either structured_findings or findings must be provided."
         )
 
     try:
@@ -464,8 +464,18 @@ async def analyze(request: AnalysisRequest):
                 print("="*100 + "\n")
                 raise
 
+        # FALLBACK: Process legacy findings if no structured findings provided
+        if not request.structured_findings or len(request.structured_findings) == 0:
+            if request.findings:
+                print("[LEGACY FINDINGS PROCESSING] No structured findings - using legacy findings array")
+                for finding in request.findings:
+                    if finding and not finding.startswith("location_"):
+                        findings_set.add(finding)
+                        print(f"  Added finding: {finding}")
+                print(f"[LEGACY FINDINGS PROCESSING] ✓ Final findings_set ({len(findings_set)} items): {findings_set}")
+
         # Otherwise, restore from request.location_state if provided
-        elif request.location_state:
+        if request.location_state:
             # Restore location state from previous request
             location_context_data = request.location_state.location_context
             location_state.location_context = LocationContext(
@@ -884,7 +894,8 @@ async def analyze(request: AnalysisRequest):
                 "differential_diagnosis": report_dict.get("differential_diagnosis", ""),
                 "impression": report_dict.get("impression", ""),
                 "diagnostic_justification": report_dict.get("diagnostic_justification", ""),
-                "multi_track_statement": report_dict.get("multi_track_statement", "")
+                "multi_track_statement": report_dict.get("multi_track_statement", ""),
+                "validation_status": report_dict.get("validation_status", {})
             },
             "workflow_status": {
                 "total_findings": workflow_status_dict.get("total_findings", 0),
