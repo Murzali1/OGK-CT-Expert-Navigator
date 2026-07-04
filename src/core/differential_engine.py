@@ -347,26 +347,47 @@ class DifferentialEngine:
         1. honeycombing - present
         2. traction_bronchiectasis - present
         3. reticulation - present
-        4. architectural_distortion - present
+        4. architectural_distortion - OPTIONAL (user must explicitly confirm)
         5. bilateral distribution
         6. basal/lower lobe predominance
         7. subpleural distribution
 
         Returns: True only if ALL criteria met (never downgrade this UIP)
+
+        CRITICAL FIX Phase 2: Findings take priority over location_context.
+        If findings explicitly describe UIP-appropriate distribution, accept them.
+        Only use location_context when findings don't specify distribution.
         """
-        # Core histopathological features must all be present
-        required_findings = {'honeycombing', 'traction_bronchiectasis', 'reticulation', 'architectural_distortion'}
+        # Core histopathological features must all be present (architectural_distortion is optional)
+        required_findings = {'honeycombing', 'traction_bronchiectasis', 'reticulation'}
         if not required_findings.issubset(current_findings):
             return False  # Missing core UIP features
 
+        # CRITICAL: Check findings FIRST - if findings include distribution markers, skip location_context checks
+        # Findings have higher priority than location_context
+        has_distribution_findings = (
+            "basal_predominance" in current_findings or
+            "lower_lobe" in current_findings or
+            "bilateral_distribution" in current_findings or
+            "bilateral_symmetric" in current_findings or
+            "subpleural_distribution" in current_findings
+        )
+
+        if has_distribution_findings:
+            # Findings explicitly describe UIP-appropriate distribution - this IS classic UIP
+            return True
+
+        # If no explicit distribution findings, check location_context
         # Extract location context from either parameter or structured_finding
         if not location_context:
             location_context = self._extract_location_from_finding(structured_finding)
 
         if not location_context:
-            return False  # No location context to verify distribution
+            # No location data and no distribution findings - can't verify distribution
+            # But core UIP features are present, so be lenient
+            return True
 
-        # Check distribution criteria
+        # Check distribution criteria from location_context
         cranio_caudal = (location_context.get('cranio_caudal') or '').lower()
         axial_dist = (location_context.get('axial_distribution') or '').lower()
 

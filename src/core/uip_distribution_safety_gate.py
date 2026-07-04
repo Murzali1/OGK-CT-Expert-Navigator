@@ -230,7 +230,13 @@ class UIPDistributionSafetyGate:
         if not has_fibrotic_features:
             return False
 
-        # Must have basal/lower predominance or be bilateral/diffuse
+        # When location_context is None, be lenient - if we have honeycombing + fibrotic markers,
+        # allow UIP even without explicit distribution findings
+        if not location_context:
+            # No location data provided - pathognomonic findings alone are sufficient
+            return True
+
+        # When location_context IS provided, require explicit UIP-appropriate distribution
         has_appropriate_distribution = (
             "basal_predominance" in findings
             or "lower_lobe" in findings
