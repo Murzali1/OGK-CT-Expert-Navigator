@@ -68,6 +68,16 @@ async function captureSnapshot(
   caseId: string,
   stepNum: number
 ): Promise<UISnapshot> {
+  // INSTRUMENTATION HELPER
+  const probe = (label: string) => {
+    console.log(`[SNAPSHOT PROBE] ${caseId} ${label} closed=${page.isClosed()} url=${page.isClosed() ? 'CLOSED' : page.url()}`);
+    if (page.isClosed()) {
+      console.error(`PAGE CLOSED INSIDE captureSnapshot AT: ${label}`);
+      return true;
+    }
+    return false;
+  };
+
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   const networkErrors: string[] = [];
@@ -91,56 +101,140 @@ async function captureSnapshot(
     }
   });
 
+  // PROBE 1: Before questionElement locator
+  if (probe('1-before-question-locator')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_1' } as any;
+
   // Extract current question
   const questionElement = await page.locator('[data-testid="current-question"]').first();
+
+  // PROBE 2: After questionElement locator before textContent
+  if (probe('2-after-question-locator-before-textContent')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_2' } as any;
+
   const questionText = await questionElement.textContent().catch(() => '');
 
+  // PROBE 3: After questionElement.textContent()
+  if (probe('3-after-question-textContent')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_3' } as any;
+
   // Extract target feature from debug info
+  // PROBE 4: Before page.evaluate for target feature
+  if (probe('4-before-evaluate-target-feature')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_4' } as any;
+
   const targetFeature = await page.evaluate(() => {
     const elem = document.querySelector('[data-target-feature]');
     return elem?.getAttribute('data-target-feature') || '';
   }).catch(() => '');
 
+  // PROBE 5: After page.evaluate for target feature
+  if (probe('5-after-evaluate-target-feature')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_5' } as any;
+
   // Extract answer buttons
+  // PROBE 6: Before page.locator for answer buttons
+  if (probe('6-before-answer-buttons-locator')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_6' } as any;
+
   const answerButtons = await page.locator('button:has-text("Есть"), button:has-text("Нет"), button:has-text("Сомневаюсь"), button:has-text("Basic"), button:has-text("Bilateral"), button:has-text("Diffuse")').all();
+
+  // PROBE 7: After page.locator.all() for answer buttons
+  if (probe('7-after-answer-buttons-locator')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_7' } as any;
+
   const answerTexts: string[] = [];
   for (const btn of answerButtons) {
     const text = await btn.textContent();
     if (text) answerTexts.push(text.trim());
   }
 
-  // Check completion card
-  const completionCard = await page.locator('[data-testid="completion-card"]').first();
-  const completionVisible = await completionCard.isVisible().catch(() => false);
-  const completionText = completionVisible ? await completionCard.textContent() : '';
+  // PROBE 8: After answer buttons textContent extraction
+  if (probe('8-after-answer-buttons-textContent')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_8' } as any;
 
-  // Extract visible report
-  const reportElement = await page.locator('[data-testid="report-section"]').first();
-  const reportText = await reportElement.textContent().catch(() => '');
+  // Check completion card - SAFE: check count() before accessing
+  // PROBE 9: Before completion card count check
+  if (probe('9-before-completion-card-count')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_9' } as any;
+
+  const completionCardCount = await page.locator('[data-testid="completion-card"]').count();
+
+  // PROBE 10: After completion card count check
+  if (probe('10-after-completion-card-count')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_10' } as any;
+
+  let completionVisible = false;
+  let completionText = '';
+
+  if (completionCardCount > 0) {
+    const completionCard = await page.locator('[data-testid="completion-card"]').first();
+
+    // PROBE 11: After completion card locator before isVisible
+    if (probe('11-after-completion-card-locator-before-isVisible')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_11' } as any;
+
+    completionVisible = await completionCard.isVisible().catch(() => false);
+
+    // PROBE 12: After completionCard.isVisible()
+    if (probe('12-after-completion-card-isVisible')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_12' } as any;
+
+    completionText = completionVisible ? await completionCard.textContent().catch(() => '') : '';
+  }
+
+  // PROBE 12b: After completion card handling (safe)
+  if (probe('12b-after-completion-card-safe')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_12b' } as any;
+
+  // Extract visible report - SAFE: check count() before accessing
+  // PROBE 13: Before report section count check
+  if (probe('13-before-report-section-count')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_13' } as any;
+
+  const reportSectionCount = await page.locator('[data-testid="report-section"]').count();
+
+  // PROBE 14: After report section count check
+  if (probe('14-after-report-section-count')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_14' } as any;
+
+  let reportText = '';
+
+  if (reportSectionCount > 0) {
+    const reportElement = await page.locator('[data-testid="report-section"]').first();
+
+    // PROBE 15: After report element locator before textContent
+    if (probe('15-after-report-locator-before-textContent')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_15' } as any;
+
+    reportText = await reportElement.textContent().catch(() => '');
+
+    // PROBE 16: After report element textContent
+    if (probe('16-after-report-textContent')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_16' } as any;
+  } else {
+    // PROBE 16-alt: report-section doesn't exist yet, skipping
+    if (probe('16-alt-no-report-section')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_16_ALT' } as any;
+  }
+
+  // PROBE 17: After report handling (safe)
+  if (probe('17-after-report-safe')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_17' } as any;
 
   // Get structured findings count
+  // PROBE 18: Before page.evaluate for findings count
+  if (probe('18-before-evaluate-findings-count')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_18' } as any;
+
   const findingsCount = await page.evaluate(() => {
     const findings = document.querySelectorAll('[data-testid^="structured-finding-"]');
     return findings.length;
   }).catch(() => 0);
 
+  // PROBE 19: After page.evaluate for findings count
+  if (probe('19-after-evaluate-findings-count')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_19' } as any;
+
   // Get active finding ID
+  // PROBE 20: Before page.evaluate for active finding ID
+  if (probe('20-before-evaluate-active-finding-id')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_20' } as any;
+
   const activeFindingId = await page.evaluate(() => {
     const elem = document.querySelector('[data-active-finding-id]');
     return elem?.getAttribute('data-active-finding-id') || '';
   }).catch(() => '');
 
+  // PROBE 21: After page.evaluate for active finding ID
+  if (probe('21-after-evaluate-active-finding-id')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_21' } as any;
+
   // Get HTTP status from page's response
   let httpStatus = 200;
-  // Do not re-navigate; just check if page is accessible
-  try {
-    await page.reload({ waitUntil: 'networkidle' }).catch(() => {
-      // Reload may fail if page already loaded; that's OK
-      httpStatus = 200;
-    });
-  } catch (e) {
-    httpStatus = 200; // Page already loaded, consider it success
-  }
+  // Do not reload page inside captureSnapshot.
+  // The page is already loaded by executeCase().
+  // Reloading here resets workflow state and breaks Doctor Emulator.
+
+  // PROBE 20: Before snapshot object creation
+  if (probe('20-before-snapshot-object-creation')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_20' } as any;
 
   const snapshot: UISnapshot = {
     case_id: caseId,
@@ -162,6 +256,9 @@ async function captureSnapshot(
     url: page.url(),
   };
 
+  // PROBE 21: Before returning snapshot
+  if (probe('21-before-return-snapshot')) return { case_id: caseId, step: stepNum, error: 'PAGE_CLOSED_AT_21' } as any;
+
   return snapshot;
 }
 
@@ -181,6 +278,16 @@ async function executeCase(page: Page, testCase: TestCase): Promise<boolean> {
   let questions = 0;
   const maxQuestions = testCase.max_questions || 6;
 
+  // DIAGNOSTIC HOOKS
+  page.on('close', () => console.log(`[PAGE CLOSED] ${testCase.id}`));
+  page.on('crash', () => console.log(`[PAGE CRASH] ${testCase.id}`));
+  page.on('pageerror', e => console.log(`[PAGE ERROR] ${testCase.id} ${e.message}`));
+  page.on('console', msg => console.log(`[CONSOLE] ${testCase.id} ${msg.type()} ${msg.text()}`));
+  page.on('requestfailed', req => console.log(`[REQUEST FAILED] ${testCase.id} ${req.url()} ${req.failure()?.errorText}`));
+  page.on('response', res => {
+    if (res.status() >= 400) console.log(`[HTTP ERROR] ${testCase.id} ${res.status()} ${res.url()}`);
+  });
+
   try {
     // Step 1: Navigate to app (or wait if already loaded)
     console.log(`[Step ${++stepNum}] Navigating to ${BASE_URL}`);
@@ -190,11 +297,35 @@ async function executeCase(page: Page, testCase: TestCase): Promise<boolean> {
       await page.goto(BASE_URL, { waitUntil: 'networkidle' });
     }
 
+    console.log(`[AFTER GOTO] ${testCase.id} closed=${page.isClosed()} url=${page.url()}`);
+
     // Make sure page is ready
+    console.log(`[INSTRUCTION 1] Before page.waitForTimeout(500)`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.url()}`);
+
     await page.waitForTimeout(500);
 
+    console.log(`[INSTRUCTION 2] After page.waitForTimeout(500)`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.isClosed() ? 'CLOSED' : page.url()}`);
+
+    // DIAGNOSTIC: Check if page is closed before proceeding
+    if (page.isClosed()) {
+      console.error(`✗ PAGE CLOSED AFTER GOTO+WAIT - ${testCase.id}`);
+      return false;
+    }
+
+    console.log(`[INSTRUCTION 3] Before captureSnapshot()`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.url()}`);
+
     let snapshot = await captureSnapshot(page, testCase.id, stepNum);
+
+    console.log(`[INSTRUCTION 4] After captureSnapshot()`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.isClosed() ? 'CLOSED' : page.url()}`);
+
     saveSnapshot(snapshot);
+
+    console.log(`[INSTRUCTION 5] After saveSnapshot()`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.isClosed() ? 'CLOSED' : page.url()}`);
 
     // Check for initial errors
     if (snapshot.http_status >= 400) {
@@ -210,13 +341,36 @@ async function executeCase(page: Page, testCase: TestCase): Promise<boolean> {
     const location = testCase.characteristics.location || 'left_lower';
     console.log(`[Step ${++stepNum}] Clicking location: ${location}`);
 
+    console.log(`[INSTRUCTION 6] Before page.locator() and isVisible()`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.isClosed() ? 'CLOSED' : page.url()}`);
+
     const locationButton = page.locator(`[data-testid="region-${location}"]`);
-    if (!await locationButton.isVisible()) {
+
+    console.log(`[INSTRUCTION 7] After page.locator() before isVisible()`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.isClosed() ? 'CLOSED' : page.url()}`);
+
+    const isVisible = await locationButton.isVisible();
+
+    console.log(`[INSTRUCTION 8] After locationButton.isVisible()`);
+    console.log(`  page.isClosed()=${page.isClosed()}, url=${page.isClosed() ? 'CLOSED' : page.url()}, isVisible=${isVisible}`);
+
+    if (!isVisible) {
       console.error(`✗ Location button not found: ${location}`);
       return false;
     }
+
+    console.log(`[INSTRUCTION 9] Before locationButton.click()`);
+    console.log(`  page.isClosed()=${page.isClosed()}`);
+
     await locationButton.click();
+
+    console.log(`[INSTRUCTION 10] After locationButton.click() before waitForTimeout`);
+    console.log(`  page.isClosed()=${page.isClosed()}`);
+
     await page.waitForTimeout(500);
+
+    console.log(`[INSTRUCTION 11] After waitForTimeout()`);
+    console.log(`  page.isClosed()=${page.isClosed()}`);
 
     snapshot = await captureSnapshot(page, testCase.id, stepNum);
     saveSnapshot(snapshot);
@@ -335,7 +489,7 @@ test.describe('Clinical QA: Ground Glass Real Browser Execution', () => {
     ensureSnapshotsDir();
   });
 
-  test(`Execute first ${MAX_CASES_FIRST_RUN} ground glass cases`, async ({ page }) => {
+  test(`Execute first ${MAX_CASES_FIRST_RUN} ground glass cases`, async ({ browser }) => {
     const testCases = loadTestCases();
     console.log(`\n${'='.repeat(70)}`);
     console.log(`CLINICAL QA GROUND GLASS RUNNER - FIRST ${MAX_CASES_FIRST_RUN} CASES`);
@@ -343,9 +497,16 @@ test.describe('Clinical QA: Ground Glass Real Browser Execution', () => {
 
     for (const testCase of testCases) {
       casesExecuted++;
-      const passed = await executeCase(page, testCase);
-      if (passed) {
-        casesPassed++;
+      // Each case gets a fresh browser context to prevent state leakage
+      const context = await browser.newContext();
+      const page = await context.newPage();
+      try {
+        const passed = await executeCase(page, testCase);
+        if (passed) {
+          casesPassed++;
+        }
+      } finally {
+        await context.close();
       }
     }
 

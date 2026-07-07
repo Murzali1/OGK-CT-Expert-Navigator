@@ -1,0 +1,117 @@
+[
+  {
+    "case_id": "A001",
+    "attempt": 1,
+    "browser_opened": true,
+    "steps_executed": [
+      "✓ Browser opened",
+      "✓ Location: left-upper",
+      "✓ Pattern: ground-glass",
+      "✓ Distribution: central"
+    ],
+    "questions": [],
+    "completion_card_text": "",
+    "final_report": "",
+    "diagnosis_agent_verdict": "FAIL",
+    "diagnosis_reason": "",
+    "report_language_verdict": "FAIL",
+    "report_language_reason": "",
+    "professor_verdict": "FAIL",
+    "professor_reason": "Could not click answer: Есть",
+    "patch_applied": false,
+    "files_changed": [],
+    "final_result": "FAIL"
+  },
+  {
+    "case_id": "A001",
+    "attempt": 2,
+    "browser_opened": true,
+    "steps_executed": [
+      "✓ Browser opened",
+      "✓ Location: left-upper",
+      "✓ Pattern: ground-glass",
+      "✓ Distribution: central"
+    ],
+    "questions": [],
+    "completion_card_text": "",
+    "final_report": "",
+    "diagnosis_agent_verdict": "FAIL",
+    "diagnosis_reason": "",
+    "report_language_verdict": "FAIL",
+    "report_language_reason": "",
+    "professor_verdict": "FAIL",
+    "professor_reason": "Could not click answer: Есть",
+    "patch_applied": false,
+    "files_changed": [],
+    "final_result": "FAIL"
+  },
+  {
+    "case_id": "A001",
+    "attempt": 3,
+    "browser_opened": true,
+    "steps_executed": [
+      "✓ Browser opened",
+      "✓ Location: left-upper",
+      "✓ Pattern: ground-glass",
+      "✓ Distribution: central"
+    ],
+    "questions": [],
+    "completion_card_text": "",
+    "final_report": "",
+    "diagnosis_agent_verdict": "FAIL",
+    "diagnosis_reason": "",
+    "report_language_verdict": "FAIL",
+    "report_language_reason": "",
+    "professor_verdict": "FAIL",
+    "professor_reason": "Could not click answer: Есть",
+    "patch_applied": false,
+    "files_changed": [],
+    "final_result": "FAIL"
+  },
+  {
+    "case_id": "A001",
+    "attempt": 4,
+    "browser_opened": true,
+    "steps_executed": [
+      "✓ Browser opened",
+      "✓ Location: left-upper",
+      "✓ Pattern: ground-glass",
+      "✓ Distribution: central"
+    ],
+    "questions": [],
+    "completion_card_text": "",
+    "final_report": "",
+    "diagnosis_agent_verdict": "FAIL",
+    "diagnosis_reason": "",
+    "report_language_verdict": "FAIL",
+    "report_language_reason": "",
+    "professor_verdict": "FAIL",
+    "professor_reason": "Could not click answer: Есть",
+    "patch_applied": false,
+    "files_changed": [],
+    "final_result": "FAIL"
+  },
+  {
+    "case_id": "A001",
+    "attempt": 5,
+    "browser_opened": true,
+    "steps_executed": [
+      "✓ Browser opened",
+      "✓ Location: left-upper",
+      "✓ Pattern: ground-glass",
+      "✓ Distribution: central"
+    ],
+    "questions": [],
+    "completion_card_text": "",
+    "final_report": "",
+    "diagnosis_agent_verdict": "FAIL",
+    "diagnosis_reason": "",
+    "report_language_verdict": "FAIL",
+    "report_language_reason": "",
+    "professor_verdict": "FAIL",
+    "professor_reason": "Could not click answer: Есть",
+    "patch_applied": false,
+    "files_changed": [],
+    "final_result": "FAIL"
+  }
+]
