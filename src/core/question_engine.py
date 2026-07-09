@@ -1345,11 +1345,13 @@ class QuestionEngine:
 
         If pattern not found, returns fallback answers.
 
+        TASK 32: Guarantees non-empty return - never returns empty list.
+
         Args:
             target_feature: Pattern ID being asked about
 
         Returns:
-            List of answer option dictionaries
+            List of answer option dictionaries (never empty)
         """
         if target_feature not in self.patterns:
             # Fallback for unknown patterns
@@ -1396,6 +1398,18 @@ class QuestionEngine:
             "type": "uncertain"
         })
 
+        # TASK 32: Safety check - ensure answers is never empty
+        # This guarantees frontend always has buttons to display
+        if not answers or len(answers) == 0:
+            print(f"[SAFETY] Empty answers for {target_feature}, using fallback")
+            return self._get_fallback_answers(target_feature)
+
+        # TASK 32: Debug logging for allowed_answers
+        print(f"\n[ALLOWED_ANSWERS] Feature: {target_feature}")
+        print(f"[ALLOWED_ANSWERS] Count: {len(answers)}")
+        for i, ans in enumerate(answers):
+            print(f"  [{i}] {ans.get('label')} → {ans.get('value')} ({ans.get('type')})")
+
         return answers
 
     def _get_fallback_answers(self, target_feature: str) -> List[Dict[str, str]]:
@@ -1407,7 +1421,7 @@ class QuestionEngine:
         Returns:
             List of basic answer options (Нет, Есть, Сомневаюсь)
         """
-        return [
+        fallback_answers = [
             {
                 "label": "Нет",
                 "value": f"no_{target_feature}",
@@ -1424,6 +1438,14 @@ class QuestionEngine:
                 "type": "uncertain"
             }
         ]
+
+        # TASK 32: Debug logging for fallback
+        print(f"\n[FALLBACK_ANSWERS] Feature: {target_feature}")
+        print(f"[FALLBACK_ANSWERS] Count: {len(fallback_answers)}")
+        for i, ans in enumerate(fallback_answers):
+            print(f"  [{i}] {ans.get('label')} → {ans.get('value')} ({ans.get('type')})")
+
+        return fallback_answers
 
     def get_pattern_info(self, pattern_id: str) -> Optional[Dict]:
         """Get full pattern definition by ID."""
