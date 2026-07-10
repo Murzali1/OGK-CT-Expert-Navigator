@@ -929,6 +929,15 @@ async def analyze(request: AnalysisRequest):
 
 
 # ============================================================================
+# Graph Engine Integration (TASK 44: AYRA Alpha)
+# ============================================================================
+
+from . import graph_engine_integration
+
+app.include_router(graph_engine_integration.router)
+
+
+# ============================================================================
 # Error Handlers
 # ============================================================================
 
