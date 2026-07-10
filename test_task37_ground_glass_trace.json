@@ -1,0 +1,38 @@
+{
+  "input": "В обеих нижних долях определяются участки матового стекла.",
+  "findings": [
+    "ground_glass"
+  ],
+  "location_context": {
+    "laterality": "bilateral",
+    "cranio_caudal": "lower",
+    "extent": "multifocal",
+    "symmetry": "symmetric"
+  },
+  "active_diagnoses": [
+    "organizing_pneumonia",
+    "acute_infection"
+  ],
+  "target_feature": "location_laterality",
+  "question_type": "location",
+  "reason": "Establishing spatial context for accurate diagnosis",
+  "allowed_answers_count": 3,
+  "allowed_answers": [
+    {
+      "label": "Right side only",
+      "value": "right",
+      "type": "location"
+    },
+    {
+      "label": "Left side only",
+      "value": "left",
+      "type": "location"
+    },
+    {
+      "label": "Both sides",
+      "value": "bilateral",
+      "type": "location"
+    }
+  ],
+  "has_next_question": true
+}

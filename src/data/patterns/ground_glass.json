@@ -3,6 +3,20 @@
   "name": "Ground Glass Opacity",
   "russian_name": "Матовое стекло",
 
+  "related_findings": [
+    "reticulation",
+    "traction_bronchiectasis",
+    "honeycombing",
+    "air_trapping",
+    "mosaic_attenuation",
+    "centrilobular_nodules",
+    "consolidation",
+    "air_bronchogram",
+    "pleural_effusion",
+    "subpleural_sparing",
+    "architectural_distortion"
+  ],
+
   "characteristic_questions": [
     {
       "id": "ggo_extent",

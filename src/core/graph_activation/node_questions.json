@@ -1,0 +1,318 @@
+{
+  "description": "Question Display Layer - Maps node IDs to text and answer options",
+  "note": "This is pure presentation layer. No clinical logic here. Only text and UI.",
+
+  "questions": {
+    "air_bronchogram": {
+      "node_id": "air_bronchogram",
+      "question_ru": "Есть ли воздушная бронхограмма в консолидации?",
+      "question_en": "Is there air bronchogram in the consolidation?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "reverse_halo": {
+      "node_id": "reverse_halo",
+      "question_ru": "Есть ли обратный ореол (консолидация вокруг узелка матового стекла)?",
+      "question_en": "Is there reverse halo sign (consolidation around ground glass)?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "cavitation": {
+      "node_id": "cavitation",
+      "question_ru": "Есть ли полость в консолидации?",
+      "question_en": "Is there cavitation in the consolidation?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "pleural_effusion": {
+      "node_id": "pleural_effusion",
+      "question_ru": "Есть ли плевральный выпот?",
+      "question_en": "Is there pleural effusion?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "volume_loss": {
+      "node_id": "volume_loss",
+      "question_ru": "Есть ли признаки снижения объема легкого?",
+      "question_en": "Are there signs of volume loss?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "wedge_shaped_distribution": {
+      "node_id": "wedge_shaped_distribution",
+      "question_ru": "Имеет ли консолидация клиновидное распределение (основанием к плевре)?",
+      "question_en": "Is the consolidation wedge-shaped (base to pleura)?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "crazy_paving": {
+      "node_id": "crazy_paving",
+      "question_ru": "Есть ли паттерн crazy paving (булыжная мозаика)?",
+      "question_en": "Is there crazy paving pattern?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "air_trapping": {
+      "node_id": "air_trapping",
+      "question_ru": "Есть ли признаки воздушной ловушки (воздушное переполнение)?",
+      "question_en": "Are there signs of air trapping?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "mosaic_attenuation": {
+      "node_id": "mosaic_attenuation",
+      "question_ru": "Есть ли мозаичная плотность (варьирующаяся плотность)?",
+      "question_en": "Is there mosaic attenuation pattern?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "centrilobular_nodules": {
+      "node_id": "centrilobular_nodules",
+      "question_ru": "Есть ли центрилобулярные узелки?",
+      "question_en": "Are there centrilobular nodules?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "subpleural_sparing": {
+      "node_id": "subpleural_sparing",
+      "question_ru": "Есть ли щажение поверхностного слоя (субплевральное щажение)?",
+      "question_en": "Is there subpleural sparing (preserved peripheral zone)?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "cardiomegaly": {
+      "node_id": "cardiomegaly",
+      "question_ru": "Есть ли увеличение сердца (кардиомегалия)?",
+      "question_en": "Is the heart enlarged (cardiomegaly)?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    },
+
+    "peripheral_distribution": {
+      "node_id": "peripheral_distribution",
+      "question_ru": "Есть ли периферическое распределение процесса?",
+      "question_en": "Is there peripheral distribution of the process?",
+      "type": "yes_no_uncertain",
+      "answer_options": [
+        {
+          "label": "Есть",
+          "value": "yes",
+          "type": "affirmative"
+        },
+        {
+          "label": "Нет",
+          "value": "no",
+          "type": "negative"
+        },
+        {
+          "label": "Не уверен",
+          "value": "uncertain",
+          "type": "uncertain"
+        }
+      ]
+    }
+  }
+}

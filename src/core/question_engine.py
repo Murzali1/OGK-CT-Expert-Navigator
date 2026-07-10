@@ -21,6 +21,7 @@ from .location_context import LocationContext, LocationState, LocationQuestionLi
 from .diagnostic_value_calculator import DiagnosticValueCalculator
 from .diagnostic_discriminators import get_discriminators_for_differential, get_discriminators_for_pair
 from .diagnostic_lock_engine import DiagnosticLockEngine
+from .diagnostic_evidence_map import get_evidence_weight  # TASK 36: Minimal fix for honeycombing exclusion
 
 logger = logging.getLogger(__name__)
 
@@ -890,6 +891,20 @@ class QuestionEngine:
             if not self._should_ask_question(target_feature, clinical_facts_registry):
                 continue
 
+            # TASK 36: MINIMAL FIX - Filter out features that are excluding for ALL active diagnoses
+            # Feature is allowed only if it supports at least one active diagnosis
+            # This prevents honeycombing from being selected for consolidation
+            feature_has_support = False
+            for diagnosis in candidates:
+                weight = get_evidence_weight(diagnosis, target_feature)
+                if weight > 0:  # Any positive weight = supporting/strongly_supporting
+                    feature_has_support = True
+                    break
+
+            if not feature_has_support:
+                # Feature is excluding for all active diagnoses - skip it
+                continue
+
             priority = "critical" if score >= 9 else "high" if score >= 7 else "medium"
 
             return {
@@ -966,6 +981,20 @@ class QuestionEngine:
 
             # Skip if already in registry
             if not self._should_ask_question(feature, clinical_facts_registry):
+                continue
+
+            # TASK 36: MINIMAL FIX - Filter out features that are excluding for ALL active diagnoses
+            # Feature is allowed only if it supports at least one active diagnosis
+            # This prevents honeycombing from being selected for consolidation
+            feature_has_support = False
+            for diagnosis in [primary_comp, alternative_comp]:
+                weight = get_evidence_weight(diagnosis, feature)
+                if weight > 0:  # Any positive weight = supporting/strongly_supporting
+                    feature_has_support = True
+                    break
+
+            if not feature_has_support:
+                # Feature is excluding for all active diagnoses - skip it
                 continue
 
             # Calculate diagnostic value

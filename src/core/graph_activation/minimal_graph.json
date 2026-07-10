@@ -1,0 +1,1014 @@
+{
+  "description": "Minimal experimental graph for consolidation and ground_glass patterns",
+  "version": "0.1-experimental",
+  "timestamp": "2026-07-10",
+  "nodes": {
+    "finding_nodes": {
+      "consolidation": {
+        "id": "consolidation",
+        "type": "finding",
+        "label_ru": "Консолидация",
+        "activation": 0.0
+      },
+      "ground_glass": {
+        "id": "ground_glass",
+        "type": "finding",
+        "label_ru": "Матовое стекло",
+        "activation": 0.0
+      }
+    },
+    "diagnosis_nodes": {
+      "acute_infection": {
+        "id": "acute_infection",
+        "type": "diagnosis",
+        "label_ru": "Острая инфекция",
+        "category": "infectious",
+        "activation": 0.0
+      },
+      "organizing_pneumonia": {
+        "id": "organizing_pneumonia",
+        "type": "diagnosis",
+        "label_ru": "Организующаяся пневмония",
+        "category": "inflammatory",
+        "activation": 0.0
+      },
+      "atelectasis": {
+        "id": "atelectasis",
+        "type": "diagnosis",
+        "label_ru": "Ателектаз",
+        "category": "mechanical",
+        "activation": 0.0
+      },
+      "pulmonary_infarction": {
+        "id": "pulmonary_infarction",
+        "type": "diagnosis",
+        "label_ru": "Легочный инфаркт",
+        "category": "vascular",
+        "activation": 0.0
+      },
+      "viral_infection": {
+        "id": "viral_infection",
+        "type": "diagnosis",
+        "label_ru": "Вирусная инфекция",
+        "category": "infectious",
+        "activation": 0.0
+      },
+      "nsip": {
+        "id": "nsip",
+        "type": "diagnosis",
+        "label_ru": "NSIP (неспецифическая интерстициальная пневмония)",
+        "category": "fibrotic",
+        "activation": 0.0
+      },
+      "hypersensitivity_pneumonitis": {
+        "id": "hypersensitivity_pneumonitis",
+        "type": "diagnosis",
+        "label_ru": "Гиперчувствительный пневмонит",
+        "category": "immune",
+        "activation": 0.0
+      },
+      "cardiogenic_edema": {
+        "id": "cardiogenic_edema",
+        "type": "diagnosis",
+        "label_ru": "Кардиогенный отек легких",
+        "category": "cardiac",
+        "activation": 0.0
+      }
+    },
+    "discriminator_nodes": {
+      "air_bronchogram": {
+        "id": "air_bronchogram",
+        "type": "discriminator",
+        "label_ru": "Воздушная бронхограмма",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "reverse_halo": {
+        "id": "reverse_halo",
+        "type": "discriminator",
+        "label_ru": "Обратный ореол",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "cavitation": {
+        "id": "cavitation",
+        "type": "discriminator",
+        "label_ru": "Полость",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "pleural_effusion": {
+        "id": "pleural_effusion",
+        "type": "discriminator",
+        "label_ru": "Плевральный выпот",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "volume_loss": {
+        "id": "volume_loss",
+        "type": "discriminator",
+        "label_ru": "Снижение объема легкого",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "wedge_shaped_distribution": {
+        "id": "wedge_shaped_distribution",
+        "type": "discriminator",
+        "label_ru": "Клиновидное распределение",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "crazy_paving": {
+        "id": "crazy_paving",
+        "type": "discriminator",
+        "label_ru": "Crazy paving (булыжная мозаика)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "air_trapping": {
+        "id": "air_trapping",
+        "type": "discriminator",
+        "label_ru": "Воздушная ловушка",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "mosaic_attenuation": {
+        "id": "mosaic_attenuation",
+        "type": "discriminator",
+        "label_ru": "Мозаичная плотность",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "centrilobular_nodules": {
+        "id": "centrilobular_nodules",
+        "type": "discriminator",
+        "label_ru": "Центрилобулярные узелки",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "subpleural_sparing": {
+        "id": "subpleural_sparing",
+        "type": "discriminator",
+        "label_ru": "Щажение плевры",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "cardiomegaly": {
+        "id": "cardiomegaly",
+        "type": "discriminator",
+        "label_ru": "Кардиомегалия",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "peripheral_distribution": {
+        "id": "peripheral_distribution",
+        "type": "discriminator",
+        "label_ru": "Периферическое распределение",
+        "activation": 0.0,
+        "is_known": false
+      }
+    },
+    "evidence_nodes": {
+      "air_bronchogram_present": {
+        "id": "air_bronchogram_present",
+        "type": "evidence",
+        "label_ru": "Воздушная бронхограмма (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "air_bronchogram_absent": {
+        "id": "air_bronchogram_absent",
+        "type": "evidence",
+        "label_ru": "Воздушная бронхограмма (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "reverse_halo_present": {
+        "id": "reverse_halo_present",
+        "type": "evidence",
+        "label_ru": "Обратный ореол (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "reverse_halo_absent": {
+        "id": "reverse_halo_absent",
+        "type": "evidence",
+        "label_ru": "Обратный ореол (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "cavitation_present": {
+        "id": "cavitation_present",
+        "type": "evidence",
+        "label_ru": "Полость (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "cavitation_absent": {
+        "id": "cavitation_absent",
+        "type": "evidence",
+        "label_ru": "Полость (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "pleural_effusion_present": {
+        "id": "pleural_effusion_present",
+        "type": "evidence",
+        "label_ru": "Плевральный выпот (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "pleural_effusion_absent": {
+        "id": "pleural_effusion_absent",
+        "type": "evidence",
+        "label_ru": "Плевральный выпот (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "volume_loss_present": {
+        "id": "volume_loss_present",
+        "type": "evidence",
+        "label_ru": "Снижение объема легкого (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "volume_loss_absent": {
+        "id": "volume_loss_absent",
+        "type": "evidence",
+        "label_ru": "Снижение объема легкого (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "wedge_shaped_distribution_present": {
+        "id": "wedge_shaped_distribution_present",
+        "type": "evidence",
+        "label_ru": "Клиновидное распределение (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "wedge_shaped_distribution_absent": {
+        "id": "wedge_shaped_distribution_absent",
+        "type": "evidence",
+        "label_ru": "Клиновидное распределение (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "crazy_paving_present": {
+        "id": "crazy_paving_present",
+        "type": "evidence",
+        "label_ru": "Crazy paving (булыжная мозаика) (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "crazy_paving_absent": {
+        "id": "crazy_paving_absent",
+        "type": "evidence",
+        "label_ru": "Crazy paving (булыжная мозаика) (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "air_trapping_present": {
+        "id": "air_trapping_present",
+        "type": "evidence",
+        "label_ru": "Воздушная ловушка (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "air_trapping_absent": {
+        "id": "air_trapping_absent",
+        "type": "evidence",
+        "label_ru": "Воздушная ловушка (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "mosaic_attenuation_present": {
+        "id": "mosaic_attenuation_present",
+        "type": "evidence",
+        "label_ru": "Мозаичная плотность (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "mosaic_attenuation_absent": {
+        "id": "mosaic_attenuation_absent",
+        "type": "evidence",
+        "label_ru": "Мозаичная плотность (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "centrilobular_nodules_present": {
+        "id": "centrilobular_nodules_present",
+        "type": "evidence",
+        "label_ru": "Центрилобулярные узелки (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "centrilobular_nodules_absent": {
+        "id": "centrilobular_nodules_absent",
+        "type": "evidence",
+        "label_ru": "Центрилобулярные узелки (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "subpleural_sparing_present": {
+        "id": "subpleural_sparing_present",
+        "type": "evidence",
+        "label_ru": "Щажение плевры (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "subpleural_sparing_absent": {
+        "id": "subpleural_sparing_absent",
+        "type": "evidence",
+        "label_ru": "Щажение плевры (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "cardiomegaly_present": {
+        "id": "cardiomegaly_present",
+        "type": "evidence",
+        "label_ru": "Кардиомегалия (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "cardiomegaly_absent": {
+        "id": "cardiomegaly_absent",
+        "type": "evidence",
+        "label_ru": "Кардиомегалия (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "peripheral_distribution_present": {
+        "id": "peripheral_distribution_present",
+        "type": "evidence",
+        "label_ru": "Периферическое распределение (признак)",
+        "activation": 0.0,
+        "is_known": false
+      },
+      "peripheral_distribution_absent": {
+        "id": "peripheral_distribution_absent",
+        "type": "evidence",
+        "label_ru": "Периферическое распределение (отсутствие)",
+        "activation": 0.0,
+        "is_known": false
+      }
+    }
+  },
+  "edges": [
+    {
+      "source": "consolidation",
+      "target": "acute_infection",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Консолидация сильно поддерживает острую инфекцию"
+    },
+    {
+      "source": "consolidation",
+      "target": "organizing_pneumonia",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Консолидация поддерживает организующуюся пневмонию"
+    },
+    {
+      "source": "consolidation",
+      "target": "atelectasis",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Консолидация может указывать на ателектаз"
+    },
+    {
+      "source": "consolidation",
+      "target": "pulmonary_infarction",
+      "weight": 0.5,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Консолидация может быть результатом легочного инфаркта"
+    },
+    {
+      "source": "consolidation",
+      "target": "nsip",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Консолидация исключает NSIP"
+    },
+    {
+      "source": "consolidation",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Консолидация исключает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "ground_glass",
+      "target": "viral_infection",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Матовое стекло поддерживает вирусную инфекцию"
+    },
+    {
+      "source": "ground_glass",
+      "target": "organizing_pneumonia",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Матовое стекло поддерживает организующуюся пневмонию"
+    },
+    {
+      "source": "ground_glass",
+      "target": "nsip",
+      "weight": 0.75,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Матовое стекло поддерживает NSIP"
+    },
+    {
+      "source": "ground_glass",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Матовое стекло поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "ground_glass",
+      "target": "cardiogenic_edema",
+      "weight": 0.6,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Матовое стекло может указывать на кардиогенный отек"
+    },
+    {
+      "source": "ground_glass",
+      "target": "acute_infection",
+      "weight": 0.5,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Матовое стекло может быть при острой инфекции"
+    },
+    {
+      "source": "ground_glass",
+      "target": "atelectasis",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Матовое стекло исключает ателектаз"
+    },
+    {
+      "source": "ground_glass",
+      "target": "pulmonary_infarction",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Матовое стекло исключает легочный инфаркт"
+    },
+    {
+      "source": "air_bronchogram",
+      "target": "acute_infection",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Воздушная бронхограмма поддерживает острую инфекцию"
+    },
+    {
+      "source": "air_bronchogram",
+      "target": "organizing_pneumonia",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Воздушная бронхограмма сильно поддерживает организующуюся пневмонию"
+    },
+    {
+      "source": "air_bronchogram",
+      "target": "atelectasis",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Воздушная бронхограмма исключает ателектаз"
+    },
+    {
+      "source": "air_bronchogram",
+      "target": "pulmonary_infarction",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Воздушная бронхограмма исключает легочный инфаркт"
+    },
+    {
+      "source": "reverse_halo",
+      "target": "organizing_pneumonia",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Обратный ореол характерен для организующейся пневмонии"
+    },
+    {
+      "source": "reverse_halo",
+      "target": "acute_infection",
+      "weight": 0.3,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Обратный ореол может быть при острой инфекции"
+    },
+    {
+      "source": "cavitation",
+      "target": "acute_infection",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Полость сильно указывает на острую инфекцию (абсцесс)"
+    },
+    {
+      "source": "cavitation",
+      "target": "organizing_pneumonia",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Полость исключает организующуюся пневмонию"
+    },
+    {
+      "source": "cavitation",
+      "target": "atelectasis",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Полость исключает ателектаз"
+    },
+    {
+      "source": "volume_loss",
+      "target": "atelectasis",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Снижение объема сильно указывает на ателектаз"
+    },
+    {
+      "source": "volume_loss",
+      "target": "acute_infection",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Снижение объема исключает острую инфекцию"
+    },
+    {
+      "source": "volume_loss",
+      "target": "pulmonary_infarction",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Снижение объема исключает легочный инфаркт"
+    },
+    {
+      "source": "wedge_shaped_distribution",
+      "target": "pulmonary_infarction",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Клиновидное распределение сильно указывает на легочный инфаркт"
+    },
+    {
+      "source": "wedge_shaped_distribution",
+      "target": "acute_infection",
+      "weight": 0.3,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Клиновидное распределение может быть при периферической инфекции"
+    },
+    {
+      "source": "pleural_effusion",
+      "target": "acute_infection",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Плевральный выпот поддерживает острую инфекцию"
+    },
+    {
+      "source": "pleural_effusion",
+      "target": "cardiogenic_edema",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Плевральный выпот поддерживает кардиогенный отек"
+    },
+    {
+      "source": "pleural_effusion",
+      "target": "pulmonary_infarction",
+      "weight": 0.6,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Плевральный выпот может быть при легочном инфаркте"
+    },
+    {
+      "source": "crazy_paving",
+      "target": "viral_infection",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Crazy paving характерен для вирусной инфекции"
+    },
+    {
+      "source": "crazy_paving",
+      "target": "organizing_pneumonia",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Crazy paving может быть при организующейся пневмонии"
+    },
+    {
+      "source": "air_trapping",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Воздушная ловушка сильно поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "air_trapping",
+      "target": "nsip",
+      "weight": 0.5,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Воздушная ловушка может быть при NSIP"
+    },
+    {
+      "source": "air_trapping",
+      "target": "acute_infection",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Воздушная ловушка исключает острую инфекцию"
+    },
+    {
+      "source": "mosaic_attenuation",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Мозаичная плотность поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "mosaic_attenuation",
+      "target": "nsip",
+      "weight": 0.6,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Мозаичная плотность может быть при NSIP"
+    },
+    {
+      "source": "centrilobular_nodules",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Центрилобулярные узелки поддерживают гиперчувствительный пневмонит"
+    },
+    {
+      "source": "centrilobular_nodules",
+      "target": "nsip",
+      "weight": 0.4,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Центрилобулярные узелки менее типичны для NSIP"
+    },
+    {
+      "source": "subpleural_sparing",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Щажение плевры поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "subpleural_sparing",
+      "target": "nsip",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Щажение плевры характерно для NSIP"
+    },
+    {
+      "source": "subpleural_sparing",
+      "target": "acute_infection",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Щажение плевры исключает острую инфекцию"
+    },
+    {
+      "source": "cardiomegaly",
+      "target": "cardiogenic_edema",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Кардиомегалия сильно поддерживает кардиогенный отек"
+    },
+    {
+      "source": "cardiomegaly",
+      "target": "hypersensitivity_pneumonitis",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Кардиомегалия исключает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "cardiomegaly",
+      "target": "nsip",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "opposes",
+      "description": "Кардиомегалия исключает NSIP"
+    },
+    {
+      "source": "peripheral_distribution",
+      "target": "cardiogenic_edema",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Периферическое распределение поддерживает кардиогенный отек"
+    },
+    {
+      "source": "peripheral_distribution",
+      "target": "nsip",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "supports",
+      "description": "Периферическое распределение характерно для NSIP"
+    },
+    {
+      "source": "acute_infection",
+      "target": "air_bronchogram",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → air_bronchogram: Воздушная бронхограмма поддерживает острую инфекцию"
+    },
+    {
+      "source": "organizing_pneumonia",
+      "target": "air_bronchogram",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] organizing_pneumonia → air_bronchogram: Воздушная бронхограмма сильно поддерживает организующуюся пневмонию"
+    },
+    {
+      "source": "atelectasis",
+      "target": "air_bronchogram",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] atelectasis → air_bronchogram: Воздушная бронхограмма исключает ателектаз"
+    },
+    {
+      "source": "pulmonary_infarction",
+      "target": "air_bronchogram",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] pulmonary_infarction → air_bronchogram: Воздушная бронхограмма исключает легочный инфаркт"
+    },
+    {
+      "source": "organizing_pneumonia",
+      "target": "reverse_halo",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] organizing_pneumonia → reverse_halo: Обратный ореол характерен для организующейся пневмонии"
+    },
+    {
+      "source": "acute_infection",
+      "target": "reverse_halo",
+      "weight": 0.3,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → reverse_halo: Обратный ореол может быть при острой инфекции"
+    },
+    {
+      "source": "acute_infection",
+      "target": "cavitation",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → cavitation: Полость сильно указывает на острую инфекцию (абсцесс)"
+    },
+    {
+      "source": "organizing_pneumonia",
+      "target": "cavitation",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] organizing_pneumonia → cavitation: Полость исключает организующуюся пневмонию"
+    },
+    {
+      "source": "atelectasis",
+      "target": "cavitation",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] atelectasis → cavitation: Полость исключает ателектаз"
+    },
+    {
+      "source": "atelectasis",
+      "target": "volume_loss",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] atelectasis → volume_loss: Снижение объема сильно указывает на ателектаз"
+    },
+    {
+      "source": "acute_infection",
+      "target": "volume_loss",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → volume_loss: Снижение объема исключает острую инфекцию"
+    },
+    {
+      "source": "pulmonary_infarction",
+      "target": "volume_loss",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] pulmonary_infarction → volume_loss: Снижение объема исключает легочный инфаркт"
+    },
+    {
+      "source": "pulmonary_infarction",
+      "target": "wedge_shaped_distribution",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] pulmonary_infarction → wedge_shaped_distribution: Клиновидное распределение сильно указывает на легочный инфаркт"
+    },
+    {
+      "source": "acute_infection",
+      "target": "wedge_shaped_distribution",
+      "weight": 0.3,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → wedge_shaped_distribution: Клиновидное распределение может быть при периферической инфекции"
+    },
+    {
+      "source": "acute_infection",
+      "target": "pleural_effusion",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → pleural_effusion: Плевральный выпот поддерживает острую инфекцию"
+    },
+    {
+      "source": "cardiogenic_edema",
+      "target": "pleural_effusion",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] cardiogenic_edema → pleural_effusion: Плевральный выпот поддерживает кардиогенный отек"
+    },
+    {
+      "source": "pulmonary_infarction",
+      "target": "pleural_effusion",
+      "weight": 0.6,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] pulmonary_infarction → pleural_effusion: Плевральный выпот может быть при легочном инфаркте"
+    },
+    {
+      "source": "viral_infection",
+      "target": "crazy_paving",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] viral_infection → crazy_paving: Crazy paving характерен для вирусной инфекции"
+    },
+    {
+      "source": "organizing_pneumonia",
+      "target": "crazy_paving",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] organizing_pneumonia → crazy_paving: Crazy paving может быть при организующейся пневмонии"
+    },
+    {
+      "source": "hypersensitivity_pneumonitis",
+      "target": "air_trapping",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] hypersensitivity_pneumonitis → air_trapping: Воздушная ловушка сильно поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "nsip",
+      "target": "air_trapping",
+      "weight": 0.5,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] nsip → air_trapping: Воздушная ловушка может быть при NSIP"
+    },
+    {
+      "source": "acute_infection",
+      "target": "air_trapping",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → air_trapping: Воздушная ловушка исключает острую инфекцию"
+    },
+    {
+      "source": "hypersensitivity_pneumonitis",
+      "target": "mosaic_attenuation",
+      "weight": 0.9,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] hypersensitivity_pneumonitis → mosaic_attenuation: Мозаичная плотность поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "nsip",
+      "target": "mosaic_attenuation",
+      "weight": 0.6,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] nsip → mosaic_attenuation: Мозаичная плотность может быть при NSIP"
+    },
+    {
+      "source": "hypersensitivity_pneumonitis",
+      "target": "centrilobular_nodules",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] hypersensitivity_pneumonitis → centrilobular_nodules: Центрилобулярные узелки поддерживают гиперчувствительный пневмонит"
+    },
+    {
+      "source": "nsip",
+      "target": "centrilobular_nodules",
+      "weight": 0.4,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] nsip → centrilobular_nodules: Центрилобулярные узелки менее типичны для NSIP"
+    },
+    {
+      "source": "hypersensitivity_pneumonitis",
+      "target": "subpleural_sparing",
+      "weight": 0.8,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] hypersensitivity_pneumonitis → subpleural_sparing: Щажение плевры поддерживает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "nsip",
+      "target": "subpleural_sparing",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] nsip → subpleural_sparing: Щажение плевры характерно для NSIP"
+    },
+    {
+      "source": "acute_infection",
+      "target": "subpleural_sparing",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] acute_infection → subpleural_sparing: Щажение плевры исключает острую инфекцию"
+    },
+    {
+      "source": "cardiogenic_edema",
+      "target": "cardiomegaly",
+      "weight": 0.95,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] cardiogenic_edema → cardiomegaly: Кардиомегалия сильно поддерживает кардиогенный отек"
+    },
+    {
+      "source": "hypersensitivity_pneumonitis",
+      "target": "cardiomegaly",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] hypersensitivity_pneumonitis → cardiomegaly: Кардиомегалия исключает гиперчувствительный пневмонит"
+    },
+    {
+      "source": "nsip",
+      "target": "cardiomegaly",
+      "weight": 0.0,
+      "polarity": "inhibitory",
+      "relation": "discriminates",
+      "description": "[REVERSE] nsip → cardiomegaly: Кардиомегалия исключает NSIP"
+    },
+    {
+      "source": "cardiogenic_edema",
+      "target": "peripheral_distribution",
+      "weight": 0.85,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] cardiogenic_edema → peripheral_distribution: Периферическое распределение поддерживает кардиогенный отек"
+    },
+    {
+      "source": "nsip",
+      "target": "peripheral_distribution",
+      "weight": 0.7,
+      "polarity": "excitatory",
+      "relation": "discriminates",
+      "description": "[REVERSE] nsip → peripheral_distribution: Периферическое распределение характерно для NSIP"
+    }
+  ]
+}

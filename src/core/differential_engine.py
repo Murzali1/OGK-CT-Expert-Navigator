@@ -617,6 +617,7 @@ class DifferentialEngine:
         4. consolidation + ground_glass + air_bronchogram → OP/Infection
         5. reticulation (no honeycombing, no traction) → Post-inflammatory
         """
+
         # Pattern 1: UIP (most specific)
         if {'honeycombing', 'traction_bronchiectasis', 'reticulation'}.issubset(current_findings):
             return 'uip'
@@ -634,6 +635,13 @@ class DifferentialEngine:
         # Pattern 4: OP/Infection (consolidation + ground_glass + air_bronchogram)
         if ({'consolidation', 'ground_glass'}.issubset(current_findings) or
             'air_bronchogram' in current_findings):
+            return 'organizing_pneumonia'
+
+        # Pattern 4b: Standalone Ground Glass → OP (TASK 37 MINIMAL FIX)
+        # When ground_glass is the only finding (no reticulation, no consolidation),
+        # suggest organizing pneumonia as primary diagnosis
+        # This enables differential-driven question selection instead of staying in TIER 2
+        if 'ground_glass' in current_findings and 'reticulation' not in current_findings:
             return 'organizing_pneumonia'
 
         # Pattern 5: Post-inflammatory (reticulation alone or with mild distribution)
@@ -730,6 +738,18 @@ class DifferentialEngine:
             # Ground glass + reticulation without honeycombing suggests NSIP
             if 'fibrotic_nsip' not in alternatives and 'fibrotic_nsip' != primary:
                 alternatives.append('fibrotic_nsip')
+
+        # TASK 37 MINIMAL FIX: OP alternatives (organizing_pneumonia as primary)
+        # When organizing_pneumonia is primary (e.g., from standalone GGO),
+        # add acute_infection as alternative for discrimination
+        if primary == 'organizing_pneumonia' and not alternatives:
+            if 'acute_infection' not in alternatives:
+                alternatives.append('acute_infection')
+            if 'fibrotic_nsip' not in alternatives and 'reticulation' in current_findings:
+                alternatives.append('fibrotic_nsip')
+            # If still no alternatives, fallback to acute_infection
+            if not alternatives:
+                alternatives = ['acute_infection']
 
         # ENHANCEMENT: Always add default alternatives based on primary diagnosis
         # This enables differential-driven question selection even when specific pattern rules don't match
