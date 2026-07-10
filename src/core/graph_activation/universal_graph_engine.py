@@ -135,6 +135,10 @@ class UniversalGraphTickEngine:
                     discriminator_id=node_id
                 )
 
+        # External persistent inputs (evidence that doesn't decay)
+        # Maps node_id → external_input_value (1.0 for presence, 0.0 for absence)
+        self.case_input_vector: Dict[str, float] = {}
+
     def universal_update_equation(self,
                                  old_activation: float,
                                  incoming_signal: float) -> float:
@@ -177,6 +181,7 @@ class UniversalGraphTickEngine:
         Calculate incoming signal to a node.
 
         Sum all incoming edges, separating positive and negative contributions.
+        Also adds external input if this node has persistent evidence.
 
         Args:
             node_id: Target node
@@ -203,6 +208,13 @@ class UniversalGraphTickEngine:
                 positive_signal += signal
             else:  # inhibitory
                 negative_signal += signal
+
+        # Add external input (case evidence) as strong positive signal
+        # Treat it as an external excitatory source
+        if node_id in self.case_input_vector:
+            external_value = self.case_input_vector[node_id]
+            # External input contributes directly as signal (no edge weight needed)
+            positive_signal += external_value
 
         net_signal = positive_signal - negative_signal
         return positive_signal, negative_signal, net_signal
@@ -326,6 +338,71 @@ class UniversalGraphTickEngine:
 
         return converged, ticks, final_delta
 
+    def inject_finding(self, finding_id: str, is_present: bool = True) -> None:
+        """
+        Inject a clinical finding (persistent evidence).
+
+        Findings are external inputs that persist throughout the case
+        and don't decay.
+
+        Args:
+            finding_id: Finding node ID (e.g., "consolidation", "ground_glass")
+            is_present: True for presence, False for absence
+        """
+        if finding_id in self.graph_state.activations:
+            if is_present:
+                self.case_input_vector[finding_id] = 1.0
+                self.graph_state.activations[finding_id].activation = 1.0
+            else:
+                self.case_input_vector.pop(finding_id, None)
+                self.graph_state.activations[finding_id].activation = 0.0
+
+    def reapply_all_evidence(self) -> None:
+        """
+        Reapply all stored external inputs from case_input_vector.
+
+        Used after reset_case() to restore evidence without full recomputation.
+        """
+        for node_id, value in self.case_input_vector.items():
+            if node_id in self.graph_state.activations:
+                self.graph_state.activations[node_id].activation = value
+
+    def change_answer(self, discriminator_id: str, new_answer: str) -> None:
+        """
+        Change an answer (requires full reset for deterministic result).
+
+        This method ensures that changing an answer yields the same result
+        as if the correct answer had been given initially (order-independence).
+
+        Steps:
+        1. Record all current evidence
+        2. Reset graph completely
+        3. Reapply all evidence with new answer
+        4. Converge
+
+        Args:
+            discriminator_id: Which discriminator's answer to change
+            new_answer: New answer (YES, NO, or UNCERTAIN)
+        """
+        # Store current evidence (except the one being changed)
+        stored_evidence = {}
+        for disc_id, metadata in self.discriminator_metadata.items():
+            if disc_id != discriminator_id and metadata.state != AnswerState.UNANSWERED:
+                stored_evidence[disc_id] = metadata.answer_value
+
+        # Reset completely
+        self.reset_case()
+
+        # Reapply old evidence
+        for disc_id, answer in stored_evidence.items():
+            self.inject_evidence(disc_id, answer)
+
+        # Apply new answer
+        self.inject_evidence(discriminator_id, new_answer)
+
+        # Converge
+        self.run_to_convergence()
+
     def inject_evidence(self, node_or_discriminator_id: str, answer: str) -> None:
         """
         Inject external case evidence into the graph.
@@ -334,6 +411,8 @@ class UniversalGraphTickEngine:
         YES → evidence_*_present activated
         NO → evidence_*_absent activated
         UNCERTAIN → no evidence injected
+
+        Evidence is PERSISTENT (added to case_input_vector) and won't decay.
 
         Args:
             node_or_discriminator_id: Node ID or discriminator ID
@@ -348,27 +427,38 @@ class UniversalGraphTickEngine:
             metadata.state = AnswerState[f"ANSWERED_{answer}"]
             metadata.answer_value = answer
 
-        # Inject evidence through paired nodes
+        # Inject evidence through paired nodes (persistent)
         if answer == 'YES':
             evidence_node_id = f"{node_or_discriminator_id}_present"
             if evidence_node_id in self.graph_state.activations:
+                self.case_input_vector[evidence_node_id] = 1.0
                 self.graph_state.activations[evidence_node_id].activation = 1.0
+
             evidence_node_id_absent = f"{node_or_discriminator_id}_absent"
             if evidence_node_id_absent in self.graph_state.activations:
+                self.case_input_vector[evidence_node_id_absent] = 0.0
                 self.graph_state.activations[evidence_node_id_absent].activation = 0.0
 
         elif answer == 'NO':
             evidence_node_id = f"{node_or_discriminator_id}_absent"
             if evidence_node_id in self.graph_state.activations:
+                self.case_input_vector[evidence_node_id] = 1.0
                 self.graph_state.activations[evidence_node_id].activation = 1.0
+
             evidence_node_id_present = f"{node_or_discriminator_id}_present"
             if evidence_node_id_present in self.graph_state.activations:
+                self.case_input_vector[evidence_node_id_present] = 0.0
                 self.graph_state.activations[evidence_node_id_present].activation = 0.0
 
         elif answer == 'UNCERTAIN':
             # UNCERTAIN does not inject directional evidence
             evidence_node_id_present = f"{node_or_discriminator_id}_present"
             evidence_node_id_absent = f"{node_or_discriminator_id}_absent"
+
+            # Remove from persistent input
+            self.case_input_vector.pop(evidence_node_id_present, None)
+            self.case_input_vector.pop(evidence_node_id_absent, None)
+
             if evidence_node_id_present in self.graph_state.activations:
                 self.graph_state.activations[evidence_node_id_present].activation = 0.0
             if evidence_node_id_absent in self.graph_state.activations:
@@ -388,6 +478,7 @@ class UniversalGraphTickEngine:
           - Discriminator answer metadata
           - Audit history
           - Tick counter
+          - External input vector (case evidence)
         """
         # Clear activations
         for node in self.graph_state.activations.values():
@@ -399,6 +490,9 @@ class UniversalGraphTickEngine:
             metadata.state = AnswerState.UNANSWERED
             metadata.answered_at = None
             metadata.answer_value = None
+
+        # Clear external input vector
+        self.case_input_vector.clear()
 
         # Clear audit history
         self.audit_history.clear()

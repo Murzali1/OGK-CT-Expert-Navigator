@@ -54,6 +54,17 @@ class GraphState:
         with open(self.graph_path, 'r', encoding='utf-8') as f:
             graph_def = json.load(f)
 
+        # Apply normalization for mathematical stability
+        from .graph_normalizer import GraphNormalizer
+        normalizer = GraphNormalizer()
+        normalized_graph, norm_info = normalizer.normalize_graph(graph_def)
+
+        if norm_info['needed']:
+            print(f"[GraphState] Normalizing graph: α = {norm_info['normalization_factor']:.4f}")
+            print(f"  ρ(M) original: {norm_info['spectral_radius_original']:.4f}")
+            print(f"  ρ(M) normalized: {norm_info['spectral_radius_normalized']:.4f}")
+            graph_def = normalized_graph
+
         # Load nodes
         all_nodes = {}
 

@@ -389,7 +389,7 @@
     {
       "source": "consolidation",
       "target": "nsip",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Консолидация исключает NSIP"
@@ -397,7 +397,7 @@
     {
       "source": "consolidation",
       "target": "hypersensitivity_pneumonitis",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Консолидация исключает гиперчувствительный пневмонит"
@@ -453,7 +453,7 @@
     {
       "source": "ground_glass",
       "target": "atelectasis",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Матовое стекло исключает ателектаз"
@@ -461,7 +461,7 @@
     {
       "source": "ground_glass",
       "target": "pulmonary_infarction",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Матовое стекло исключает легочный инфаркт"
@@ -485,7 +485,7 @@
     {
       "source": "air_bronchogram",
       "target": "atelectasis",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Воздушная бронхограмма исключает ателектаз"
@@ -493,7 +493,7 @@
     {
       "source": "air_bronchogram",
       "target": "pulmonary_infarction",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Воздушная бронхограмма исключает легочный инфаркт"
@@ -525,7 +525,7 @@
     {
       "source": "cavitation",
       "target": "organizing_pneumonia",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Полость исключает организующуюся пневмонию"
@@ -533,7 +533,7 @@
     {
       "source": "cavitation",
       "target": "atelectasis",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Полость исключает ателектаз"
@@ -549,7 +549,7 @@
     {
       "source": "volume_loss",
       "target": "acute_infection",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Снижение объема исключает острую инфекцию"
@@ -557,7 +557,7 @@
     {
       "source": "volume_loss",
       "target": "pulmonary_infarction",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Снижение объема исключает легочный инфаркт"
@@ -637,7 +637,7 @@
     {
       "source": "air_trapping",
       "target": "acute_infection",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Воздушная ловушка исключает острую инфекцию"
@@ -693,7 +693,7 @@
     {
       "source": "subpleural_sparing",
       "target": "acute_infection",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Щажение плевры исключает острую инфекцию"
@@ -709,7 +709,7 @@
     {
       "source": "cardiomegaly",
       "target": "hypersensitivity_pneumonitis",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Кардиомегалия исключает гиперчувствительный пневмонит"
@@ -717,7 +717,7 @@
     {
       "source": "cardiomegaly",
       "target": "nsip",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "opposes",
       "description": "Кардиомегалия исключает NSIP"
@@ -757,7 +757,7 @@
     {
       "source": "atelectasis",
       "target": "air_bronchogram",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] atelectasis → air_bronchogram: Воздушная бронхограмма исключает ателектаз"
@@ -765,7 +765,7 @@
     {
       "source": "pulmonary_infarction",
       "target": "air_bronchogram",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] pulmonary_infarction → air_bronchogram: Воздушная бронхограмма исключает легочный инфаркт"
@@ -797,7 +797,7 @@
     {
       "source": "organizing_pneumonia",
       "target": "cavitation",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] organizing_pneumonia → cavitation: Полость исключает организующуюся пневмонию"
@@ -805,7 +805,7 @@
     {
       "source": "atelectasis",
       "target": "cavitation",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] atelectasis → cavitation: Полость исключает ателектаз"
@@ -821,7 +821,7 @@
     {
       "source": "acute_infection",
       "target": "volume_loss",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] acute_infection → volume_loss: Снижение объема исключает острую инфекцию"
@@ -829,7 +829,7 @@
     {
       "source": "pulmonary_infarction",
       "target": "volume_loss",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] pulmonary_infarction → volume_loss: Снижение объема исключает легочный инфаркт"
@@ -909,7 +909,7 @@
     {
       "source": "acute_infection",
       "target": "air_trapping",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] acute_infection → air_trapping: Воздушная ловушка исключает острую инфекцию"
@@ -965,7 +965,7 @@
     {
       "source": "acute_infection",
       "target": "subpleural_sparing",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] acute_infection → subpleural_sparing: Щажение плевры исключает острую инфекцию"
@@ -981,7 +981,7 @@
     {
       "source": "hypersensitivity_pneumonitis",
       "target": "cardiomegaly",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] hypersensitivity_pneumonitis → cardiomegaly: Кардиомегалия исключает гиперчувствительный пневмонит"
@@ -989,7 +989,7 @@
     {
       "source": "nsip",
       "target": "cardiomegaly",
-      "weight": 0.0,
+      "weight": 0.3,
       "polarity": "inhibitory",
       "relation": "discriminates",
       "description": "[REVERSE] nsip → cardiomegaly: Кардиомегалия исключает NSIP"
