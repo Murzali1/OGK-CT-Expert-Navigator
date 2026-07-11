@@ -17,6 +17,7 @@ The system operates on a pre-defined graph where:
 - No clinical logic is hardcoded - only activation math
 """
 
+from .graph_normalizer import GraphNormalizer
 from .graph_state import GraphState, NodeActivation
 from .activation_propagator import ActivationPropagator, SignalTrace
 from .diagnosis_competition import DiagnosisCompetition
@@ -24,6 +25,7 @@ from .discriminator_activation import DiscriminatorActivation
 from .answer_feedback import AnswerFeedback
 
 __all__ = [
+    'GraphNormalizer',
     'GraphState',
     'NodeActivation',
     'ActivationPropagator',

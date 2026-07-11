@@ -55,7 +55,7 @@ class GraphState:
             graph_def = json.load(f)
 
         # Apply normalization for mathematical stability
-        from .graph_normalizer import GraphNormalizer
+        from src.core.graph_activation.graph_normalizer import GraphNormalizer
         normalizer = GraphNormalizer()
         normalized_graph, norm_info = normalizer.normalize_graph(graph_def)
 

@@ -128,6 +128,7 @@ let lungMap = null;
 
 // SPRINT 7: Completion Card
 let completionCard = null;
+let graphResultsPanel = null;  // TASK 44: Graph Results Panel
 
 function initializeLungMap() {
     lungMap = new LungMapComponent('lungMapContainer', onLocationSelected);
@@ -136,6 +137,11 @@ function initializeLungMap() {
     // SPRINT 7: Initialize completion card
     completionCard = new CompletionCard('completionCardContainer');
     console.log('Completion card initialized');
+
+    // TASK 44: Initialize Graph Results Panel (AYRA Alpha)
+    graphResultsPanel = new GraphResultsPanel('graphResultsPanel');
+    window.graphResultsPanel = graphResultsPanel;  // Make globally available
+    console.log('Graph Results Panel initialized');
 }
 
 function onLocationSelected(selection) {
@@ -250,11 +256,11 @@ function setupDistributionButtonHandlers() {
                 console.log(`[DISTRIBUTION] Updated location_context.axial_distribution: ${state.structuredFinding.location_context.axial_distribution}`);
             }
 
-            // After short delay, analyze with the updated distribution
+            // After short delay, send to graph engine
             setTimeout(() => {
                 hideDistributionSelectionCard();
-                updateStatus('🔄 Analyzing with distribution context...', 'loading');
-                analyzeFindings();
+                updateStatus('📊 Loading graph analysis...', 'loading');
+                sendFindingToGraphEngine();
             }, 200);
         });
     });
@@ -617,6 +623,73 @@ function formatFindingName(finding) {
 // ===================================
 // API Communication
 // ===================================
+
+// TASK 44: Send finding to graph engine and display graph results
+async function sendFindingToGraphEngine() {
+    if (!state.selectedPattern) {
+        console.warn('[GRAPH ENGINE] No pattern selected');
+        return;
+    }
+
+    try {
+        console.log('[GRAPH ENGINE] Initializing graph engine...');
+
+        // Step 1: Initialize graph engine (idempotent)
+        const initResponse = await fetch(`${API_BASE_URL}/api/graph/initialize`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (!initResponse.ok) {
+            throw new Error(`Graph init failed: ${initResponse.status}`);
+        }
+
+        console.log('[GRAPH ENGINE] Graph initialized');
+
+        // Step 2: Inject finding into graph engine
+        console.log(`[GRAPH ENGINE] Injecting finding: ${state.selectedPattern}`);
+
+        const injectResponse = await fetch(`${API_BASE_URL}/api/graph/inject-finding`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                finding_id: state.selectedPattern,
+                is_present: true
+            })
+        });
+
+        if (!injectResponse.ok) {
+            throw new Error(`Graph inject failed: ${injectResponse.status}`);
+        }
+
+        const data = await injectResponse.json();
+
+        if (data.status === 'success') {
+            console.log(`[GRAPH ENGINE] Finding injected, converged in ${data.ticks} ticks`);
+
+            // Step 3: Update Graph Results Panel with state
+            if (window.graphResultsPanel) {
+                const devMode = DEV_MODE || window.devMode;
+                window.graphResultsPanel.setState(data.state.state, devMode);
+            }
+
+            // Step 4: Show graph results panel
+            const panel = document.getElementById('graphResultsPanel');
+            if (panel) {
+                panel.style.display = 'block';
+                console.log('[GRAPH ENGINE] Graph results panel displayed');
+            }
+
+            updateStatus(`✓ Graph ready (${data.ticks} ticks)`, 'success');
+        } else {
+            console.error('[GRAPH ENGINE] Unexpected response:', data);
+            updateStatus('❌ Graph engine error', 'error');
+        }
+    } catch (error) {
+        console.error('[GRAPH ENGINE] Error:', error);
+        updateStatus(`❌ Graph error: ${error.message}`, 'error');
+    }
+}
 
 async function analyzeFindings() {
     console.log('\n[ANALYZE FINDINGS] Function called');

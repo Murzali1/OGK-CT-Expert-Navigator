@@ -1481,6 +1481,211 @@ body {
     color: var(--accent-primary);
 }
 
+/* ===================================
+   TASK 44: Graph Results Panel
+   =================================== */
+
+.graph-results-container {
+    margin-top: 24px;
+    padding: 0 16px;
+}
+
+.graph-results {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.diagnoses-section, .questions-section, .dev-debug-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.diagnoses-section h3, .questions-section h3, .dev-debug-section h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.diagnoses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.diagnosis-item {
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-primary);
+}
+
+.diagnosis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.diagnosis-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.diagnosis-name {
+    flex: 1;
+    margin-left: 8px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.diagnosis-value {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.diagnosis-bar {
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.diagnosis-bar-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.diagnosis-details {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.path-count {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.question-card {
+    padding: 16px;
+    background: var(--bg-primary);
+    border-radius: 6px;
+    border: 2px solid var(--accent-primary);
+}
+
+.question-text {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.question-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.answer-btn {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.answer-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+.answer-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.yes-btn:hover {
+    background: #66cc66;
+    border-color: #66cc66;
+}
+
+.no-btn:hover {
+    background: #ff6666;
+    border-color: #ff6666;
+}
+
+.uncertain-btn:hover {
+    background: #ffcc66;
+    border-color: #ffcc66;
+}
+
+.why-btn {
+    padding: 8px 12px;
+    font-size: 11px;
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.why-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.empty-state {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.dev-debug-section {
+    padding: 12px;
+    background: rgba(77, 166, 255, 0.1);
+    border-radius: 4px;
+    border: 1px dashed #4da6ff;
+}
+
+.debug-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    font-size: 11px;
+    font-family: monospace;
+    color: #4da6ff;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .completion-card {
@@ -1495,5 +1700,14 @@ body {
     .completion-btn {
         font-size: 11px;
         padding: 8px 12px;
+    }
+
+    .question-buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .answer-btn {
+        padding: 8px;
+        font-size: 11px;
     }
 }
